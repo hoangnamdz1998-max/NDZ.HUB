@@ -138,6 +138,8 @@ export const translations = {
     n1_spec2: "Mạch vi điều khiển nạp sẵn Firmware NDZ chính thức, kích hoạt sẵn.",
     n1_spec3: "Kèm khối pin sạc dung lượng cao + cáp Type-C, mở hộp là chạy.",
     btn_order_device: "💬 Tư Vấn & Mua Hàng (Zalo)",
+    btn_flash_screen: "⚡ Nạp Firmware Màn Hình (ESP32-S3)",
+    btn_flash_dock: "⚡ Nạp Firmware Đế Dock (ESP32-C3)",
 
     // Robot T1 Complete
     t1_chip_badge: "ESP32 · Bản Pro",
@@ -598,6 +600,8 @@ export const translations = {
     n1_spec2: "Pre-flashed official NDZ Firmware, pre-activated.",
     n1_spec3: "Includes high-capacity rechargeable battery + Type-C cable, ready out of the box.",
     btn_order_device: "💬 Order & Inquiries (Zalo)",
+    btn_flash_screen: "⚡ Flash Screen Firmware (ESP32-S3)",
+    btn_flash_dock: "⚡ Flash Dock Firmware (ESP32-C3)",
 
     // Robot T1 Complete
     t1_chip_badge: "ESP32 · Pro Version",

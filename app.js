@@ -490,7 +490,7 @@ function updateConfirmedBoardName() {
       if (prod.id === "hub-touch") {
         confirmBoardName.textContent = isEn ? "2.8\" SMART TOUCH SCREEN HUB (XIAOZHI AI)" : prod.name;
       } else {
-        confirmBoardName.textContent = prod.name;
+        confirmBoardName.textContent = (isEn && prod.name_en) ? prod.name_en : prod.name;
       }
     } else {
       confirmBoardName.textContent = isEn ? "ESP32 Board" : "Bo mạch ESP32";
@@ -590,7 +590,7 @@ function populateProducts() {
   manifestData.products.forEach((prod, idx) => {
     const opt = document.createElement("option");
     opt.value = prod.id;
-    const nameStr = (isEn && prod.id === "hub-touch") ? "2.8\" TOUCH SCREEN HUB (XIAOZHI AI)" : prod.name;
+    const nameStr = (isEn && prod.name_en) ? prod.name_en : ((isEn && prod.id === "hub-touch") ? "2.8\" TOUCH SCREEN HUB (XIAOZHI AI)" : prod.name);
     opt.textContent = `${nameStr} (${prod.chipFamily})`;
     if (currentVal ? prod.id === currentVal : idx === 0) opt.selected = true;
     selectProduct.appendChild(opt);
@@ -849,7 +849,7 @@ if (btnHubModalToFlash) {
     const flasherTabBtn = document.querySelector('[data-nav="view-flasher"]');
     if (flasherTabBtn) flasherTabBtn.click();
     if (selectProduct) {
-      selectProduct.value = "hub_28";
+      selectProduct.value = "hub-touch";
       if (typeof onProductChange === "function") {
         onProductChange();
       }
