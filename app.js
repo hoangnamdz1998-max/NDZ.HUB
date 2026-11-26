@@ -748,20 +748,20 @@ function updateHardwareCard(prodId) {
       }
     }
 
-    // Hiển thị 3 link Shopee linh kiện phần cứng tương thích
+    // Hiển thị 3 link linh kiện phần cứng tương thích
     if (hwLinksWrapEl) {
       hwLinksWrapEl.innerHTML = `
         <div class="board-hw-links-header">
           <div class="board-hw-links-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="#ee4d2d"><path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z"/></svg>
-            <span>${isEn ? "Compatible Hardware Components & Purchase Links (Shopee):" : "Linh Kiện Phần Cứng Tương Thích & Link Đặt Mua (Shopee):"}</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#ff6b35"><path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z"/></svg>
+            <span>${isEn ? "Compatible Hardware Components & Order Links:" : "Linh Kiện Phần Cứng Tương Thích & Link Đặt Mua:"}</span>
           </div>
-          <span class="board-hw-links-subtitle">${isEn ? "Official tested & verified components for NDZ Macro Dock" : "Các linh kiện đã được kiểm nghiệm chạy ổn định 100% với firmware chuẩn của NDZ"}</span>
+          <span class="board-hw-links-subtitle">${isEn ? "Official tested & verified components for NDZ Macro Dock (Click any card to open link)" : "Các linh kiện đã được kiểm nghiệm chạy ổn định 100% với firmware chuẩn của NDZ (Bấm vào từng ô để mở link)"}</span>
         </div>
 
         <div class="board-hw-links-grid">
           <!-- Card 1: ESP32-C3 Super Mini -->
-          <div class="board-hw-link-card">
+          <a href="https://s.shopee.vn/30prag0wsn" target="_blank" rel="noopener noreferrer" class="board-hw-link-card" title="${isEn ? 'Click to open order link for ESP32-C3 Super Mini' : 'Bấm để mở link đặt mua Bo Mạch ESP32-C3 Super Mini'}">
             <div class="board-hw-card-top">
               <span class="hw-card-badge badge-mcu">${isEn ? "Main Controller Board" : "Bo Mạch Vi Điều Khiển"}</span>
               <h5 class="board-hw-card-name">Bo Mạch ESP32-C3 Super Mini</h5>
@@ -772,15 +772,15 @@ function updateHardwareCard(prodId) {
                 <span class="hw-chip-tag">ESP32-C3</span>
                 <span class="hw-port-tag">${isEn ? "Flash Code Port" : "Cổng Nạp Code"}</span>
               </div>
-              <a href="https://s.shopee.vn/30prag0wsn" target="_blank" rel="noopener noreferrer" class="btn-shopee-link">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
-                <span>${isEn ? "Buy on Shopee" : "Mua Bo ESP32-C3 Trên Shopee"}</span>
-              </a>
+              <div class="hw-card-click-hint">
+                <span>${isEn ? "Open Link" : "Bấm vào ô để xem"}</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              </div>
             </div>
-          </div>
+          </a>
 
           <!-- Card 2: Mạch Sạc Xả Tăng Áp 5V 2A Type-C -->
-          <div class="board-hw-link-card">
+          <a href="https://s.shopee.vn/7pv7Lb9Rfr" target="_blank" rel="noopener noreferrer" class="board-hw-link-card" title="${isEn ? 'Click to open order link for Type-C Charger Board' : 'Bấm để mở link đặt mua Mạch Tăng Áp Sạc Xả Type-C 5V 2A'}">
             <div class="board-hw-card-top">
               <span class="hw-card-badge badge-pwr">${isEn ? "Power & Charger Module" : "Mạch Nguồn & Sạc Pin"}</span>
               <h5 class="board-hw-card-name">Mạch Tăng Áp Sạc Xả Type-C 5V 2A</h5>
@@ -791,15 +791,15 @@ function updateHardwareCard(prodId) {
                 <span class="hw-chip-tag">5V 2A Boost</span>
                 <span class="hw-port-tag">${isEn ? "Battery Charge Port" : "Cổng Sạc Pin"}</span>
               </div>
-              <a href="https://s.shopee.vn/7pv7Lb9Rfr" target="_blank" rel="noopener noreferrer" class="btn-shopee-link">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
-                <span>${isEn ? "Buy on Shopee" : "Mua Mạch Sạc Trên Shopee"}</span>
-              </a>
+              <div class="hw-card-click-hint">
+                <span>${isEn ? "Open Link" : "Bấm vào ô để xem"}</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              </div>
             </div>
-          </div>
+          </a>
 
           <!-- Card 3: Mạch KY-040 Rotary Encoder -->
-          <div class="board-hw-link-card">
+          <a href="https://s.shopee.vn/6AmtMZof39" target="_blank" rel="noopener noreferrer" class="board-hw-link-card" title="${isEn ? 'Click to open order link for KY-040 Rotary Encoder' : 'Bấm để mở link đặt mua Mạch KY-040 Rotary Encoder'}">
             <div class="board-hw-card-top">
               <span class="hw-card-badge badge-ctrl">${isEn ? "Rotary Encoder Module" : "Mạch Núm Xoay"}</span>
               <h5 class="board-hw-card-name">Mạch KY-040 Rotary Encoder (Biến Trở Vô Cấp)</h5>
@@ -810,12 +810,12 @@ function updateHardwareCard(prodId) {
                 <span class="hw-chip-tag">KY-040 360°</span>
                 <span class="hw-port-tag">GPIO 3, 4, 5</span>
               </div>
-              <a href="https://s.shopee.vn/6AmtMZof39" target="_blank" rel="noopener noreferrer" class="btn-shopee-link">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
-                <span>${isEn ? "Buy on Shopee" : "Mua Núm Xoay Trên Shopee"}</span>
-              </a>
+              <div class="hw-card-click-hint">
+                <span>${isEn ? "Open Link" : "Bấm vào ô để xem"}</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              </div>
             </div>
-          </div>
+          </a>
         </div>
       `;
     }
