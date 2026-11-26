@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 620" width="980" height="620" style="background:#0b0f19; font-family: system-ui, -apple-system, sans-serif;">
+  <defs>
+    <linearGradient id="grad-batt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15803d" />
+      <stop offset="100%" stop-color="#166534" />
+    </linearGradient>
+    <linearGradient id="grad-pcb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="grad-esp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#312e81" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="grad-typec" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8" />
+      <stop offset="50%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+    <style>
+      .wire { stroke-linecap: round; stroke-linejoin: round; fill: none; }
+      .port-badge { font-weight: 800; letter-spacing: 0.5px; font-size: 11px; }
+    </style>
+  </defs>
+
+  <!-- Title Banner -->
+  <rect x="20" y="10" width="940" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="35" y="33" fill="#fbbf24" font-size="13" font-weight="bold">🔌 SƠ ĐỒ ĐẤU NỐI CHI TIẾT ĐẾ DOCK PHÍM CƠ MACRO (ESP32-C3 SUPER MINI)</text>
+  <text x="940" y="33" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="end">NDZ HUB · PHẦN CỨNG CHUẨN</text>
+
+  <!-- Wires Layer -->
+  <!-- Red Batt+ to Charger B+ -->
+  <path d="M 140 125 L 220 125" class="wire" stroke="#ef4444" stroke-width="4" />
+  <!-- Black Batt- to Charger B- -->
+  <path d="M 140 85 L 220 85" class="wire" stroke="#000" stroke-width="6" />
+  <path d="M 140 85 L 220 85" class="wire" stroke="#475569" stroke-width="3" />
+
+  <!-- 5V Power Rails from Charger Board -->
+  <!-- 5V Out (Red) from Charger to ESP 5V -->
+  <path d="M 330 225 L 330 270 L 520 270 L 520 185" class="wire" stroke="#ef4444" stroke-width="4" stroke-dasharray="8 4" />
+  <circle cx="330" cy="225" r="4" fill="#ef4444" />
+  <circle cx="520" cy="185" r="4" fill="#ef4444" />
+  
+  <!-- 5V Branch to LED Strip 5V -->
+  <path d="M 330 270 L 330 535 L 730 535" class="wire" stroke="#ef4444" stroke-width="4" />
+  <circle cx="330" cy="270" r="5" fill="#ef4444" />
+  <circle cx="730" cy="535" r="4" fill="#ef4444" />
+
+  <!-- GND (Black) from Charger to ESP GND and LED GND -->
+  <path d="M 370 225 L 370 250 L 640 250 L 640 185" class="wire" stroke="#000" stroke-width="6" />
+  <path d="M 370 225 L 370 250 L 640 250 L 640 185" class="wire" stroke="#334155" stroke-width="4" />
+  <circle cx="370" cy="225" r="4" fill="#475569" />
+  <circle cx="640" cy="185" r="4" fill="#475569" />
+
+  <!-- GND Branch to LED Strip GND -->
+  <path d="M 370 250 L 370 565 L 730 565" class="wire" stroke="#000" stroke-width="6" />
+  <path d="M 370 250 L 370 565 L 730 565" class="wire" stroke="#334155" stroke-width="4" />
+  <circle cx="370" cy="250" r="5" fill="#475569" />
+  <circle cx="730" cy="565" r="4" fill="#475569" />
+
+  <!-- GND to Buttons Common Mass -->
+  <path d="M 640 250 L 640 380 L 660 380" class="wire" stroke="#000" stroke-width="5" />
+  <path d="M 640 250 L 640 380 L 660 380" class="wire" stroke="#334155" stroke-width="3" />
+  <circle cx="640" cy="250" r="5" fill="#475569" />
+
+  <!-- GPIO 2 to LED DIN (Green) -->
+  <path d="M 520 235 L 500 235 L 500 505 L 730 505" class="wire" stroke="#22c55e" stroke-width="3.5" />
+  <circle cx="520" cy="235" r="4" fill="#22c55e" />
+  <circle cx="730" cy="505" r="4" fill="#22c55e" />
+
+  <!-- KY-040 Wires -->
+  <!-- GPIO 3 (CLK) - Yellow -->
+  <path d="M 520 255 L 460 255 L 460 365 L 240 365" class="wire" stroke="#eab308" stroke-width="3" />
+  <!-- GPIO 4 (DT) - Cyan -->
+  <path d="M 520 275 L 450 275 L 450 390 L 240 390" class="wire" stroke="#06b6d4" stroke-width="3" />
+  <!-- GPIO 5 (SW) - Violet -->
+  <path d="M 520 295 L 440 295 L 440 415 L 240 415" class="wire" stroke="#a855f7" stroke-width="3" />
+  <!-- 3V3 to KY-040 VCC - Orange -->
+  <path d="M 520 210 L 470 210 L 470 440 L 240 440" class="wire" stroke="#f97316" stroke-width="3" />
+  <!-- KY-040 GND - Dark Blue -->
+  <path d="M 240 465 L 430 465 L 430 250" class="wire" stroke="#000" stroke-width="5" />
+  <path d="M 240 465 L 430 465 L 430 250" class="wire" stroke="#334155" stroke-width="3" />
+  <circle cx="430" cy="250" r="4" fill="#475569" />
+
+  <!-- 3 Mechanical Switches Wires -->
+  <!-- Switch 1 Next: GPIO 6 (Blue) -->
+  <path d="M 640 210 L 680 210 L 680 345 L 720 345" class="wire" stroke="#3b82f6" stroke-width="3" />
+  <!-- Switch 2 Prev: GPIO 7 (Pink) -->
+  <path d="M 640 235 L 690 235 L 690 375 L 720 375" class="wire" stroke="#ec4899" stroke-width="3" />
+  <!-- Switch 3 Play: GPIO 10 (Amber) -->
+  <path d="M 640 255 L 700 255 L 700 405 L 720 405" class="wire" stroke="#f59e0b" stroke-width="3" />
+
+  <!-- COMPONENT 1: PIN LITHIUM 3.7V -->
+  <g id="battery" transform="translate(30, 55)">
+    <rect x="0" y="0" width="110" height="90" rx="10" fill="url(#grad-batt)" stroke="#22c55e" stroke-width="2"/>
+    <rect x="105" y="30" width="8" height="30" rx="3" fill="#cbd5e1" />
+    <text x="55" y="35" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">PIN 3.7V</text>
+    <text x="55" y="52" fill="#86efac" font-size="10" text-anchor="middle">18650 / Li-Po</text>
+    <circle cx="100" cy="30" r="5" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="85" y="34" fill="#94a3b8" font-size="13" font-weight="bold">-</text>
+    <circle cx="100" cy="70" r="5" fill="#991b1b" stroke="#f87171" stroke-width="1.5"/>
+    <text x="85" y="74" fill="#f87171" font-size="13" font-weight="bold">+</text>
+  </g>
+
+  <!-- COMPONENT 2: MẠCH SẠC PIN TYPE-C MINI -->
+  <g id="charger-board" transform="translate(210, 45)">
+    <rect x="0" y="0" width="180" height="180" rx="8" fill="url(#grad-pcb)" stroke="#475569" stroke-width="2"/>
+    <rect x="15" y="80" width="45" height="45" rx="4" fill="#64748b" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="37" y="108" fill="#f1f5f9" font-size="13" font-weight="bold" text-anchor="middle">2R2</text>
+    <rect x="25" y="30" width="30" height="25" rx="2" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <g transform="translate(15, 8)">
+      <circle cx="5" cy="5" r="2.5" fill="#38bdf8"/>
+      <circle cx="15" cy="5" r="2.5" fill="#38bdf8"/>
+      <circle cx="25" cy="5" r="2.5" fill="#38bdf8"/>
+      <circle cx="35" cy="5" r="2.5" fill="#38bdf8"/>
+      <text x="45" y="8" fill="#64748b" font-size="8">100%</text>
+    </g>
+
+    <!-- Type-C Port -->
+    <rect x="145" y="55" width="40" height="50" rx="6" fill="url(#grad-typec)" stroke="#334155" stroke-width="2"/>
+    <rect x="158" y="65" width="22" height="30" rx="4" fill="#1e293b" />
+    <rect x="163" y="72" width="14" height="16" rx="2" fill="#e2e8f0" />
+    
+    <g transform="translate(190, 70)">
+      <rect x="0" y="-12" width="135" height="42" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="8" y="6" fill="#38bdf8" class="port-badge">⚡ CỔNG TYPE-C 1</text>
+      <text x="8" y="21" fill="#94a3b8" font-size="9">(CHỈ ĐỂ CẮM SẠC PIN)</text>
+    </g>
+
+    <circle cx="10" cy="40" r="5" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="20" y="44" fill="#94a3b8" font-size="12" font-weight="bold">-</text>
+    <circle cx="10" cy="80" r="5" fill="#991b1b" stroke="#f87171" stroke-width="1.5"/>
+    <text x="20" y="84" fill="#f87171" font-size="12" font-weight="bold">+</text>
+    
+    <circle cx="10" cy="155" r="4.5" fill="#334155" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="20" y="159" fill="#e2e8f0" font-size="11" font-weight="bold">K (Bật/Tắt)</text>
+
+    <g transform="translate(100, 165)">
+      <circle cx="20" cy="15" r="5" fill="#991b1b" stroke="#f87171" stroke-width="1.5"/>
+      <text x="17" y="3" fill="#f87171" font-size="11" font-weight="bold">+</text>
+      <circle cx="60" cy="15" r="5" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="58" y="3" fill="#94a3b8" font-size="12" font-weight="bold">-</text>
+      <text x="34" y="0" fill="#facc15" font-size="11" font-weight="extrabold">5V RA</text>
+    </g>
+
+    <text x="90" y="145" fill="#cbd5e1" font-size="11" font-weight="bold" text-anchor="middle">MẠCH SẠC PIN &amp; 5V</text>
+  </g>
+
+  <!-- COMPONENT 3: ESP32-C3 SUPER MINI -->
+  <g id="esp32-c3" transform="translate(510, 55)">
+    <rect x="0" y="0" width="140" height="270" rx="8" fill="url(#grad-esp)" stroke="#6366f1" stroke-width="2"/>
+    
+    <!-- Type-C Flasher Port -->
+    <rect x="42" y="-12" width="56" height="35" rx="6" fill="url(#grad-typec)" stroke="#334155" stroke-width="2"/>
+    <rect x="52" y="-6" width="36" height="20" rx="3" fill="#1e293b" />
+    <rect x="60" y="-1" width="20" height="10" rx="1.5" fill="#e2e8f0" />
+
+    <g transform="translate(108, -8)">
+      <rect x="0" y="-10" width="170" height="44" rx="6" fill="#1e1b4b" stroke="#a855f7" stroke-width="1.8"/>
+      <text x="8" y="8" fill="#c084fc" class="port-badge">💻 CỔNG TYPE-C 2</text>
+      <text x="8" y="24" fill="#e2e8f0" font-size="9.5" font-weight="bold">CẮM MÁY TÍNH NẠP CODE</text>
+    </g>
+
+    <rect x="25" y="45" width="90" height="85" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="70" cy="85" r="14" fill="#312e81" stroke="#818cf8" stroke-width="1"/>
+    <text x="70" y="89" fill="#c7d2fe" font-size="9" font-weight="bold" text-anchor="middle">ESP32-C3</text>
+    <text x="70" y="112" fill="#94a3b8" font-size="8" text-anchor="middle">SUPER MINI</text>
+
+    <!-- Left Pins -->
+    <circle cx="10" cy="130" r="4.5" fill="#ef4444" stroke="#fca5a5" stroke-width="1"/>
+    <text x="20" y="134" fill="#fca5a5" font-size="10" font-weight="bold">5V / VIN</text>
+    <circle cx="10" cy="155" r="4.5" fill="#f97316" stroke="#fdba74" stroke-width="1"/>
+    <text x="20" y="159" fill="#fdba74" font-size="10" font-weight="bold">3V3</text>
+    <circle cx="10" cy="180" r="4.5" fill="#22c55e" stroke="#86efac" stroke-width="1"/>
+    <text x="20" y="184" fill="#86efac" font-size="10" font-weight="bold">GPIO 2 (LED)</text>
+    <circle cx="10" cy="200" r="4.5" fill="#eab308" stroke="#fde047" stroke-width="1"/>
+    <text x="20" y="204" fill="#fde047" font-size="10" font-weight="bold">GPIO 3 (CLK)</text>
+    <circle cx="10" cy="220" r="4.5" fill="#06b6d4" stroke="#67e8f9" stroke-width="1"/>
+    <text x="20" y="224" fill="#67e8f9" font-size="10" font-weight="bold">GPIO 4 (DT)</text>
+    <circle cx="10" cy="240" r="4.5" fill="#a855f7" stroke="#d8b4fe" stroke-width="1"/>
+    <text x="20" y="244" fill="#d8b4fe" font-size="10" font-weight="bold">GPIO 5 (SW)</text>
+
+    <!-- Right Pins -->
+    <circle cx="130" cy="130" r="4.5" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+    <text x="120" y="134" fill="#cbd5e1" font-size="10" font-weight="bold" text-anchor="end">GND</text>
+    <circle cx="130" cy="155" r="4.5" fill="#3b82f6" stroke="#93c5fd" stroke-width="1"/>
+    <text x="120" y="159" fill="#93c5fd" font-size="10" font-weight="bold" text-anchor="end">GPIO 6 (Next)</text>
+    <circle cx="130" cy="180" r="4.5" fill="#ec4899" stroke="#f472b6" stroke-width="1"/>
+    <text x="120" y="184" fill="#f472b6" font-size="10" font-weight="bold" text-anchor="end">GPIO 7 (Prev)</text>
+    <circle cx="130" cy="200" r="4.5" fill="#f59e0b" stroke="#fcd34d" stroke-width="1"/>
+    <text x="120" y="204" fill="#fcd34d" font-size="10" font-weight="bold" text-anchor="end">GPIO 10 (Play)</text>
+    
+    <circle cx="70" cy="180" r="3.5" fill="#38bdf8"/>
+    <text x="70" y="196" fill="#7dd3fc" font-size="8" text-anchor="middle">LED Xanh (GPIO 8)</text>
+  </g>
+
+  <!-- COMPONENT 4: KY-040 -->
+  <g id="encoder" transform="translate(60, 335)">
+    <rect x="0" y="0" width="180" height="150" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    <circle cx="90" cy="55" r="36" fill="#334155" stroke="#94a3b8" stroke-width="3"/>
+    <circle cx="90" cy="55" r="26" fill="#1e293b"/>
+    <circle cx="90" cy="35" r="4" fill="#f8fafc"/>
+    <text x="90" y="105" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">NÚM XOAY KY-040</text>
+    <text x="90" y="120" fill="#94a3b8" font-size="9" text-anchor="middle">(Vặn: Âm Lượng · Nhấn: Dừng/Phát)</text>
+
+    <g transform="translate(180, 20)">
+      <circle cx="0" cy="10" r="4" fill="#eab308"/>
+      <text x="-8" y="14" fill="#eab308" font-size="9" font-weight="bold" text-anchor="end">CLK</text>
+      <circle cx="0" cy="35" r="4" fill="#06b6d4"/>
+      <text x="-8" y="39" fill="#06b6d4" font-size="9" font-weight="bold" text-anchor="end">DT</text>
+      <circle cx="0" cy="60" r="4" fill="#a855f7"/>
+      <text x="-8" y="64" fill="#a855f7" font-size="9" font-weight="bold" text-anchor="end">SW</text>
+      <circle cx="0" cy="85" r="4" fill="#f97316"/>
+      <text x="-8" y="89" fill="#f97316" font-size="9" font-weight="bold" text-anchor="end">+ (VCC)</text>
+      <circle cx="0" cy="110" r="4" fill="#64748b"/>
+      <text x="-8" y="114" fill="#cbd5e1" font-size="9" font-weight="bold" text-anchor="end">GND</text>
+    </g>
+  </g>
+
+  <!-- COMPONENT 5: 3 MECHANICAL SWITCHES -->
+  <g id="switches" transform="translate(710, 305)">
+    <g transform="translate(10, 10)">
+      <rect x="0" y="0" width="70" height="75" rx="6" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+      <rect x="15" y="12" width="40" height="40" rx="4" fill="#0f172a" stroke="#3b82f6" stroke-width="1"/>
+      <text x="35" y="38" fill="#93c5fd" font-size="14" font-weight="bold" text-anchor="middle">⏭</text>
+      <text x="35" y="65" fill="#93c5fd" font-size="9" font-weight="bold" text-anchor="middle">GPIO 6</text>
+      <text x="35" y="-4" fill="#cbd5e1" font-size="10" font-weight="bold" text-anchor="middle">Next Track</text>
+    </g>
+    
+    <g transform="translate(90, 10)">
+      <rect x="0" y="0" width="70" height="75" rx="6" fill="#1e293b" stroke="#ec4899" stroke-width="2"/>
+      <rect x="15" y="12" width="40" height="40" rx="4" fill="#0f172a" stroke="#ec4899" stroke-width="1"/>
+      <text x="35" y="38" fill="#f472b6" font-size="14" font-weight="bold" text-anchor="middle">⏮</text>
+      <text x="35" y="65" fill="#f472b6" font-size="9" font-weight="bold" text-anchor="middle">GPIO 7</text>
+      <text x="35" y="-4" fill="#cbd5e1" font-size="10" font-weight="bold" text-anchor="middle">Prev Track</text>
+    </g>
+
+    <g transform="translate(170, 10)">
+      <rect x="0" y="0" width="70" height="75" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="15" y="12" width="40" height="40" rx="4" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
+      <text x="35" y="38" fill="#fcd34d" font-size="14" font-weight="bold" text-anchor="middle">⏯</text>
+      <text x="35" y="65" fill="#fcd34d" font-size="9" font-weight="bold" text-anchor="middle">GPIO 10</text>
+      <text x="35" y="-4" fill="#cbd5e1" font-size="10" font-weight="bold" text-anchor="middle">Play/Pause</text>
+    </g>
+
+    <text x="125" y="112" fill="#94a3b8" font-size="10" text-anchor="middle">*Mỗi phím: 1 chân vào GPIO, 1 chân còn lại nối chung về mass (GND)</text>
+  </g>
+
+  <!-- COMPONENT 6: DẢI ĐÈN LED RGB WS2812B -->
+  <g id="led-strip" transform="translate(720, 475)">
+    <rect x="0" y="0" width="240" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="120" y="24" fill="#0f172a" font-size="11" font-weight="extrabold" text-anchor="middle">DẢI ĐÈN LED RGB WS2812B</text>
+    
+    <g transform="translate(30, 40)">
+      <rect x="0" y="0" width="40" height="40" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+      <circle cx="20" cy="20" r="14" fill="#ec4899" opacity="0.9"/>
+    </g>
+    <g transform="translate(100, 40)">
+      <rect x="0" y="0" width="40" height="40" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+      <circle cx="20" cy="20" r="14" fill="#06b6d4" opacity="0.9"/>
+    </g>
+    <g transform="translate(170, 40)">
+      <rect x="0" y="0" width="40" height="40" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+      <circle cx="20" cy="20" r="14" fill="#f59e0b" opacity="0.9"/>
+    </g>
+
+    <circle cx="10" cy="30" r="4.5" fill="#22c55e"/>
+    <text x="20" y="34" fill="#15803d" font-size="9.5" font-weight="bold">DIN (GPIO 2)</text>
+    <circle cx="10" cy="60" r="4.5" fill="#ef4444"/>
+    <text x="20" y="64" fill="#b91c1c" font-size="9.5" font-weight="bold">+5V</text>
+    <circle cx="10" cy="90" r="4.5" fill="#334155"/>
+    <text x="20" y="94" fill="#334155" font-size="9.5" font-weight="bold">GND</text>
+  </g>
+</svg>

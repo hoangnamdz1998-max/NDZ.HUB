@@ -633,11 +633,143 @@ function onProductChange() {
   });
 
   updateConfirmedBoardName();
+  updateHardwareCard(prodId);
   if (checkBoardType) {
     checkBoardType.checked = false;
     if (itemCheckBoardType) itemCheckBoardType.classList.remove("checked");
   }
   refreshFlashButtonState();
+}
+
+function updateHardwareCard(prodId) {
+  const isEn = getCurrentLang() === "en";
+  const chipPillsEl = document.getElementById("board-chip-pills-wrap");
+  const specImgEl = document.getElementById("board-spec-img");
+  const overlayBadgeEl = document.getElementById("board-img-overlay-badge");
+  const titleEl = document.getElementById("board-spec-title");
+  const descEl = document.getElementById("board-spec-desc");
+  const featuresGridEl = document.getElementById("board-features-grid");
+  const calloutEl = document.getElementById("board-guide-callout");
+
+  if (prodId === "dock-macro") {
+    if (chipPillsEl) {
+      chipPillsEl.innerHTML = `
+        <span class="board-chip-pill" style="background: #059669; color: #fff; font-weight: bold;">ESP32-C3 SuperMini · 160MHz</span>
+        <span class="board-chip-pill pill-sub">BLE 5.0 · 4MB Flash</span>
+      `;
+    }
+    if (specImgEl) {
+      specImgEl.src = "assets/so-do-di-day-dock-c3.svg";
+      specImgEl.alt = isEn ? "Detailed Wiring Diagram for Macro Keyboard Dock (ESP32-C3)" : "Sơ đồ đi dây chi tiết Đế Dock Phím Cơ Macro (ESP32-C3)";
+    }
+    if (overlayBadgeEl) {
+      overlayBadgeEl.textContent = isEn ? "🔍 Wiring Diagram & 2 Type-C Ports (Click to zoom)" : "🔍 Sơ đồ đi dây chi tiết & 2 Cổng Type-C (Bấm phóng to)";
+    }
+    if (titleEl) {
+      titleEl.textContent = isEn ? "Macro Keyboard Dock & RGB Rotary Controller (ESP32-C3)" : "Đế Dock Phím Cơ Macro & Núm Xoay RGB (ESP32-C3)";
+    }
+    if (descEl) {
+      descEl.innerHTML = isEn
+        ? "Powered by <b>ESP32-C3 Super Mini</b> + Type-C Battery Charging Module, KY-040 Volume Rotary Knob, 3 Mechanical Switches (Next/Prev/Pause) and WS2812B RGB Underglow LED Strip."
+        : "Trang bị vi điều khiển <b>ESP32-C3 Super Mini</b> kết hợp Mạch sạc pin Type-C, Núm xoay KY-040 chỉnh âm lượng, 3 switch phím cơ macro và Dải đèn LED RGB WS2812B.";
+    }
+    if (featuresGridEl) {
+      featuresGridEl.innerHTML = `
+        <div class="board-feature-item">
+          <span class="feat-icon">🎛️</span>
+          <div class="feat-text-wrap">
+            <div class="feat-label">${isEn ? "Rotary Encoder:" : "Núm xoay:"}</div>
+            <div class="feat-val">KY-040 (GPIO 3, 4, 5)</div>
+          </div>
+        </div>
+        <div class="board-feature-item">
+          <span class="feat-icon">⌨️</span>
+          <div class="feat-text-wrap">
+            <div class="feat-label">${isEn ? "Macro Keys:" : "Phím cơ:"}</div>
+            <div class="feat-val">${isEn ? "3 Switches (GPIO 6, 7, 10)" : "3 Switch cơ (GPIO 6, 7, 10)"}</div>
+          </div>
+        </div>
+        <div class="board-feature-item">
+          <span class="feat-icon">💡</span>
+          <div class="feat-text-wrap">
+            <div class="feat-label">${isEn ? "LED Strip:" : "Đèn LED RGB:"}</div>
+            <div class="feat-val">WS2812B (GPIO 2 - Data)</div>
+          </div>
+        </div>
+        <div class="board-feature-item">
+          <span class="feat-icon">🔌</span>
+          <div class="feat-text-wrap">
+            <div class="feat-label">${isEn ? "Flash Port:" : "Cổng nạp:"}</div>
+            <div class="feat-val" style="color: #10b981; font-weight: bold;">Type-C trên ESP32-C3</div>
+          </div>
+        </div>
+      `;
+    }
+    if (calloutEl) {
+      calloutEl.innerHTML = isEn
+        ? "💡 <b>Important USB Port Notice:</b> Connect your USB Type-C cable to the <b>ESP32-C3 Super Mini port</b> to flash code (do NOT plug into the battery charger board, as it is only for charging). Hold the <b>BOOT</b> button while plugging if needed."
+        : "💡 <b>Lưu ý quan trọng:</b> Cắm cáp Type-C vào <b>cổng Type-C trên bo ESP32-C3 Super Mini</b> để nạp code (không cắm cổng Type-C trên mạch sạc pin vì cổng đó chỉ dùng sạc pin). Giữ nút <b>BOOT</b> khi cắm cáp nếu cần vào chế độ Bootloader.";
+    }
+  } else {
+    if (chipPillsEl) {
+      chipPillsEl.innerHTML = `
+        <span class="board-chip-pill">ESP32-S3 · 240MHz</span>
+        <span class="board-chip-pill pill-sub">16MB Flash · 8MB PSRAM</span>
+      `;
+    }
+    if (specImgEl) {
+      specImgEl.src = "assets/board-esp32s3-2.8.jpg";
+      specImgEl.alt = isEn ? "ESP32-S3 2.8 inch Touch Display Board" : "Bo mạch ESP32-S3 Màn hình 2.8 inch";
+    }
+    if (overlayBadgeEl) {
+      overlayBadgeEl.textContent = isEn ? "🔍 Real Board & Components Photo (Click to zoom)" : "🔍 Ảnh bo mạch & linh kiện thực tế (Bấm phóng to)";
+    }
+    if (titleEl) {
+      titleEl.textContent = isEn ? "ESP32-S3 2.8\" Touch Display Board" : "Bo Mạch Màn Hình 2.8\" Cảm Ứng ESP32-S3";
+    }
+    if (descEl) {
+      descEl.innerHTML = isEn
+        ? "Powered by high-performance <b>ESP32-S3 Dual-Core 240MHz</b>, built-in 2.8-inch color capacitive touch LCD, microphone and mini JST speaker connector."
+        : "Trang bị chip <b>ESP32-S3 Dual-Core 240MHz</b> mạnh mẽ, tích hợp sẵn màn hình LCD cảm ứng 2.8 inch, micro thu âm đàm thoại và cổng cắm loa ngoài mini.";
+    }
+    if (featuresGridEl) {
+      featuresGridEl.innerHTML = `
+        <div class="board-feature-item">
+          <span class="feat-icon">🖥️</span>
+          <div class="feat-text-wrap">
+            <div class="feat-label">${isEn ? "Display:" : "Màn hình:"}</div>
+            <div class="feat-val">${isEn ? "2.8\" Color Touch LCD" : "LCD 2.8\" Cảm ứng màu"}</div>
+          </div>
+        </div>
+        <div class="board-feature-item">
+          <span class="feat-icon">⚡</span>
+          <div class="feat-text-wrap">
+            <div class="feat-label">${isEn ? "Processor:" : "Vi xử lý:"}</div>
+            <div class="feat-val">ESP32-S3 (240MHz)</div>
+          </div>
+        </div>
+        <div class="board-feature-item">
+          <span class="feat-icon">🔊</span>
+          <div class="feat-text-wrap">
+            <div class="feat-label">${isEn ? "Audio:" : "Âm thanh:"}</div>
+            <div class="feat-val">${isEn ? "Onboard Mic + JST Speaker" : "Mic trên bo + Jack Loa JST"}</div>
+          </div>
+        </div>
+        <div class="board-feature-item">
+          <span class="feat-icon">🔌</span>
+          <div class="feat-text-wrap">
+            <div class="feat-label">${isEn ? "Flash Port:" : "Cổng nạp:"}</div>
+            <div class="feat-val">Type-C (Web Serial)</div>
+          </div>
+        </div>
+      `;
+    }
+    if (calloutEl) {
+      calloutEl.innerHTML = isEn
+        ? "💡 <b>Connection notice:</b> Plug the Type-C cable into the board's USB port. Remember to connect the 2-pin mini speaker to the JST port for Xiaozhi voice assistant."
+        : "💡 <b>Lưu ý khi cắm:</b> Cắm cáp Type-C vào cổng USB của bo mạch. Nhớ cắm giắc loa mini 2 dây (Đỏ/Đen) vào cổng JST trên bo để phát âm thanh trợ lý Xiaozhi.";
+    }
+  }
 }
 
 // 3. Quản lý Navigation Tabs (Top Navigation & Floating Bottom Dock)
@@ -1747,6 +1879,7 @@ onLanguageChange(() => {
   populateProducts();
   updateFlashAllowanceUI();
   updateConfirmedBoardName();
+  updateHardwareCard(selectProduct?.value);
   refreshFlashButtonState();
   const activeThumb = document.querySelector(".hub-thumb-btn.active");
   if (activeThumb && hubGalleryBadge) {
