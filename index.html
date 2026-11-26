@@ -229,55 +229,70 @@
 
               <!-- SUB TAB 1: SẢN PHẨM THƯƠNG MẠI & BẢN QUYỀN -->
               <div id="tab-product" class="tab-content active">
-                <div class="form-group">
-                  <label for="select-product" data-i18n="label_select_product">Chọn phần cứng bo mạch cần nạp:</label>
-                  <select id="select-product" class="form-select"></select>
+                <div class="form-group board-select-group">
+                  <label for="select-product" class="label-select-board">
+                    <span class="label-title-wrap">
+                      <span class="label-icon">🎯</span>
+                      <span data-i18n="label_select_product">Chọn phần cứng bo mạch cần nạp:</span>
+                    </span>
+                    <span class="board-select-badge" data-i18n="board_select_badge">⚡ Bo mạch chuẩn chính hãng NDZ</span>
+                  </label>
+                  <select id="select-product" class="form-select form-select-board"></select>
                 </div>
 
-                <!-- Khung nhận diện phần cứng trực quan kèm ảnh thực tế -->
+                <!-- Khung nhận diện phần cứng trực quan kèm ảnh thực tế (Phóng to & Nổi bật) -->
                 <div class="board-hardware-card" id="board-hardware-card">
                   <div class="board-card-header">
-                    <span class="board-tag" data-i18n="board_tag">⚡ Nhận diện phần cứng tương thích</span>
-                    <span class="board-chip-pill">ESP32-S3 · 240MHz</span>
+                    <div class="board-tag-wrap">
+                      <span class="live-pulse-dot"></span>
+                      <span class="board-tag" data-i18n="board_tag">⚡ Nhận diện phần cứng tương thích</span>
+                    </div>
+                    <div class="board-chip-pills-wrap">
+                      <span class="board-chip-pill">ESP32-S3 · 240MHz</span>
+                      <span class="board-chip-pill pill-sub">16MB Flash · 8MB PSRAM</span>
+                    </div>
                   </div>
                   
                   <div class="board-card-body">
-                    <!-- Ảnh trực quan bo mạch phần cứng thực tế -->
+                    <!-- Ảnh trực quan bo mạch phần cứng thực tế (To rõ nét) -->
                     <div class="board-image-wrapper" title="Bấm vào để xem ảnh bo mạch phóng to">
                       <img src="assets/board-esp32s3-2.8.jpg" alt="Bo mạch ESP32-S3 Màn hình 2.8 inch" class="board-spec-img" id="board-spec-img">
-                      <span class="board-img-overlay-badge" data-i18n="board_img_overlay">🔍 Ảnh bo mạch & linh kiện</span>
+                      <span class="board-img-overlay-badge" data-i18n="board_img_overlay">🔍 Ảnh bo mạch & linh kiện thực tế (Bấm phóng to)</span>
                     </div>
 
                     <!-- Chi tiết thông số bo mạch -->
                     <div class="board-spec-details">
-                      <h4 class="board-spec-title" data-i18n="board_spec_title">Bo Mạch Màn Hình 2.8" Cảm Ứng ESP32-S3</h4>
+                      <div class="board-spec-head-row">
+                        <h4 class="board-spec-title" data-i18n="board_spec_title">Bo Mạch Màn Hình 2.8" Cảm Ứng ESP32-S3</h4>
+                        <span class="board-target-verified-badge" data-i18n="board_verified_badge">✓ Đã tương thích 100%</span>
+                      </div>
                       <p class="board-spec-desc" data-i18n="board_spec_desc">Trang bị chip <b>ESP32-S3 Dual-Core 240MHz</b> mạnh mẽ, tích hợp sẵn màn hình LCD cảm ứng 2.8 inch, micro thu âm đàm thoại và cổng cắm loa ngoài mini.</p>
                       
                       <div class="board-features-grid">
                         <div class="board-feature-item">
                           <span class="feat-icon">🖥️</span>
-                          <div>
+                          <div class="feat-text-wrap">
                             <div class="feat-label" data-i18n="feat_screen_label">Màn hình:</div>
                             <div class="feat-val" data-i18n="feat_screen_val">LCD 2.8" Cảm ứng màu</div>
                           </div>
                         </div>
                         <div class="board-feature-item">
                           <span class="feat-icon">⚡</span>
-                          <div>
+                          <div class="feat-text-wrap">
                             <div class="feat-label" data-i18n="feat_mcu_label">Vi xử lý:</div>
                             <div class="feat-val" data-i18n="feat_mcu_val">ESP32-S3 (240MHz)</div>
                           </div>
                         </div>
                         <div class="board-feature-item">
                           <span class="feat-icon">🔊</span>
-                          <div>
+                          <div class="feat-text-wrap">
                             <div class="feat-label" data-i18n="feat_audio_label">Âm thanh:</div>
                             <div class="feat-val" data-i18n="feat_audio_val">Mic trên bo + Jack Loa JST</div>
                           </div>
                         </div>
                         <div class="board-feature-item">
                           <span class="feat-icon">🔌</span>
-                          <div>
+                          <div class="feat-text-wrap">
                             <div class="feat-label" data-i18n="feat_port_label">Cổng nạp:</div>
                             <div class="feat-val" data-i18n="feat_port_val">Type-C (Web Serial)</div>
                           </div>
