@@ -650,6 +650,10 @@ function updateHardwareCard(prodId) {
   const descEl = document.getElementById("board-spec-desc");
   const featuresGridEl = document.getElementById("board-features-grid");
   const calloutEl = document.getElementById("board-guide-callout");
+  const imgTabsEl = document.getElementById("board-img-tabs");
+  const btnTabDiagram = document.getElementById("btn-tab-diagram");
+  const btnTabRealPhoto = document.getElementById("btn-tab-realphoto");
+  const hwLinksWrapEl = document.getElementById("board-hardware-links-wrap");
 
   if (prodId === "dock-macro") {
     if (chipPillsEl) {
@@ -710,6 +714,111 @@ function updateHardwareCard(prodId) {
         ? "💡 <b>Important USB Port Notice:</b> Connect your USB Type-C cable to the <b>ESP32-C3 Super Mini port</b> to flash code (do NOT plug into the battery charger board, as it is only for charging). Hold the <b>BOOT</b> button while plugging if needed."
         : "💡 <b>Lưu ý quan trọng:</b> Cắm cáp Type-C vào <b>cổng Type-C trên bo ESP32-C3 Super Mini</b> để nạp code (không cắm cổng Type-C trên mạch sạc pin vì cổng đó chỉ dùng sạc pin). Giữ nút <b>BOOT</b> khi cắm cáp nếu cần vào chế độ Bootloader.";
     }
+
+    // Hiển thị tabs chuyển đổi ảnh (Sơ đồ / Ảnh thực tế)
+    if (imgTabsEl) {
+      imgTabsEl.style.display = "flex";
+      if (btnTabDiagram && btnTabRealPhoto) {
+        btnTabDiagram.classList.add("active");
+        btnTabRealPhoto.classList.remove("active");
+        btnTabDiagram.onclick = (e) => {
+          e.stopPropagation();
+          if (specImgEl) {
+            specImgEl.src = "assets/so-do-di-day-dock-c3.svg";
+            specImgEl.alt = isEn ? "Detailed Wiring Diagram for Macro Keyboard Dock (ESP32-C3)" : "Sơ đồ đi dây chi tiết Đế Dock Phím Cơ Macro (ESP32-C3)";
+          }
+          if (overlayBadgeEl) {
+            overlayBadgeEl.textContent = isEn ? "🔍 Wiring Diagram & 2 Type-C Ports (Click to zoom)" : "🔍 Sơ đồ đi dây chi tiết & 2 Cổng Type-C (Bấm phóng to)";
+          }
+          btnTabDiagram.classList.add("active");
+          btnTabRealPhoto.classList.remove("active");
+        };
+        btnTabRealPhoto.onclick = (e) => {
+          e.stopPropagation();
+          if (specImgEl) {
+            specImgEl.src = "assets/board-esp32c3-supermini.jpg";
+            specImgEl.alt = isEn ? "ESP32-C3 Super Mini Development Board Photo" : "Ảnh thực tế bo mạch ESP32-C3 Super Mini";
+          }
+          if (overlayBadgeEl) {
+            overlayBadgeEl.textContent = isEn ? "🔍 ESP32-C3 Super Mini Board (Click to zoom)" : "🔍 Ảnh thực tế bo ESP32-C3 Super Mini (Bấm phóng to)";
+          }
+          btnTabRealPhoto.classList.add("active");
+          btnTabDiagram.classList.remove("active");
+        };
+      }
+    }
+
+    // Hiển thị 3 link Shopee linh kiện phần cứng tương thích
+    if (hwLinksWrapEl) {
+      hwLinksWrapEl.innerHTML = `
+        <div class="board-hw-links-header">
+          <div class="board-hw-links-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#ee4d2d"><path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z"/></svg>
+            <span>${isEn ? "Compatible Hardware Components & Purchase Links (Shopee):" : "Linh Kiện Phần Cứng Tương Thích & Link Đặt Mua (Shopee):"}</span>
+          </div>
+          <span class="board-hw-links-subtitle">${isEn ? "Official tested & verified components for NDZ Macro Dock" : "Các linh kiện đã được kiểm nghiệm chạy ổn định 100% với firmware chuẩn của NDZ"}</span>
+        </div>
+
+        <div class="board-hw-links-grid">
+          <!-- Card 1: ESP32-C3 Super Mini -->
+          <div class="board-hw-link-card">
+            <div class="board-hw-card-top">
+              <span class="hw-card-badge badge-mcu">${isEn ? "Main Controller Board" : "Bo Mạch Vi Điều Khiển"}</span>
+              <h5 class="board-hw-card-name">Bo Mạch ESP32-C3 Super Mini</h5>
+              <p class="board-hw-card-desc">${isEn ? "Core MCU with BLE 5.0, 160MHz RISC-V, 4MB Flash. Type-C port used to flash code and Bluetooth HID." : "Vi xử lý chính RISC-V 160MHz, BLE 5.0, 4MB Flash. Cổng Type-C trên bo dùng cắm máy tính nạp code và phát Bluetooth."}</p>
+            </div>
+            <div class="board-hw-card-bottom">
+              <div class="board-hw-card-meta">
+                <span class="hw-chip-tag">ESP32-C3</span>
+                <span class="hw-port-tag">${isEn ? "Flash Code Port" : "Cổng Nạp Code"}</span>
+              </div>
+              <a href="https://s.shopee.vn/30prag0wsn" target="_blank" rel="noopener noreferrer" class="btn-shopee-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                <span>${isEn ? "Buy on Shopee" : "Mua Bo ESP32-C3 Trên Shopee"}</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 2: Mạch Sạc Xả Tăng Áp 5V 2A Type-C -->
+          <div class="board-hw-link-card">
+            <div class="board-hw-card-top">
+              <span class="hw-card-badge badge-pwr">${isEn ? "Power & Charger Module" : "Mạch Nguồn & Sạc Pin"}</span>
+              <h5 class="board-hw-card-name">Mạch Tăng Áp Sạc Xả Type-C 5V 2A</h5>
+              <p class="board-hw-card-desc">${isEn ? "Boost converter & battery charger for 18650 / Li-ion / Lithium 3.7V batteries with dedicated Type-C charging port." : "Mạch sạc bảo vệ pin 18650 / Li-ion / Lithium 3.7V và tăng áp 5V 2A cấp nguồn nuôi bo mạch qua cổng sạc Type-C riêng."}</p>
+            </div>
+            <div class="board-hw-card-bottom">
+              <div class="board-hw-card-meta">
+                <span class="hw-chip-tag">5V 2A Boost</span>
+                <span class="hw-port-tag">${isEn ? "Battery Charge Port" : "Cổng Sạc Pin"}</span>
+              </div>
+              <a href="https://s.shopee.vn/7pv7Lb9Rfr" target="_blank" rel="noopener noreferrer" class="btn-shopee-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                <span>${isEn ? "Buy on Shopee" : "Mua Mạch Sạc Trên Shopee"}</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 3: Mạch KY-040 Rotary Encoder -->
+          <div class="board-hw-link-card">
+            <div class="board-hw-card-top">
+              <span class="hw-card-badge badge-ctrl">${isEn ? "Rotary Encoder Module" : "Mạch Núm Xoay"}</span>
+              <h5 class="board-hw-card-name">Mạch KY-040 Rotary Encoder (Biến Trở Vô Cấp)</h5>
+              <p class="board-hw-card-desc">${isEn ? "360-degree endless rotary encoder knob with push button for media volume up/down, mute and track switching." : "Núm xoay vô cấp 360 độ kèm nút nhấn switch cơ tích hợp, điều khiển tăng/giảm âm lượng Media Volume và Play/Pause bài hát."}</p>
+            </div>
+            <div class="board-hw-card-bottom">
+              <div class="board-hw-card-meta">
+                <span class="hw-chip-tag">KY-040 360°</span>
+                <span class="hw-port-tag">GPIO 3, 4, 5</span>
+              </div>
+              <a href="https://s.shopee.vn/6AmtMZof39" target="_blank" rel="noopener noreferrer" class="btn-shopee-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                <span>${isEn ? "Buy on Shopee" : "Mua Núm Xoay Trên Shopee"}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
   } else {
     if (chipPillsEl) {
       chipPillsEl.innerHTML = `
@@ -768,6 +877,51 @@ function updateHardwareCard(prodId) {
       calloutEl.innerHTML = isEn
         ? "💡 <b>Connection notice:</b> Plug the Type-C cable into the board's USB port. Remember to connect the 2-pin mini speaker to the JST port for Xiaozhi voice assistant."
         : "💡 <b>Lưu ý khi cắm:</b> Cắm cáp Type-C vào cổng USB của bo mạch. Nhớ cắm giắc loa mini 2 dây (Đỏ/Đen) vào cổng JST trên bo để phát âm thanh trợ lý Xiaozhi.";
+    }
+
+    // Ẩn tabs chuyển đổi ảnh khi chỉ có 1 ảnh
+    if (imgTabsEl) {
+      imgTabsEl.style.display = "none";
+    }
+
+    // Hiển thị thông tin phần cứng chuẩn Freenove ESP32-S3 kèm nút tư vấn đặt mua
+    if (hwLinksWrapEl) {
+      hwLinksWrapEl.innerHTML = `
+        <div class="board-hw-links-header">
+          <div class="board-hw-links-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#3b82f6"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            <span>${isEn ? "Compatible Hardware Kit & Consultation:" : "Phần Cứng Tương Thích & Đặt Mua Trọn Bộ:"}</span>
+          </div>
+          <span class="board-hw-links-subtitle">${isEn ? "Official supported hardware for Xiaozhi Vietnamese AI Voice Assistant" : "Bo mạch chuẩn chính hãng đã nạp sẵn bootloader & tương thích 100% với firmware Xiaozhi AI"}</span>
+        </div>
+
+        <div class="board-hw-single-card">
+          <div class="board-hw-single-info">
+            <span class="hw-card-badge badge-mcu">${isEn ? "All-in-One Smart Display Board" : "Bo Mạch Màn Hình All-in-One"}</span>
+            <h5 class="board-hw-card-name" style="margin-top: 4px;">Bo Mạch Freenove ESP32-S3 2.8" LCD Cảm Ứng (Kèm Loa & Mic)</h5>
+            <p class="board-hw-card-desc">${isEn ? "Equipped with ESP32-S3 (16MB Flash, 8MB PSRAM), integrated 2.8-inch capacitive touch screen, microphone and external speaker port." : "Bo mạch tích hợp sẵn màn hình màu cảm ứng điện dung 2.8 inch, vi xử lý ESP32-S3 16MB Flash 8MB PSRAM, micro thu âm đàm thoại và cổng cắm loa ngoài mini. Cắm cáp Type-C nạp firmware là chạy ngay."}</p>
+          </div>
+          <div class="board-hw-single-action">
+            <button type="button" class="btn btn-primary btn-order-action" data-product-name="Hub Màn Hình 2.8 Cảm Ứng (Bo Mạch Hoàn Thiện)" style="background: #0068ff;">
+              💬 ${isEn ? "Contact & Order via Zalo" : "Nhắn Tin Đặt Mua Bo Mạch (Zalo)"}
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Gắn sự kiện mở modal order cho nút tư vấn vừa tạo
+      const newOrderBtn = hwLinksWrapEl.querySelector(".btn-order-action");
+      if (newOrderBtn) {
+        newOrderBtn.addEventListener("click", () => {
+          const prodName = newOrderBtn.dataset.productName;
+          if (orderProductTitle) {
+            orderProductTitle.textContent = prodName ? `Đặt Hàng: ${prodName}` : "Tư Vấn & Đặt Hàng NDZ HUB";
+          }
+          if (modalOrder) {
+            modalOrder.classList.add("active");
+          }
+        });
+      }
     }
   }
 }

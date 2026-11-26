@@ -254,10 +254,18 @@
                   </div>
                   
                   <div class="board-card-body">
-                    <!-- Ảnh trực quan bo mạch phần cứng thực tế (To rõ nét) -->
-                    <div class="board-image-wrapper" title="Bấm vào để xem ảnh bo mạch phóng to">
-                      <img src="assets/board-esp32s3-2.8.jpg" alt="Bo mạch ESP32-S3 Màn hình 2.8 inch" class="board-spec-img" id="board-spec-img">
-                      <span class="board-img-overlay-badge" id="board-img-overlay-badge" data-i18n="board_img_overlay">🔍 Ảnh bo mạch & linh kiện thực tế (Bấm phóng to)</span>
+                    <!-- Cột ảnh bo mạch & nút chuyển đổi ảnh -->
+                    <div class="board-img-col">
+                      <!-- Ảnh trực quan bo mạch phần cứng thực tế (To rõ nét) -->
+                      <div class="board-image-wrapper" title="Bấm vào để xem ảnh phóng to">
+                        <img src="assets/board-esp32s3-2.8.jpg" alt="Bo mạch ESP32-S3 Màn hình 2.8 inch" class="board-spec-img" id="board-spec-img">
+                        <span class="board-img-overlay-badge" id="board-img-overlay-badge" data-i18n="board_img_overlay">🔍 Ảnh bo mạch & linh kiện thực tế (Bấm phóng to)</span>
+                      </div>
+                      <!-- Nút chuyển đổi ảnh khi có nhiều ảnh (Sơ đồ / Ảnh thực tế) -->
+                      <div class="board-img-tabs" id="board-img-tabs" style="display: none;">
+                        <button type="button" class="btn-img-tab active" id="btn-tab-diagram">📊 Sơ đồ đi dây</button>
+                        <button type="button" class="btn-img-tab" id="btn-tab-realphoto">📷 Ảnh ESP32-C3</button>
+                      </div>
                     </div>
 
                     <!-- Chi tiết thông số bo mạch -->
@@ -304,6 +312,9 @@
                       </div>
                     </div>
                   </div>
+
+                  <!-- Danh sách link mua linh kiện phần cứng tương thích -->
+                  <div class="board-hardware-links-wrap" id="board-hardware-links-wrap"></div>
                 </div>
 
                 <!-- Product description box with real image preview -->

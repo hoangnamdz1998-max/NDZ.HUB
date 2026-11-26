@@ -1051,6 +1051,239 @@ header.site-header {
   line-height: 1.55;
 }
 
+/* Image Column & Toggle Tabs */
+.board-img-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.board-img-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-img-tab {
+  flex: 1;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 7px 10px;
+  background: #191e2e;
+  color: #94a3b8;
+  border: 1.5px solid #334155;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.btn-img-tab:hover {
+  color: #ffffff;
+  border-color: #3b82f6;
+  background: #20273a;
+}
+
+.btn-img-tab.active {
+  background: rgba(37, 99, 235, 0.25);
+  color: #93c5fd;
+  border-color: #3b82f6;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.25);
+}
+
+/* Board Hardware Compatible Links Section */
+.board-hardware-links-wrap {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1.5px dashed rgba(255, 255, 255, 0.15);
+}
+
+.board-hw-links-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.board-hw-links-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: #f8fafc;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.board-hw-links-subtitle {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  padding-left: 28px;
+}
+
+.board-hw-links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .board-hw-links-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.board-hw-link-card {
+  background: #141824;
+  border: 1.5px solid #28334a;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.board-hw-link-card:hover {
+  transform: translateY(-3px);
+  border-color: #ee4d2d;
+  box-shadow: 0 8px 24px rgba(238, 77, 45, 0.25);
+}
+
+.board-hw-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hw-card-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.badge-mcu {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+  border: 1px solid #10b981;
+}
+
+.badge-pwr {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+  border: 1px solid #f59e0b;
+}
+
+.badge-ctrl {
+  background: rgba(168, 85, 247, 0.2);
+  color: #c084fc;
+  border: 1px solid #a855f7;
+}
+
+.board-hw-card-name {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.board-hw-card-desc {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.board-hw-card-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.board-hw-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hw-chip-tag, .hw-port-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.hw-chip-tag {
+  background: #1e293b;
+  color: #38bdf8;
+  border: 1px solid #334155;
+}
+
+.hw-port-tag {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.btn-shopee-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #ee4d2d 0%, #ff5722 100%);
+  color: #ffffff !important;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 9px 14px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(238, 77, 45, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-shopee-link:hover {
+  background: linear-gradient(135deg, #d73211 0%, #ee4d2d 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(238, 77, 45, 0.6);
+}
+
+/* Single Hardware Info Card (hub-touch) */
+.board-hw-single-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #141824;
+  border: 1.5px solid #28334a;
+  border-radius: 14px;
+  padding: 18px 20px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.board-hw-single-info {
+  flex: 1;
+  min-width: 260px;
+}
+
+.board-hw-single-action {
+  flex-shrink: 0;
+}
+
 /* Product Meta Box */
 .product-meta {
   background: #191b24;
