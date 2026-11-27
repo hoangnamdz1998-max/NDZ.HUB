@@ -256,11 +256,11 @@
                   <div class="board-card-body">
                     <!-- Cột ảnh bo mạch & nút chuyển đổi ảnh -->
                     <div class="board-img-col">
-                      <!-- Ảnh trực quan bo mạch phần cứng thực tế (To rõ nét) -->
-                      <div class="board-image-wrapper" title="Bấm vào để xem ảnh phóng to">
+                      <!-- Ảnh trực quan bo mạch phần cứng thực tế (Bấm mở link Shopee) -->
+                      <a href="https://s.shopee.vn/1BNzJeZ9XY" target="_blank" rel="noopener noreferrer" class="board-image-wrapper" id="board-image-link" title="Bấm vào để mở link mua bo mạch trên Shopee (Mở tab mới)">
                         <img src="assets/board-esp32s3-2.8.jpg" alt="Bo mạch ESP32-S3 Màn hình 2.8 inch" class="board-spec-img" id="board-spec-img">
-                        <span class="board-img-overlay-badge" id="board-img-overlay-badge" data-i18n="board_img_overlay">🔍 Ảnh bo mạch & linh kiện thực tế (Bấm phóng to)</span>
-                      </div>
+                        <span class="board-img-overlay-badge" id="board-img-overlay-badge" data-i18n="board_img_overlay">🛒 Mua bo mạch trên Shopee (Bấm mở link) ↗</span>
+                      </a>
                       <!-- Nút chuyển đổi ảnh khi có nhiều ảnh (Sơ đồ / Ảnh thực tế) -->
                       <div class="board-img-tabs" id="board-img-tabs" style="display: none;">
                         <button type="button" class="btn-img-tab active" id="btn-tab-diagram">📊 Sơ đồ đi dây</button>
@@ -272,7 +272,10 @@
                     <div class="board-spec-details">
                       <div class="board-spec-head-row">
                         <h4 class="board-spec-title" id="board-spec-title" data-i18n="board_spec_title">Bo Mạch Màn Hình 2.8" Cảm Ứng ESP32-S3</h4>
-                        <span class="board-target-verified-badge" data-i18n="board_verified_badge">✓ Đã tương thích 100%</span>
+                        <div class="board-spec-actions-badges">
+                          <span class="board-target-verified-badge" data-i18n="board_verified_badge">✓ Đã tương thích 100%</span>
+                          <a href="https://s.shopee.vn/1BNzJeZ9XY" target="_blank" rel="noopener noreferrer" class="board-shopee-pill-btn" id="board-shopee-pill-btn" data-i18n="board_shopee_btn">🛒 Mua Shopee ↗</a>
+                        </div>
                       </div>
                       <p class="board-spec-desc" id="board-spec-desc" data-i18n="board_spec_desc">Trang bị chip <b>ESP32-S3 Dual-Core 240MHz</b> mạnh mẽ, tích hợp sẵn màn hình LCD cảm ứng 2.8 inch, micro thu âm đàm thoại và cổng cắm loa ngoài mini.</p>
                       
