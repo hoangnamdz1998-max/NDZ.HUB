@@ -834,7 +834,7 @@ function updateHardwareCard(prodId) {
       boardImgLink.href = "https://s.shopee.vn/1BNzJeZ9XY";
       boardImgLink.target = "_blank";
       boardImgLink.rel = "noopener noreferrer";
-      boardImgLink.title = isEn ? "Click to view and buy board on Shopee" : "Bấm vào để mở link mua bo mạch trên Shopee";
+      boardImgLink.title = isEn ? "Click to open order link" : "Bấm vào để mở link mua bo mạch";
     }
     if (shopeePillBtn) {
       shopeePillBtn.style.display = "inline-flex";
@@ -850,7 +850,7 @@ function updateHardwareCard(prodId) {
       specImgEl.alt = isEn ? "ESP32-S3 2.8 inch Touch Display Board" : "Bo mạch ESP32-S3 Màn hình 2.8 inch";
     }
     if (overlayBadgeEl) {
-      overlayBadgeEl.textContent = isEn ? "🛒 Buy Board on Shopee (Open Link) ↗" : "🛒 Mua bo mạch trên Shopee (Bấm mở link) ↗";
+      overlayBadgeEl.textContent = isEn ? "🛒 Order Hardware Board (Open Link) ↗" : "🛒 Đặt mua bo mạch (Bấm mở link) ↗";
     }
     if (titleEl) {
       titleEl.textContent = isEn ? "ESP32-S3 2.8\" Touch Display Board" : "Bo Mạch Màn Hình 2.8\" Cảm Ứng ESP32-S3";
@@ -1171,7 +1171,7 @@ const btnCloseLightbox = document.getElementById("btn-close-lightbox");
 
 document.querySelectorAll(".product-card-thumb, .board-image-wrapper").forEach(thumb => {
   thumb.addEventListener("click", (e) => {
-    // Nếu là link chuyển trang (ví dụ link mua Shopee của bo mạch), cho phép mở link bình thường, không mở lightbox
+    // Nếu là link chuyển trang (ví dụ link mua của bo mạch), cho phép mở link bình thường, không mở lightbox
     if (thumb.tagName === "A" && thumb.getAttribute("href")) {
       return;
     }
