@@ -141,6 +141,7 @@ export const translations = {
     btn_order_device: "💬 Tư Vấn & Mua Hàng (Zalo)",
     btn_flash_screen: "⚡ Nạp Firmware Màn Hình (ESP32-S3)",
     btn_flash_dock: "⚡ Nạp Firmware Đế Dock (ESP32-C3)",
+    btn_flash_robot_t1: "⚡ Nạp Firmware Robot T1 (ESP32-S3)",
 
     // Robot T1 Complete
     t1_chip_badge: "ESP32 · Bản Pro",
@@ -604,6 +605,7 @@ export const translations = {
     btn_order_device: "💬 Order & Inquiries (Zalo)",
     btn_flash_screen: "⚡ Flash Screen Firmware (ESP32-S3)",
     btn_flash_dock: "⚡ Flash Dock Firmware (ESP32-C3)",
+    btn_flash_robot_t1: "⚡ Flash Robot T1 Firmware (ESP32-S3)",
 
     // Robot T1 Complete
     t1_chip_badge: "ESP32 · Pro Version",

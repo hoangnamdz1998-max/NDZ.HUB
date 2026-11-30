@@ -829,6 +829,136 @@ function updateHardwareCard(prodId) {
         </div>
       `;
     }
+  } else if (prodId === "robot-t1") {
+    if (chipPillsEl) {
+      chipPillsEl.innerHTML = `
+        <span class="board-chip-pill" style="background: #ea580c; color: #fff; font-weight: bold;">ESP32-S3 N16R8 · 240MHz</span>
+        <span class="board-chip-pill pill-sub">16MB Flash · 8MB PSRAM · BLE Track Control</span>
+      `;
+    }
+    if (specImgEl) {
+      specImgEl.src = "assets/robot-t1.jpg";
+      specImgEl.alt = isEn ? "Tracked Robot T1 (ESP32-S3)" : "Robot Bánh Xích T1 (ESP32-S3)";
+    }
+    if (overlayBadgeEl) {
+      overlayBadgeEl.textContent = isEn ? "🔍 Tracked Robot T1 (Click to zoom)" : "🔍 Ảnh thực tế Robot Bánh Xích T1 (Bấm phóng to)";
+    }
+    if (titleEl) {
+      titleEl.textContent = isEn ? "Tracked Robot T1 (ESP32-S3 AI Voice Assistant)" : "Robot Bánh Xích T1 (Trợ Lý AI ESP32-S3)";
+    }
+    if (descEl) {
+      descEl.innerHTML = isEn
+        ? "Powered by high-performance <b>ESP32-S3 Dual-Core 240MHz (16MB Flash, 8MB PSRAM)</b>, built-in microphone, speaker, YouTube/Zing MP3 online music, Google News RSS search and Bluetooth BLE crawler track drive control."
+        : "Trang bị chip <b>ESP32-S3 Dual-Core 240MHz (16MB Flash, 8MB PSRAM)</b>, micro thu âm, loa ngoài, phát nhạc YouTube/Zing MP3, tìm kiếm Google News RSS và điều khiển bánh xích qua Bluetooth BLE.";
+    }
+    if (featuresGridEl) {
+      featuresGridEl.innerHTML = `
+        <div class="board-feature-item">
+          <span class="feat-icon">🤖</span>
+          <div class="feat-text-wrap">
+            <div class="feat-label">${isEn ? "Motion Control:" : "Di chuyển:"}</div>
+            <div class="feat-val">${isEn ? "BLE Crawler Tracks" : "Bánh xích qua BLE"}</div>
+          </div>
+        </div>
+        <div class="board-feature-item">
+          <span class="feat-icon">🎵</span>
+          <div class="feat-text-wrap">
+            <div class="feat-label">${isEn ? "Music & News:" : "Nhạc & Tin tức:"}</div>
+            <div class="feat-val">YouTube, Zing MP3, Google RSS</div>
+          </div>
+        </div>
+        <div class="board-feature-item">
+          <span class="feat-icon">🛑</span>
+          <div class="feat-text-wrap">
+            <div class="feat-label">${isEn ? "Music Stop:" : "Dừng nhạc:"}</div>
+            <div class="feat-val">${isEn ? "Boot button / Voice" : "Nút Boot / Giọng nói"}</div>
+          </div>
+        </div>
+        <div class="board-feature-item">
+          <span class="feat-icon">🔌</span>
+          <div class="feat-text-wrap">
+            <div class="feat-label">${isEn ? "Flash Port:" : "Cổng nạp:"}</div>
+            <div class="feat-val" style="color: #ea580c; font-weight: bold;">Type-C (ESP32-S3)</div>
+          </div>
+        </div>
+      `;
+    }
+    if (calloutEl) {
+      calloutEl.innerHTML = isEn
+        ? "💡 <b>Flashing Notice:</b> Connect your Type-C cable to the <b>ESP32-S3 board</b> on Robot T1. If it doesn't enter flashing mode automatically, hold the <b>BOOT</b> button while plugging in the USB cable."
+        : "💡 <b>Lưu ý khi nạp:</b> Cắm cáp Type-C vào <b>bo ESP32-S3</b> trên Robot T1. Nếu máy tính không tự nhận chế độ nạp, hãy nhấn giữ nút <b>BOOT</b> khi cắm cáp USB.";
+    }
+    if (imgTabsEl) {
+      imgTabsEl.style.display = "none";
+    }
+    if (hwLinksWrapEl) {
+      hwLinksWrapEl.innerHTML = "";
+    }
+  } else if (prodId === "robot-t1-bridge") {
+    if (chipPillsEl) {
+      chipPillsEl.innerHTML = `
+        <span class="board-chip-pill" style="background: #2563eb; color: #fff; font-weight: bold;">ESP32 Dual-Core · 240MHz</span>
+        <span class="board-chip-pill pill-sub">4MB Flash · BLE Motor Bridge · Auto Sleep</span>
+      `;
+    }
+    if (specImgEl) {
+      specImgEl.src = "assets/robot-t1.jpg";
+      specImgEl.alt = isEn ? "Robot T1 Bluetooth Bridge (ESP32)" : "Cầu nối Bluetooth Robot T1 (ESP32)";
+    }
+    if (overlayBadgeEl) {
+      overlayBadgeEl.textContent = isEn ? "🔍 Robot T1 Bluetooth Bridge (Click to zoom)" : "🔍 Mạch Cầu Nối Bluetooth Robot T1 (Bấm phóng to)";
+    }
+    if (titleEl) {
+      titleEl.textContent = isEn ? "Robot T1 Bluetooth Bridge Board (ESP32)" : "Bo Mạch Cầu Nối Bluetooth Robot T1 (ESP32)";
+    }
+    if (descEl) {
+      descEl.innerHTML = isEn
+        ? "UART-to-Bluetooth BLE bridge firmware for Tracked Robot T1 motor control. Features automatic Bluetooth sleep mode to extend battery life when not in use."
+        : "Firmware cầu nối UART sang Bluetooth BLE điều khiển động cơ bánh xích cho Robot T1. Tự động ngắt phát sóng Bluetooth khi không có lệnh để tiết kiệm tối đa pin.";
+    }
+    if (featuresGridEl) {
+      featuresGridEl.innerHTML = `
+        <div class="board-feature-item">
+          <span class="feat-icon">📡</span>
+          <div class="feat-text-wrap">
+            <div class="feat-label">${isEn ? "Protocol:" : "Giao thức:"}</div>
+            <div class="feat-val">UART ↔ BLE 4.2/5.0</div>
+          </div>
+        </div>
+        <div class="board-feature-item">
+          <span class="feat-icon">🔋</span>
+          <div class="feat-text-wrap">
+            <div class="feat-label">${isEn ? "Battery Saver:" : "Tiết kiệm pin:"}</div>
+            <div class="feat-val">${isEn ? "Auto-off after 60s idle" : "Tự tắt BT sau 60s"}</div>
+          </div>
+        </div>
+        <div class="board-feature-item">
+          <span class="feat-icon">⚙️</span>
+          <div class="feat-text-wrap">
+            <div class="feat-label">${isEn ? "Baudrate:" : "Tốc độ baud:"}</div>
+            <div class="feat-val">115200 bps</div>
+          </div>
+        </div>
+        <div class="board-feature-item">
+          <span class="feat-icon">🔌</span>
+          <div class="feat-text-wrap">
+            <div class="feat-label">${isEn ? "Flash Port:" : "Cổng nạp:"}</div>
+            <div class="feat-val" style="color: #2563eb; font-weight: bold;">Micro-USB / Type-C (CH340)</div>
+          </div>
+        </div>
+      `;
+    }
+    if (calloutEl) {
+      calloutEl.innerHTML = isEn
+        ? "💡 <b>Notice:</b> Connect your USB cable to the <b>ESP32 Bluetooth Bridge board</b> (CH340 port) to flash this firmware."
+        : "💡 <b>Lưu ý:</b> Cắm cáp USB vào <b>bo ESP32 cầu nối Bluetooth</b> (cổng CH340) để nạp firmware này.";
+    }
+    if (imgTabsEl) {
+      imgTabsEl.style.display = "none";
+    }
+    if (hwLinksWrapEl) {
+      hwLinksWrapEl.innerHTML = "";
+    }
   } else {
     if (boardImgLink) {
       boardImgLink.href = "https://s.shopee.vn/1BNzJeZ9XY";

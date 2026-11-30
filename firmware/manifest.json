@@ -51,6 +51,66 @@
           }
         }
       ]
+    },
+    {
+      "id": "robot-t1",
+      "name": "ROBOT BÁNH XÍCH T1 (ESP32-S3)",
+      "name_en": "TRACKED ROBOT T1 (ESP32-S3)",
+      "chipFamily": "ESP32-S3",
+      "image": "assets/robot-t1.jpg",
+      "description": "Firmware trợ lý AI Tiếng Việt Xiaozhi dành cho Robot bánh xích T1 (ESP32-S3). Tích hợp phát nhạc YouTube / Zing MP3, tìm kiếm tin tức Google News RSS, tra cứu thời tiết, giá vàng realtime, điều khiển di chuyển bánh xích qua Bluetooth BLE, nút Boot dừng nhạc, chế độ tiết kiệm pin.",
+      "description_en": "Xiaozhi AI assistant firmware for Tracked Robot T1 (ESP32-S3). Features YouTube/Zing MP3 online music, Google News RSS search, real-time weather & gold prices, Bluetooth BLE track drive control, Boot button music stop, battery saver mode.",
+      "price": "Miễn Phí (1 Lần)",
+      "versions": [
+        {
+          "version": "v1.0.0",
+          "releaseDate": "30/11/2026",
+          "modes": {
+            "clean": {
+              "title": "Cài mới hoàn toàn (Clean Install)",
+              "description": "Nạp toàn bộ hệ thống gồm Bootloader, Partition, Model và App sạch từ đầu.",
+              "erase": true,
+              "parts": [
+                { "path": "firmware/robot_t1_merged.bin", "offset": "0x0" }
+              ]
+            },
+            "update": {
+              "title": "Cập nhật ứng dụng (App Only)",
+              "description": "Chỉ nạp lại ứng dụng Xiaozhi chính (giữ nguyên cấu hình WiFi và NVS).",
+              "erase": false,
+              "parts": [
+                { "path": "firmware/robot_t1_xiaozhi.bin", "offset": "0x100000" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "robot-t1-bridge",
+      "name": "CẦU NỐI BLUETOOTH ROBOT T1 (ESP32)",
+      "name_en": "ROBOT T1 BLUETOOTH BRIDGE (ESP32)",
+      "chipFamily": "ESP32",
+      "image": "assets/robot-t1.jpg",
+      "description": "Firmware cầu nối Bluetooth BLE trung gian điều khiển động cơ bánh xích cho Robot T1 (ESP32). Nhận lệnh UART từ ESP32-S3 và điều khiển mạch xe robot, tự động ngắt Bluetooth khi không dùng để tiết kiệm pin.",
+      "description_en": "Bluetooth BLE bridge firmware for Tracked Robot T1 motor control (ESP32). Receives UART commands from ESP32-S3 and controls robot chassis, auto powers down BT to save battery.",
+      "price": "Miễn Phí (1 Lần)",
+      "versions": [
+        {
+          "version": "v1.0.0",
+          "releaseDate": "30/11/2026",
+          "modes": {
+            "clean": {
+              "title": "Cài mới hoàn toàn (Clean Install)",
+              "description": "Nạp toàn bộ firmware cầu nối Bluetooth cho bo ESP32.",
+              "erase": true,
+              "parts": [
+                { "path": "firmware/robot_t1_bt_bridge_merged.bin", "offset": "0x0" }
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }
