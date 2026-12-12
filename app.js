@@ -1938,7 +1938,8 @@ btnFlash.addEventListener("click", async () => {
       for (let i = 0; i < modeObj.parts.length; i++) {
         const part = modeObj.parts[i];
         progressStatusText.textContent = `Đang tải ${part.path}...`;
-        const res = await fetch(part.path);
+        const sep = part.path.includes("?") ? "&" : "?";
+        const res = await fetch(`${part.path}${sep}t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`Không tải được file firmware: ${part.path}`);
         const buffer = await res.arrayBuffer();
         fileArray.push({
