@@ -19,7 +19,10 @@
               "description": "Nạp toàn bộ hệ thống gồm Bootloader, Partition, App và Assets sạch từ đầu.",
               "erase": true,
               "parts": [
-                { "path": "firmware/xiaozhi_freenove_2.8_merged.bin", "offset": "0x0" }
+                {
+                  "path": "firmware/xiaozhi_freenove_2.8_merged.bin",
+                  "offset": "0x0"
+                }
               ]
             }
           }
@@ -45,7 +48,10 @@
               "description": "Nạp toàn bộ firmware điều khiển Phím cơ, Núm xoay và LED RGB cho ESP32-C3 Super Mini.",
               "erase": true,
               "parts": [
-                { "path": "firmware/dock_macro_c3_merged.bin", "offset": "0x0" }
+                {
+                  "path": "firmware/dock_macro_c3_merged.bin",
+                  "offset": "0x0"
+                }
               ]
             }
           }
@@ -58,20 +64,23 @@
       "name_en": "TRACKED ROBOT T1 (ESP32-S3)",
       "chipFamily": "ESP32-S3",
       "image": "assets/robot-t1.jpg",
-      "description": "Firmware trợ lý AI Tiếng Việt Xiaozhi dành cho Robot bánh xích T1 (ESP32-S3). Tích hợp phát nhạc YouTube / Zing MP3, tìm kiếm tin tức Google News RSS, tra cứu thời tiết, giá vàng realtime, điều khiển di chuyển bánh xích qua Bluetooth BLE, nút Boot dừng nhạc, chế độ tiết kiệm pin.",
-      "description_en": "Xiaozhi AI assistant firmware for Tracked Robot T1 (ESP32-S3). Features YouTube/Zing MP3 online music, Google News RSS search, real-time weather & gold prices, Bluetooth BLE track drive control, Boot button music stop, battery saver mode.",
+      "description": "Firmware trợ lý AI Tiếng Việt Xiaozhi dành cho Robot bánh xích T1 (ESP32-S3). Tích hợp phát nhạc YouTube / Zing MP3 (tự mở mắt sẵn sàng nói chuyện khi hết bài), tự đoán sửa lỗi nghe nhầm tiếng Việt, chỉnh độ nhạy micro + Test Nói trực tiếp, tùy chỉnh số giây chạm cảm biến vào cấu hình WiFi, tìm kiếm tin tức Google News RSS, thời tiết, giá vàng realtime, điều khiển di chuyển bánh xích qua Bluetooth BLE, nút Boot dừng nhạc.",
+      "description_en": "Xiaozhi AI assistant firmware for Tracked Robot T1 (ESP32-S3). Features YouTube/Zing MP3 online music (auto-returns to ready-to-talk after playback), Vietnamese ASR phonetic inference, Mic sensitivity + live Voice Test, configurable touch hold seconds for WiFi config, Google News RSS search, real-time weather & gold prices, Bluetooth BLE track drive control, Boot button music stop.",
       "price": "Miễn Phí (1 Lần)",
       "versions": [
         {
-          "version": "v1.0.0",
-          "releaseDate": "30/11/2026",
+          "version": "v1.1.0",
+          "releaseDate": "12/12/2026",
           "modes": {
             "clean": {
               "title": "Cài mới hoàn toàn (Clean Install)",
               "description": "Nạp toàn bộ hệ thống gồm Bootloader, Partition, Model và App sạch từ đầu.",
               "erase": true,
               "parts": [
-                { "path": "firmware/robot_t1_merged.bin", "offset": "0x0" }
+                {
+                  "path": "firmware/robot_t1_merged.bin",
+                  "offset": "0x0"
+                }
               ]
             },
             "update": {
@@ -79,7 +88,10 @@
               "description": "Chỉ nạp lại ứng dụng Xiaozhi chính (giữ nguyên cấu hình WiFi và NVS).",
               "erase": false,
               "parts": [
-                { "path": "firmware/robot_t1_xiaozhi.bin", "offset": "0x100000" }
+                {
+                  "path": "firmware/robot_t1_xiaozhi.bin",
+                  "offset": "0x100000"
+                }
               ]
             }
           }
@@ -105,7 +117,10 @@
               "description": "Nạp toàn bộ firmware cầu nối Bluetooth cho bo ESP32.",
               "erase": true,
               "parts": [
-                { "path": "firmware/robot_t1_bt_bridge_merged.bin", "offset": "0x0" }
+                {
+                  "path": "firmware/robot_t1_bt_bridge_merged.bin",
+                  "offset": "0x0"
+                }
               ]
             }
           }
