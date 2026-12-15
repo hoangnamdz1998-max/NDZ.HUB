@@ -1125,6 +1125,11 @@ document.querySelectorAll(".sub-tabs-nav .tab-btn").forEach(btn => {
     const target = document.getElementById(btn.dataset.tab);
     if (target) target.classList.add("active");
 
+    const leftProductOptions = document.getElementById("left-product-options");
+    if (leftProductOptions) {
+      leftProductOptions.style.display = btn.dataset.tab === "tab-product" ? "" : "none";
+    }
+
     updateConfirmedBoardName();
     if (checkBoardType) {
       checkBoardType.checked = false;

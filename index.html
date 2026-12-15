@@ -197,6 +197,126 @@
                 💡 <b>Mẹo khi mạch không nhận:</b> Nhấn giữ nút <b>BOOT</b> trên bo mạch, nhấn nhả nút <b>EN (RST)</b> rồi nhả nút <b>BOOT</b> ra để vào chế độ nạp (Download Mode).
               </div>
             </div>
+
+            <!-- Card cấu hình phiên bản, xác nhận & tiến hành nạp (chuyển sang cột trái) -->
+            <div class="card">
+              <div id="left-product-options" class="left-product-options">
+                <div class="form-group">
+                  <label for="select-version" data-i18n="label_select_version">Phiên bản Firmware:</label>
+                  <select id="select-version" class="form-select"></select>
+                </div>
+
+                <!-- Chế độ nạp (Cài mới hoàn toàn) -->
+                <div class="form-group">
+                  <label data-i18n="label_mode">Chế độ cài đặt:</label>
+                  <div class="mode-options">
+                    <label class="mode-card selected" id="mode-card-clean" style="cursor: default; width: 100%;">
+                      <input type="radio" name="flash-mode" value="clean" checked style="display: none;">
+                      <div class="title" data-i18n="mode_clean_title">⚡ Cài mới hoàn toàn (Clean Install)</div>
+                      <div class="sub" data-i18n="mode_clean_desc">Tự động xóa trắng bộ nhớ Flash, nạp Bootloader + Phân vùng + Ứng dụng sạch từ đầu.</div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Chính sách nạp miễn phí 1 lần/máy tính & Kích hoạt PRO -->
+                <div class="limit-rule-box" id="limit-rule-box">
+                  <div class="limit-rule-header" id="limit-rule-header">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    <span id="limit-rule-title" data-i18n="limit_rule_title_active">Chính Sách Nạp Miễn Phí (1 Lần / Mỗi Máy Tính):</span>
+                  </div>
+                  <p id="limit-rule-desc" data-i18n="limit_rule_desc_active">Hệ thống hỗ trợ <b>1 lượt nạp miễn phí</b> cho mỗi máy tính. Nếu bạn muốn kích hoạt nạp thêm thiết bị, vui lòng tham gia nhóm Zalo để được hỗ trợ: <a href="https://zalo.me/g/6vrtqpuympv29wyque4x" target="_blank" style="color: #38bdf8; font-weight: 700; text-decoration: underline;">💬 Nhóm Zalo Kích Hoạt Nạp Thêm</a>.</p>
+                  
+                  <div class="limit-rule-actions-row">
+                    <div class="machine-id-badge-inline">
+                      <span class="machine-id-label" data-i18n="label_your_machine_id">Mã máy của bạn:</span>
+                      <code class="machine-id-code" id="display-machine-id">NDZ-MC-....</code>
+                      <button type="button" class="btn-copy-chip" id="btn-copy-machine-id" title="Sao chép mã máy">
+                        📋 <span data-i18n="btn_copy_machine_id">Sao chép</span>
+                      </button>
+                    </div>
+
+                    <button type="button" class="btn-activate-pro-trigger" id="btn-open-activate-pro">
+                      <span data-i18n="btn_open_activate_pro">🔑 Nhập Mã Kích Hoạt PRO / Thêm Lượt</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CÁC BƯỚC TÍCH XÁC NHẬN AN TOÀN TRƯỚC KHI NẠP -->
+              <div class="pre-flash-checklist" id="pre-flash-checklist">
+                <div class="checklist-header">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                  <span data-i18n="checklist_header">Các Bước Tích Xác Nhận Bắt Buộc Trước Khi Nạp:</span>
+                </div>
+
+                <div class="checklist-items">
+                  <!-- Tích 1: Xác nhận đã cắm mạch vào -->
+                  <label class="checklist-item" id="item-check-plugged">
+                    <input type="checkbox" id="check-board-plugged">
+                    <div class="check-content">
+                      <span class="check-title" data-i18n="check1_title">1. Xác nhận đã cắm mạch:</span>
+                      <span class="check-desc" data-i18n="check1_desc">Tôi xác nhận đã cắm bo mạch ESP32 vào cổng USB máy tính qua cáp truyền dữ liệu và đã bấm kết nối thành công.</span>
+                    </div>
+                  </label>
+
+                  <!-- Tích 2: Xác nhận mạch đó là mạch nào -->
+                  <label class="checklist-item" id="item-check-board-type">
+                    <input type="checkbox" id="check-board-type">
+                    <div class="check-content">
+                      <span class="check-title" data-i18n="check2_title">2. Xác nhận đúng loại mạch:</span>
+                      <span class="check-desc">
+                        <span data-i18n="check2_desc_before">Tôi xác nhận bo mạch đang cầm trên tay đúng là: </span>
+                        <b class="highlight-target-board" id="confirm-board-name">ROBOT BÁNH XÍCH N1</b> 
+                        <span data-i18n="check2_desc_after">(khớp với phần cứng cần nạp, tránh nạp nhầm gây hỏng mạch).</span>
+                      </span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- FLASH PROGRESS & ACTION BUTTONS -->
+              <div class="progress-container">
+                <div class="progress-header">
+                  <span class="status-text" id="progress-status-text" data-i18n="progress_ready">Sẵn sàng</span>
+                  <span id="progress-percent" style="font-weight: 700; color: var(--accent);">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="progress-fill"></div>
+                </div>
+              </div>
+
+              <div class="flash-actions-row">
+                <button id="btn-flash" class="btn btn-success" disabled>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                  <span data-i18n="btn_flash_text">Bắt Đầu Nạp Firmware</span>
+                </button>
+
+                <button id="btn-erase" class="btn btn-danger" disabled title="Xóa sạch toàn bộ bộ nhớ flash của ESP" data-i18n="btn_erase_text">
+                  Xóa Flash
+                </button>
+              </div>
+
+              <!-- TERMINAL CONSOLE -->
+              <div class="terminal-card">
+                <div class="terminal-header">
+                  <span data-i18n="console_title">Nhật ký nạp (Console Log):</span>
+                  <div class="actions">
+                    <button type="button" class="terminal-btn" id="btn-copy-log" data-i18n="btn_copy_log">Sao chép</button>
+                    <button type="button" class="terminal-btn" id="btn-clear-log" data-i18n="btn_clear_log">Xóa</button>
+                  </div>
+                </div>
+                <div class="terminal-body" id="terminal-body">
+<span class="log-info" data-i18n="log_ready_init">[Hệ thống] Sẵn sàng. Vui lòng cắm cáp USB và bấm 'Chọn Cổng COM & Kết Nối'.</span>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- Cột 2 (Phải): Chọn Firmware, Bản quyền & Nạp -->
@@ -335,48 +455,6 @@
                     </div>
                   </div>
                 </div>
-
-                <div class="form-group">
-                  <label for="select-version" data-i18n="label_select_version">Phiên bản Firmware:</label>
-                  <select id="select-version" class="form-select"></select>
-                </div>
-
-                <!-- Chế độ nạp (Cài mới hoàn toàn) -->
-                <div class="form-group">
-                  <label data-i18n="label_mode">Chế độ cài đặt:</label>
-                  <div class="mode-options">
-                    <label class="mode-card selected" id="mode-card-clean" style="cursor: default; width: 100%;">
-                      <input type="radio" name="flash-mode" value="clean" checked style="display: none;">
-                      <div class="title" data-i18n="mode_clean_title">⚡ Cài mới hoàn toàn (Clean Install)</div>
-                      <div class="sub" data-i18n="mode_clean_desc">Tự động xóa trắng bộ nhớ Flash, nạp Bootloader + Phân vùng + Ứng dụng sạch từ đầu.</div>
-                    </label>
-                  </div>
-                </div>
-
-                <!-- Chính sách nạp miễn phí 1 lần/máy tính & Kích hoạt PRO -->
-                <div class="limit-rule-box" id="limit-rule-box">
-                  <div class="limit-rule-header" id="limit-rule-header">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5">
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                    </svg>
-                    <span id="limit-rule-title" data-i18n="limit_rule_title_active">Chính Sách Nạp Miễn Phí (1 Lần / Mỗi Máy Tính):</span>
-                  </div>
-                  <p id="limit-rule-desc" data-i18n="limit_rule_desc_active">Hệ thống hỗ trợ <b>1 lượt nạp miễn phí</b> cho mỗi máy tính. Nếu bạn muốn kích hoạt nạp thêm thiết bị, vui lòng tham gia nhóm Zalo để được hỗ trợ: <a href="https://zalo.me/g/6vrtqpuympv29wyque4x" target="_blank" style="color: #38bdf8; font-weight: 700; text-decoration: underline;">💬 Nhóm Zalo Kích Hoạt Nạp Thêm</a>.</p>
-                  
-                  <div class="limit-rule-actions-row">
-                    <div class="machine-id-badge-inline">
-                      <span class="machine-id-label" data-i18n="label_your_machine_id">Mã máy của bạn:</span>
-                      <code class="machine-id-code" id="display-machine-id">NDZ-MC-....</code>
-                      <button type="button" class="btn-copy-chip" id="btn-copy-machine-id" title="Sao chép mã máy">
-                        📋 <span data-i18n="btn_copy_machine_id">Sao chép</span>
-                      </button>
-                    </div>
-
-                    <button type="button" class="btn-activate-pro-trigger" id="btn-open-activate-pro">
-                      <span data-i18n="btn_open_activate_pro">🔑 Nhập Mã Kích Hoạt PRO / Thêm Lượt</span>
-                    </button>
-                  </div>
-                </div>
               </div>
 
               <!-- SUB TAB 2: NẠP FILE TÙY CHỌN .BIN -->
@@ -401,79 +479,6 @@
                     <input type="checkbox" id="check-custom-erase">
                     <span data-i18n="check_custom_erase">Xóa trắng Flash trước khi nạp</span>
                   </label>
-                </div>
-              </div>
-
-              <!-- CÁC BƯỚC TÍCH XÁC NHẬN AN TOÀN TRƯỚC KHI NẠP -->
-              <div class="pre-flash-checklist" id="pre-flash-checklist">
-                <div class="checklist-header">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <path d="M9 11l3 3L22 4"></path>
-                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-                  </svg>
-                  <span data-i18n="checklist_header">Các Bước Tích Xác Nhận Bắt Buộc Trước Khi Nạp:</span>
-                </div>
-
-                <div class="checklist-items">
-                  <!-- Tích 1: Xác nhận đã cắm mạch vào -->
-                  <label class="checklist-item" id="item-check-plugged">
-                    <input type="checkbox" id="check-board-plugged">
-                    <div class="check-content">
-                      <span class="check-title" data-i18n="check1_title">1. Xác nhận đã cắm mạch:</span>
-                      <span class="check-desc" data-i18n="check1_desc">Tôi xác nhận đã cắm bo mạch ESP32 vào cổng USB máy tính qua cáp truyền dữ liệu và đã bấm kết nối thành công.</span>
-                    </div>
-                  </label>
-
-                  <!-- Tích 2: Xác nhận mạch đó là mạch nào -->
-                  <label class="checklist-item" id="item-check-board-type">
-                    <input type="checkbox" id="check-board-type">
-                    <div class="check-content">
-                      <span class="check-title" data-i18n="check2_title">2. Xác nhận đúng loại mạch:</span>
-                      <span class="check-desc">
-                        <span data-i18n="check2_desc_before">Tôi xác nhận bo mạch đang cầm trên tay đúng là: </span>
-                        <b class="highlight-target-board" id="confirm-board-name">ROBOT BÁNH XÍCH N1</b> 
-                        <span data-i18n="check2_desc_after">(khớp với phần cứng cần nạp, tránh nạp nhầm gây hỏng mạch).</span>
-                      </span>
-                    </div>
-                  </label>
-                </div>
-              </div>
-
-              <!-- FLASH PROGRESS & ACTION BUTTONS -->
-              <div class="progress-container">
-                <div class="progress-header">
-                  <span class="status-text" id="progress-status-text" data-i18n="progress_ready">Sẵn sàng</span>
-                  <span id="progress-percent" style="font-weight: 700; color: var(--accent);">0%</span>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" id="progress-fill"></div>
-                </div>
-              </div>
-
-              <div style="display: grid; grid-template-columns: 1fr 140px; gap: 12px;">
-                <button id="btn-flash" class="btn btn-success" disabled>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                  </svg>
-                  <span data-i18n="btn_flash_text">Bắt Đầu Nạp Firmware</span>
-                </button>
-
-                <button id="btn-erase" class="btn btn-danger" disabled title="Xóa sạch toàn bộ bộ nhớ flash của ESP" data-i18n="btn_erase_text">
-                  Xóa Flash
-                </button>
-              </div>
-
-              <!-- TERMINAL CONSOLE -->
-              <div class="terminal-card">
-                <div class="terminal-header">
-                  <span data-i18n="console_title">Nhật ký nạp (Console Log):</span>
-                  <div class="actions">
-                    <button type="button" class="terminal-btn" id="btn-copy-log" data-i18n="btn_copy_log">Sao chép</button>
-                    <button type="button" class="terminal-btn" id="btn-clear-log" data-i18n="btn_clear_log">Xóa</button>
-                  </div>
-                </div>
-                <div class="terminal-body" id="terminal-body">
-<span class="log-info" data-i18n="log_ready_init">[Hệ thống] Sẵn sàng. Vui lòng cắm cáp USB và bấm 'Chọn Cổng COM & Kết Nối'.</span>
                 </div>
               </div>
 

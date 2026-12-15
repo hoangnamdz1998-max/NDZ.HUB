@@ -92,7 +92,7 @@ a:hover {
 
 .container {
   width: 100%;
-  max-width: 1160px;
+  max-width: 1220px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -452,9 +452,31 @@ header.site-header {
 /* 2-Column Grid Layout */
 .layout-grid {
   display: grid;
-  grid-template-columns: 370px 1fr;
+  grid-template-columns: 430px 1fr;
   gap: 24px;
   align-items: start;
+}
+
+.col-hardware {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.left-product-options {
+  margin-bottom: 18px;
+}
+
+.flash-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .flash-actions-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 960px) {
@@ -1492,7 +1514,7 @@ header.site-header {
   border: 2px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 16px 18px;
-  margin-top: 18px;
+  margin-top: 0;
   margin-bottom: 6px;
   box-shadow: var(--shadow-sm);
 }
