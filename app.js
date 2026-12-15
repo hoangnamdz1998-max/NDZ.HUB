@@ -149,14 +149,82 @@ function addBonusFlashes(amount) {
   return updated;
 }
 
-function getTotalAllowedFlashes() {
-  if (isProLicenseActive()) return Infinity;
-  return MAX_FLASH_COUNT + getBonusFlashes();
+function getFlashEntryProductKey(entry) {
+  if (!entry) return "default";
+  if (entry.productId) return entry.productId;
+  if (entry.product && manifestData?.products) {
+    const matched = manifestData.products.find(
+      p => p.name === entry.product || p.name_en === entry.product
+    );
+    if (matched) return matched.id;
+  }
+  return entry.product || "default";
 }
 
-function isMachineFlashLimitReached() {
+function getCurrentTargetProductKey() {
+  const activeTab = (document.querySelector(".sub-tabs-nav .tab-btn.active") || document.querySelector(".tab-btn.active"))?.dataset?.tab || "tab-product";
+  if (activeTab === "tab-custom") return "custom-diy";
+  return selectProduct?.value || manifestData?.products?.[0]?.id || "default";
+}
+
+function getCurrentTargetProductName() {
+  const isEn = getCurrentLang() === "en";
+  const activeTab = (document.querySelector(".sub-tabs-nav .tab-btn.active") || document.querySelector(".tab-btn.active"))?.dataset?.tab || "tab-product";
+  if (activeTab === "tab-custom") {
+    return isEn ? "Custom .BIN File (DIY)" : "File .BIN Tự Chọn (DIY)";
+  }
+  const prod = manifestData?.products?.find(p => p.id === selectProduct?.value);
+  if (prod) {
+    return (isEn && prod.name_en) ? prod.name_en : prod.name;
+  }
+  return "ESP32 Firmware";
+}
+
+function getProductFlashEntries(productKey = getCurrentTargetProductKey()) {
+  const rec = getMachineFlashRecord();
+  if (!rec || !Array.isArray(rec.flashes)) return [];
+  return rec.flashes.filter(entry => getFlashEntryProductKey(entry) === productKey);
+}
+
+function getProductFlashCount(productKey = getCurrentTargetProductKey()) {
+  return getProductFlashEntries(productKey).length;
+}
+
+function getTotalBonusUsed() {
+  const rec = getMachineFlashRecord();
+  if (!rec || !Array.isArray(rec.flashes)) return 0;
+  const countsByProduct = {};
+  for (const entry of rec.flashes) {
+    const key = getFlashEntryProductKey(entry);
+    countsByProduct[key] = (countsByProduct[key] || 0) + 1;
+  }
+  let bonusUsed = 0;
+  for (const key of Object.keys(countsByProduct)) {
+    if (countsByProduct[key] > MAX_FLASH_COUNT) {
+      bonusUsed += countsByProduct[key] - MAX_FLASH_COUNT;
+    }
+  }
+  return bonusUsed;
+}
+
+function getRemainingBonusFlashes() {
+  return Math.max(0, getBonusFlashes() - getTotalBonusUsed());
+}
+
+function getTotalAllowedFlashes(productKey = getCurrentTargetProductKey()) {
+  if (isProLicenseActive()) return Infinity;
+  return MAX_FLASH_COUNT + getRemainingBonusFlashes() + Math.max(0, getProductFlashCount(productKey) - MAX_FLASH_COUNT);
+}
+
+function getRemainingFlashesForProduct(productKey = getCurrentTargetProductKey()) {
+  if (isProLicenseActive()) return Infinity;
+  const freeLeft = Math.max(0, MAX_FLASH_COUNT - getProductFlashCount(productKey));
+  return freeLeft + getRemainingBonusFlashes();
+}
+
+function isMachineFlashLimitReached(productKey = getCurrentTargetProductKey()) {
   if (isProLicenseActive()) return false;
-  return getMachineFlashCount() >= getTotalAllowedFlashes();
+  return getRemainingFlashesForProduct(productKey) <= 0;
 }
 
 // Danh sách mã bản quyền do Admin tạo
@@ -249,7 +317,7 @@ function setMachineCookie(valStr) {
   } catch (e) {}
 }
 
-async function markMachineAsFlashed(mac, productName) {
+async function markMachineAsFlashed(mac, productName, productId = getCurrentTargetProductKey()) {
   if (isAdminUnlimitedMode()) {
     logSystem(`[ADMIN] Đã nạp thành công ở chế độ Quản trị viên (Không tính vào lượt máy).`, "info");
     return;
@@ -263,7 +331,8 @@ async function markMachineAsFlashed(mac, productName) {
     flashedAt: now.toLocaleString("vi-VN"),
     timestamp: now.getTime(),
     mac: mac || "UNKNOWN_MAC",
-    product: productName || "ESP32 Firmware"
+    product: productName || "ESP32 Firmware",
+    productId: productId || "default"
   };
 
   flashes.push(newFlashEntry);
@@ -305,9 +374,15 @@ async function markMachineAsFlashed(mac, productName) {
 }
 
 function updateFlashAllowanceUI() {
-  const count = getMachineFlashCount();
-  const rec = getMachineFlashRecord();
+  const prodKey = getCurrentTargetProductKey();
+  const prodName = getCurrentTargetProductName();
+  const prodEntries = getProductFlashEntries(prodKey);
+  const prodCount = prodEntries.length;
+  const freeLeft = Math.max(0, MAX_FLASH_COUNT - prodCount);
+  const bonusLeft = getRemainingBonusFlashes();
+  const totalLeft = freeLeft + bonusLeft;
   const mid = getOrCreateMachineId();
+  const isEn = getCurrentLang() === "en";
 
   // Cập nhật nhãn Machine ID trên giao diện
   const displayMid = document.getElementById("display-machine-id");
@@ -334,53 +409,16 @@ function updateFlashAllowanceUI() {
     return;
   }
 
-  // 2. TRƯỜNG HỢP CỘNG THÊM LƯỢT NẠP (BONUS FLASHES)
-  const totalAllowed = getTotalAllowedFlashes();
-  if (totalAllowed > MAX_FLASH_COUNT && count < totalAllowed) {
-    const remaining = totalAllowed - count;
+  // 2. TRƯỜNG HỢP SẢN PHẨM NÀY CÒN LƯỢT MIỄN PHÍ (1 LẦN / MỖI SẢN PHẨM FW)
+  if (freeLeft > 0) {
     if (machineLicenseTag) {
-      machineLicenseTag.textContent = t("machine_bonus_remaining", `Còn ${remaining} lượt nạp khả dụng`).replace("{N}", remaining);
-      machineLicenseTag.style.color = "#38bdf8";
-    }
-    if (limitRuleBox) {
-      limitRuleBox.className = "limit-rule-box";
-    }
-    if (limitRuleTitle) {
-      limitRuleTitle.textContent = `Chính Sách Nạp (Đã Kích Hoạt Thêm Lượt: Còn ${remaining}/${totalAllowed}):`;
-    }
-    if (limitRuleDesc) {
-      limitRuleDesc.innerHTML = `Máy tính này đang có <b>${remaining} lượt nạp khả dụng</b> (Đã nạp ${count}/${totalAllowed} lượt). Cần thêm lượt vui lòng liên hệ nhóm Zalo.`;
-    }
-    return;
-  }
-
-  // 3. TRƯỜNG HỢP ĐÃ HẾT LƯỢT NẠP
-  if (count >= totalAllowed) {
-    if (machineLicenseTag) {
-      machineLicenseTag.textContent = t("machine_limit_reached");
-      machineLicenseTag.style.color = "#ef4444";
-    }
-    if (limitRuleBox) {
-      limitRuleBox.className = "limit-rule-box locked";
-    }
-    if (limitRuleTitle) {
-      limitRuleTitle.textContent = t("limit_rule_title_locked");
-    }
-    if (limitRuleDesc) {
-      const detailFlashes = (rec?.flashes || []).map((f, i) => `${getCurrentLang() === 'en' ? 'Flash #' : 'Lần '}${i+1}: <b>${f.flashedAt}</b> (${f.mac})`).join(" | ");
-      limitRuleDesc.innerHTML = `${t("limit_rule_desc_locked_prefix")} (${detailFlashes || '1'}).<br>
-        <span style="color:#f87171; font-weight:700;">${t("limit_rule_desc_locked_cta")}</span><br>
-        <a href="${ZALO_ACTIVATION_URL}" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; background:#0068ff; color:#fff; padding:8px 16px; border-radius:8px; font-weight:700; text-decoration:none; box-shadow:0 2px 8px rgba(0,104,255,0.4);">
-          ${t("zalo_join_btn")}
-        </a>`;
-    }
-    if (btnFlash) {
-      btnFlash.disabled = true;
-    }
-  } else {
-    // 4. TRƯỜNG HỢP MẶC ĐỊNH (CÒN 1 LƯỢT NẠP MIỄN PHÍ)
-    if (machineLicenseTag) {
-      machineLicenseTag.textContent = t("machine_free_remaining");
+      if (bonusLeft > 0) {
+        machineLicenseTag.textContent = isEn
+          ? `1 free flash (+${bonusLeft} extra)`
+          : `Còn 1 lượt miễn phí (+${bonusLeft} lượt thêm)`;
+      } else {
+        machineLicenseTag.textContent = t("machine_free_remaining");
+      }
       machineLicenseTag.style.color = "#10b981";
     }
     if (limitRuleBox) {
@@ -392,6 +430,52 @@ function updateFlashAllowanceUI() {
     if (limitRuleDesc) {
       limitRuleDesc.innerHTML = t("limit_rule_desc_active");
     }
+    return;
+  }
+
+  // 3. TRƯỜNG HỢP SẢN PHẨM NÀY ĐÃ HẾT LƯỢT MIỄN PHÍ NHƯNG CÒN LƯỢT CỘNG THÊM (BONUS FLASHES)
+  if (bonusLeft > 0) {
+    if (machineLicenseTag) {
+      machineLicenseTag.textContent = t("machine_bonus_remaining", `Còn ${bonusLeft} lượt nạp khả dụng`).replace("{N}", bonusLeft);
+      machineLicenseTag.style.color = "#38bdf8";
+    }
+    if (limitRuleBox) {
+      limitRuleBox.className = "limit-rule-box";
+    }
+    if (limitRuleTitle) {
+      limitRuleTitle.textContent = isEn
+        ? `Flashing Policy (${bonusLeft} Extra Flashes Remaining):`
+        : `Chính Sách Nạp (Đã Kích Hoạt Thêm Lượt: Còn ${bonusLeft} lượt):`;
+    }
+    if (limitRuleDesc) {
+      limitRuleDesc.innerHTML = isEn
+        ? `<b>${prodName}</b> has used its 1 free flash, and you have <b>${bonusLeft} extra flashes remaining</b> on this PC.`
+        : `Sản phẩm <b>${prodName}</b> đã dùng hết 1 lượt miễn phí, máy tính này đang còn <b>${bonusLeft} lượt nạp cộng thêm</b>. Cần thêm lượt vui lòng liên hệ nhóm Zalo.`;
+    }
+    return;
+  }
+
+  // 4. TRƯỜNG HỢP SẢN PHẨM NÀY ĐÃ HẾT LƯỢT NẠP (totalLeft === 0)
+  if (machineLicenseTag) {
+    machineLicenseTag.textContent = t("machine_limit_reached");
+    machineLicenseTag.style.color = "#ef4444";
+  }
+  if (limitRuleBox) {
+    limitRuleBox.className = "limit-rule-box locked";
+  }
+  if (limitRuleTitle) {
+    limitRuleTitle.textContent = t("limit_rule_title_locked");
+  }
+  if (limitRuleDesc) {
+    const detailFlashes = prodEntries.map((f, i) => `${isEn ? 'Flash #' : 'Lần '}${i + 1}: <b>${f.flashedAt}</b> (${f.mac})`).join(" | ");
+    limitRuleDesc.innerHTML = `${t("limit_rule_desc_locked_prefix")} <b>${prodName}</b> (${detailFlashes || '1/1'}).<br>
+      <span style="color:#f87171; font-weight:700;">${t("limit_rule_desc_locked_cta")}</span><br>
+      <a href="${ZALO_ACTIVATION_URL}" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; background:#0068ff; color:#fff; padding:8px 16px; border-radius:8px; font-weight:700; text-decoration:none; box-shadow:0 2px 8px rgba(0,104,255,0.4);">
+        ${t("zalo_join_btn")}
+      </a>`;
+  }
+  if (btnFlash) {
+    btnFlash.disabled = true;
   }
 }
 
@@ -637,6 +721,11 @@ function onProductChange() {
   if (checkBoardType) {
     checkBoardType.checked = false;
     if (itemCheckBoardType) itemCheckBoardType.classList.remove("checked");
+  }
+  if (isConnected) {
+    updateDeviceFlashStatus(currentChipMac);
+  } else {
+    updateFlashAllowanceUI();
   }
   refreshFlashButtonState();
 }
@@ -1134,6 +1223,11 @@ document.querySelectorAll(".sub-tabs-nav .tab-btn").forEach(btn => {
     if (checkBoardType) {
       checkBoardType.checked = false;
       if (itemCheckBoardType) itemCheckBoardType.classList.remove("checked");
+    }
+    if (isConnected) {
+      updateDeviceFlashStatus(currentChipMac);
+    } else {
+      updateFlashAllowanceUI();
     }
     refreshFlashButtonState();
   });
@@ -1651,13 +1745,22 @@ if (btnToggleAdminUnlimited) {
 }
 
 if (btnAdminResetMachine) {
-  btnAdminResetMachine.addEventListener("click", () => {
+  btnAdminResetMachine.addEventListener("click", async () => {
     if (confirm("Bạn có chắc chắn muốn đặt lại (reset) số lượt nạp của máy tính này về 0 không?")) {
       try {
         localStorage.removeItem(MACHINE_FLASH_KEY);
         document.cookie = `${MACHINE_FLASH_KEY}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;`;
+        const db = await openSecurityDB();
+        if (db) {
+          const tx = db.transaction("security", "readwrite");
+          tx.objectStore("security").delete(MACHINE_FLASH_KEY);
+        }
       } catch (e) {}
-      updateFlashAllowanceUI();
+      if (isConnected) {
+        updateDeviceFlashStatus(currentChipMac);
+      } else {
+        updateFlashAllowanceUI();
+      }
       refreshFlashButtonState();
       alert("Đã reset số lần nạp của máy tính này về 0 lượt!");
     }
@@ -1906,10 +2009,11 @@ btnFlash.addEventListener("click", async () => {
     return;
   }
 
-  // KIỂM TRA CHÍNH SÁCH 2 LẦN / MỖI MÁY TÍNH
+  // KIỂM TRA CHÍNH SÁCH 1 LẦN / MỖI SẢN PHẨM (FIRMWARE)
   if (isMachineFlashLimitReached()) {
-    const count = getMachineFlashCount();
-    alert(`MÁY TÍNH NÀY ĐÃ HẾT LƯỢT NẠP!\n\nBạn đã sử dụng hết ${count}/${MAX_FLASH_COUNT} lượt nạp miễn phí trên máy tính này.\n\nTheo quy định của NDZ HUB, mỗi máy tính chỉ được cấp tối đa 2 lượt nạp. Bạn không thể nạp thêm lần thứ 3 trên cùng một máy tính!`);
+    const prodName = getCurrentTargetProductName();
+    const count = getProductFlashCount();
+    alert(`SẢN PHẨM NÀY ĐÃ HẾT LƯỢT NẠP MIỄN PHÍ!\n\nBạn đã sử dụng ${count}/${MAX_FLASH_COUNT} lượt nạp miễn phí cho "${prodName}" trên máy tính này.\n\nBạn vẫn có thể nạp miễn phí 1 lần cho các sản phẩm khác, hoặc nhập Mã Kích Hoạt PRO / liên hệ Zalo để mở khóa thêm lượt.`);
     refreshFlashButtonState();
     return;
   }
@@ -2018,12 +2122,13 @@ btnFlash.addEventListener("click", async () => {
     progressStatusText.textContent = "Nạp thành công! Đang khởi động lại chip...";
     logSystem("Nạp hoàn tất! Đang Reset vi điều khiển...", "success");
 
-    // Ghi nhận lượt nạp thành công cho máy tính (1 lần miễn phí)
-    const currentProd = manifestData?.products?.find(p => p.id === selectProduct?.value);
-    await markMachineAsFlashed(currentChipMac, currentProd?.name || "ESP32 Firmware");
+    // Ghi nhận lượt nạp thành công theo từng sản phẩm / firmware (1 lần miễn phí mỗi sản phẩm)
+    const targetProdKey = getCurrentTargetProductKey();
+    const targetProdName = getCurrentTargetProductName();
+    await markMachineAsFlashed(currentChipMac, targetProdName, targetProdKey);
     updateDeviceFlashStatus(currentChipMac);
 
-    logSystem(`[Thông báo] Bạn đã hoàn thành 1 lượt nạp miễn phí. Nếu muốn nạp thêm thiết bị khác, vui lòng liên hệ Zalo: ${ZALO_ACTIVATION_URL}`, "warn");
+    logSystem(`[Thông báo] Bạn đã hoàn thành 1 lượt nạp miễn phí cho sản phẩm [${targetProdName}]. Nếu muốn nạp thêm lần nữa cho sản phẩm này, vui lòng liên hệ Zalo: ${ZALO_ACTIVATION_URL}`, "warn");
 
     // Khởi động lại ESP32
     try {
