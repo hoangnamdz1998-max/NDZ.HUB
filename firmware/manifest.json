@@ -64,13 +64,13 @@
       "name_en": "TRACKED ROBOT T1 (ESP32-S3)",
       "chipFamily": "ESP32-S3",
       "image": "assets/robot-t1.jpg",
-      "description": "Firmware trợ lý AI Tiếng Việt Xiaozhi dành cho Robot bánh xích T1 (ESP32-S3). Tích hợp phát nhạc YouTube / Zing MP3 (tự mở mắt sẵn sàng nói chuyện khi hết bài), tự đoán sửa lỗi nghe nhầm tiếng Việt, chỉnh độ nhạy micro + Test Nói trực tiếp, tùy chỉnh số giây chạm cảm biến vào cấu hình WiFi, tìm kiếm tin tức Google News RSS, thời tiết, giá vàng realtime, điều khiển di chuyển bánh xích qua Bluetooth BLE, nút Boot dừng nhạc.",
-      "description_en": "Xiaozhi AI assistant firmware for Tracked Robot T1 (ESP32-S3). Features YouTube/Zing MP3 online music (auto-returns to ready-to-talk after playback), Vietnamese ASR phonetic inference, Mic sensitivity + live Voice Test, configurable touch hold seconds for WiFi config, Google News RSS search, real-time weather & gold prices, Bluetooth BLE track drive control, Boot button music stop.",
+      "description": "Firmware trợ lý AI Tiếng Việt Xiaozhi dành cho Robot bánh xích T1 (ESP32-S3). Tự chọn ngẫu nhiên bài hát theo chủ đề/thể loại (ballad, EDM, bolero, thiếu nhi, bất kỳ...) kèm tự động chuyển nguồn Zing MP3 / YouTube, tự nhận diện 1 hoặc 2 mic INMP441 trên I2S, tự mở mắt sẵn sàng nói chuyện khi hết bài, sửa lỗi nghe nhầm tiếng Việt, chỉnh độ nhạy micro + Test Nói trực tiếp, tùy chỉnh số giây chạm cảm biến vào cấu hình WiFi, tìm kiếm tin tức, thời tiết, giá vàng realtime, điều khiển di chuyển bánh xích qua Bluetooth BLE, nút Boot dừng nhạc.",
+      "description_en": "Xiaozhi AI assistant firmware for Tracked Robot T1 (ESP32-S3). Features random song selection by genre/mood (ballad, EDM, bolero, kids, any...) with Zing MP3 / YouTube auto-fallback, 1 or 2 I2S INMP441 mic auto-detection, auto-returns to ready-to-talk after playback, Vietnamese ASR phonetic inference, Mic sensitivity + live Voice Test, configurable touch hold seconds for WiFi config, news, weather & gold prices, Bluetooth BLE track drive control, Boot button music stop.",
       "price": "Miễn Phí (1 Lần)",
       "versions": [
         {
-          "version": "v1.1.0",
-          "releaseDate": "12/12/2026",
+          "version": "v1.2.0",
+          "releaseDate": "17/12/2026",
           "modes": {
             "clean": {
               "title": "Cài mới hoàn toàn (Clean Install)",
