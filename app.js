@@ -834,8 +834,7 @@ function onProductChange() {
   prod.versions.forEach((v, idx) => {
     const opt = document.createElement("option");
     opt.value = v.version;
-    const dateStr = v.releaseDate ? ` (${v.releaseDate})` : "";
-    opt.textContent = `${v.version}${dateStr}`;
+    opt.textContent = v.version;
     if (idx === 0) opt.selected = true;
     selectVersion.appendChild(opt);
   });
