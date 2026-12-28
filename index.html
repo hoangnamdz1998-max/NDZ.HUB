@@ -103,6 +103,12 @@
                     <button type="button" class="link-inline-btn" id="btn-quick-board-info" data-i18n="btn_view_board_spec">Xem thông số mạch</button>
                   </div>
                   <select id="select-version" class="form-select"></select>
+                  <div id="version-full-limit-notice" style="display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(249, 115, 22, 0.45); background: rgba(249, 115, 22, 0.1); font-size: 0.82rem; line-height: 1.45;">
+                    <div style="color: #fb923c; font-weight: 700; margin-bottom: 4px;">Đã sử dụng lượt nạp miễn phí bản Full tính năng</div>
+                    <a href="https://zalo.me/0355589301" target="_blank" rel="noopener noreferrer" style="color: #ffffff; font-weight: 700; text-decoration: underline;">
+                      💬 Liên hệ Admin (0355589301) để được nạp bản Full tính năng ↗
+                    </a>
+                  </div>
                 </div>
 
                 <!-- Hidden radio for clean install mode compatibility -->
@@ -228,12 +234,18 @@
                 <button type="button" class="btn btn-secondary btn-sm" id="btn-open-activate-pro" data-i18n="btn_activate_short">🔑 Nhập mã PRO</button>
               </div>
 
-              <!-- Compact Allowance / Machine ID Box -->
+              <!-- Support & Activation Box -->
               <div class="limit-rule-box compact" id="limit-rule-box">
-                <div class="limit-rule-header" id="limit-rule-header">
-                  <span id="limit-rule-title" data-i18n="limit_rule_title_active">Mỗi máy tính: 1 lần / mỗi FW</span>
+                <div style="display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem;">
+                  <div>
+                    <span style="color: var(--text-muted);">Tư vấn mua hàng &amp; Hỗ trợ kỹ thuật:</span>
+                    <a href="https://zalo.me/g/6vrtqpuympv29wyque4x" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; font-weight: 700; text-decoration: underline; margin-left: 4px;">Nhóm Zalo NDZ HUB ↗</a>
+                  </div>
+                  <div>
+                    <span style="color: var(--text-muted);">Liên hệ Admin để kích hoạt:</span>
+                    <a href="https://zalo.me/0355589301" target="_blank" rel="noopener noreferrer" style="color: #fb923c; font-weight: 700; text-decoration: underline; margin-left: 4px;">Zalo 0355589301 ↗</a>
+                  </div>
                 </div>
-                <p id="limit-rule-desc" data-i18n="limit_rule_desc_compact">Mỗi máy tính được nạp miễn phí <b>mỗi FW 1 lần</b>. Cần thêm lượt hãy <a href="https://zalo.me/g/6vrtqpuympv29wyque4x" target="_blank">vào nhóm Zalo</a>.</p>
                 <div class="machine-id-compact-row">
                   <span data-i18n="label_your_machine_id">Mã máy:</span>
                   <code id="display-machine-id">NDZ-MC-....</code>

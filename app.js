@@ -180,10 +180,27 @@ function getCurrentTargetProductName() {
   return "ESP32 Firmware";
 }
 
+function isRobotBasicVersion(prodId = selectProduct?.value, verId = selectVersion?.value) {
+  return (prodId === "robot-n1" || prodId === "robot-t1") && verId === "v1.6.22";
+}
+
 function getProductFlashEntries(productKey = getCurrentTargetProductKey()) {
   const rec = getMachineFlashRecord();
   if (!rec || !Array.isArray(rec.flashes)) return [];
+  if (productKey === "robot-n1" || productKey === "robot-t1") {
+    return rec.flashes.filter(entry =>
+      getFlashEntryProductKey(entry) === productKey &&
+      (!entry.version || entry.version === "v1.6.23")
+    );
+  }
   return rec.flashes.filter(entry => getFlashEntryProductKey(entry) === productKey);
+}
+
+function hasUsedFullRobotFlash(prodId) {
+  if (prodId !== "robot-n1" && prodId !== "robot-t1") return false;
+  if (isProLicenseActive()) return false;
+  const freeLeft = Math.max(0, MAX_FLASH_COUNT - getProductFlashCount(prodId));
+  return (freeLeft + getRemainingBonusFlashes()) <= 0;
 }
 
 function getProductFlashCount(productKey = getCurrentTargetProductKey()) {
@@ -224,6 +241,7 @@ function getRemainingFlashesForProduct(productKey = getCurrentTargetProductKey()
 
 function isMachineFlashLimitReached(productKey = getCurrentTargetProductKey()) {
   if (isProLicenseActive()) return false;
+  if (isRobotBasicVersion()) return false;
   return getRemainingFlashesForProduct(productKey) <= 0;
 }
 
@@ -317,9 +335,13 @@ function setMachineCookie(valStr) {
   } catch (e) {}
 }
 
-async function markMachineAsFlashed(mac, productName, productId = getCurrentTargetProductKey()) {
+async function markMachineAsFlashed(mac, productName, productId = getCurrentTargetProductKey(), versionId = selectVersion?.value || "") {
   if (isAdminUnlimitedMode()) {
     logSystem(`[ADMIN] Đã nạp thành công ở chế độ Quản trị viên (Không tính vào lượt máy).`, "info");
+    return;
+  }
+  if (isRobotBasicVersion(productId, versionId)) {
+    logSystem(`[NDZ HUB] Đã nạp bản ${versionId} (Tính năng cơ bản - không giới hạn lượt).`, "info");
     return;
   }
 
@@ -332,7 +354,8 @@ async function markMachineAsFlashed(mac, productName, productId = getCurrentTarg
     timestamp: now.getTime(),
     mac: mac || "UNKNOWN_MAC",
     product: productName || "ESP32 Firmware",
-    productId: productId || "default"
+    productId: productId || "default",
+    version: versionId || ""
   };
 
   flashes.push(newFlashEntry);
@@ -409,7 +432,19 @@ function updateFlashAllowanceUI() {
     return;
   }
 
-  // 2. TRƯỜNG HỢP SẢN PHẨM NÀY CÒN LƯỢT MIỄN PHÍ (1 LẦN / MỖI SẢN PHẨM FW)
+  // 2. TRƯỜNG HỢP ĐANG CHỌN BẢN CƠ BẢN (v1.6.22) CỦA ROBOT N1 / T1 -> NẠP KHÔNG GIỚI HẠN
+  if (isRobotBasicVersion()) {
+    if (machineLicenseTag) {
+      machineLicenseTag.textContent = isEn ? "v1.6.22 Basic: Unlimited flashes" : "Bản v1.6.22 Cơ bản: Nạp không giới hạn";
+      machineLicenseTag.style.color = "#10b981";
+    }
+    if (limitRuleBox) {
+      limitRuleBox.className = "limit-rule-box";
+    }
+    return;
+  }
+
+  // 3. TRƯỜNG HỢP SẢN PHẨM NÀY CÒN LƯỢT MIỄN PHÍ (1 LẦN / MỖI SẢN PHẨM FW)
   if (freeLeft > 0) {
     if (machineLicenseTag) {
       if (bonusLeft > 0) {
@@ -476,6 +511,37 @@ function updateFlashAllowanceUI() {
   }
   if (btnFlash) {
     btnFlash.disabled = true;
+  }
+}
+
+function syncRobotVersionOptions(prod) {
+  if (!prod || !selectVersion) return;
+  const isEn = getCurrentLang() === "en";
+  const fullLocked = hasUsedFullRobotFlash(prod.id);
+
+  selectVersion.innerHTML = "";
+  prod.versions.forEach((v, idx) => {
+    const opt = document.createElement("option");
+    opt.value = v.version;
+    const baseLabel = (isEn && v.label_en) ? v.label_en : (v.label || v.version);
+    const isFullLockedOpt = fullLocked && v.version === "v1.6.23";
+    if (isFullLockedOpt) {
+      opt.disabled = true;
+      opt.textContent = isEn ? `${baseLabel} — Limit reached` : `${baseLabel} — Đã hết lượt`;
+    } else {
+      opt.textContent = baseLabel;
+    }
+    if (!fullLocked && idx === 0) opt.selected = true;
+    selectVersion.appendChild(opt);
+  });
+
+  if (fullLocked && selectVersion.querySelector('option[value="v1.6.22"]')) {
+    selectVersion.value = "v1.6.22";
+  }
+
+  const noticeEl = document.getElementById("version-full-limit-notice");
+  if (noticeEl) {
+    noticeEl.style.display = fullLocked ? "block" : "none";
   }
 }
 
@@ -830,14 +896,7 @@ function onProductChange() {
   }
 
   // Populate versions
-  selectVersion.innerHTML = "";
-  prod.versions.forEach((v, idx) => {
-    const opt = document.createElement("option");
-    opt.value = v.version;
-    opt.textContent = v.version;
-    if (idx === 0) opt.selected = true;
-    selectVersion.appendChild(opt);
-  });
+  syncRobotVersionOptions(prod);
 
   syncHardwarePickerActive();
   updateConfirmedBoardName();
@@ -853,6 +912,15 @@ function onProductChange() {
   }
   refreshFlashButtonState();
 }
+
+selectVersion?.addEventListener("change", () => {
+  if (isConnected) {
+    updateDeviceFlashStatus(currentChipMac);
+  } else {
+    updateFlashAllowanceUI();
+  }
+  refreshFlashButtonState();
+});
 
 function updateHardwareCard(prodId) {
   const isEn = getCurrentLang() === "en";
@@ -2694,7 +2762,10 @@ btnFlash.addEventListener("click", async () => {
     // Ghi nhận lượt nạp thành công theo từng sản phẩm / firmware (1 lần miễn phí mỗi sản phẩm)
     const targetProdKey = getCurrentTargetProductKey();
     const targetProdName = getCurrentTargetProductName();
-    await markMachineAsFlashed(currentChipMac, targetProdName, targetProdKey);
+    const targetVerId = selectVersion?.value || "";
+    await markMachineAsFlashed(currentChipMac, targetProdName, targetProdKey, targetVerId);
+    const currentProd = manifestData?.products?.find(p => p.id === targetProdKey);
+    if (currentProd) syncRobotVersionOptions(currentProd);
     updateDeviceFlashStatus(currentChipMac);
 
     logSystem(`[Thông báo] Bạn đã hoàn thành 1 lượt nạp miễn phí cho sản phẩm [${targetProdName}]. Nếu muốn nạp thêm lần nữa cho sản phẩm này, vui lòng liên hệ Zalo: ${ZALO_ACTIVATION_URL}`, "warn");

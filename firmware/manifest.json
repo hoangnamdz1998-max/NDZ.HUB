@@ -70,6 +70,8 @@
       "versions": [
         {
           "version": "v1.6.22",
+          "label": "v1.6.22 (Tính năng cơ bản)",
+          "label_en": "v1.6.22 (Basic Features)",
           "releaseDate": "29/12/2026",
           "modes": {
             "clean": {
@@ -98,6 +100,8 @@
         },
         {
           "version": "v1.6.23",
+          "label": "v1.6.23 (Full tính năng)",
+          "label_en": "v1.6.23 (Full Features)",
           "releaseDate": "17/12/2026",
           "modes": {
             "clean": {
@@ -138,6 +142,8 @@
       "versions": [
         {
           "version": "v1.6.22",
+          "label": "v1.6.22 (Tính năng cơ bản)",
+          "label_en": "v1.6.22 (Basic Features)",
           "releaseDate": "29/12/2026",
           "modes": {
             "clean": {
@@ -166,6 +172,8 @@
         },
         {
           "version": "v1.6.23",
+          "label": "v1.6.23 (Full tính năng)",
+          "label_en": "v1.6.23 (Full Features)",
           "releaseDate": "17/12/2026",
           "modes": {
             "clean": {
