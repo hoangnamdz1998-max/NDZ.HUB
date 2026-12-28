@@ -66,68 +66,17 @@
             <h1 class="page-title" id="flasher-page-title" data-i18n="flasher_title_3step">Nạp firmware trong 3 bước</h1>
             <p class="page-subtitle" id="flasher-page-subtitle" data-i18n="flasher_sub_3step">Làm lần lượt từ trái sang phải. Nhật ký và mẹo lỗi được thu gọn bên dưới.</p>
           </div>
-          <div class="sub-mode-pills">
-            <button type="button" class="pill-btn active" id="btn-mode-flasher" data-flasher-view="flash" data-i18n="pill_flash_mode">Nạp firmware</button>
-            <button type="button" class="pill-btn" id="btn-mode-wiring" data-flasher-view="wiring" data-i18n="pill_wiring_mode">Sơ đồ dây</button>
-          </div>
         </div>
 
         <!-- PANEL A: 3-STEP FLASHER -->
         <div id="flasher-main-panel">
           <div class="steps-grid">
 
-            <!-- BƯỚC 1: KẾT NỐI MẠCH -->
-            <div class="step-card">
-              <div class="step-card-head">
-                <h2 data-i18n="step1_heading">1. Kết nối mạch</h2>
-                <p data-i18n="step1_sub">Cắm cáp dữ liệu USB rồi chọn cổng COM.</p>
-              </div>
-
-              <div class="form-group">
-                <label for="select-baud" data-i18n="label_baud_clean">Tốc độ nạp</label>
-                <select id="select-baud" class="form-select">
-                  <option value="921600" selected data-i18n="baud_921600">921600 (khuyên dùng)</option>
-                  <option value="460800" data-i18n="baud_460800">460800 (ổn định)</option>
-                  <option value="115200" data-i18n="baud_115200">115200 (chống nhiễu cáp)</option>
-                </select>
-              </div>
-
-              <button id="btn-connect" type="button" class="btn btn-primary btn-full">
-                <span id="btn-connect-text" data-i18n="btn_connect_clean">Chọn cổng COM &amp; kết nối</span>
-              </button>
-
-              <!-- Compact Chip Info -->
-              <div class="chip-info-compact" id="chip-info-box">
-                <div class="chip-status-line">
-                  <span class="status-dot" id="status-dot"></span>
-                  <span id="chip-status-text" data-i18n="chip_status_unplugged">Chưa cắm thiết bị</span>
-                </div>
-                <div class="chip-meta-rows" id="chip-meta-rows">
-                  <div class="chip-meta-row">
-                    <span data-i18n="label_chip_type">Chip:</span>
-                    <strong id="chip-type">--</strong>
-                  </div>
-                  <div class="chip-meta-row">
-                    <span>MAC:</span>
-                    <strong id="chip-mac">--:--:--:--:--:--</strong>
-                  </div>
-                  <div class="chip-meta-row">
-                    <span>Flash:</span>
-                    <strong id="chip-flash-size">--</strong>
-                  </div>
-                  <div class="chip-meta-row">
-                    <span data-i18n="label_chip_status">Trạng thái:</span>
-                    <strong id="chip-license-tag" data-i18n="chip_waiting">Chờ cắm thiết bị</strong>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- BƯỚC 2: CHỌN SẢN PHẨM -->
+            <!-- BƯỚC 1: CHỌN SẢN PHẨM -->
             <div class="step-card col-flashing">
               <div class="step-card-head-row">
                 <div class="step-card-head">
-                  <h2 data-i18n="step2_heading">2. Chọn sản phẩm</h2>
+                  <h2 data-i18n="step_pick_heading">1. Chọn sản phẩm</h2>
                   <p data-i18n="step2_sub">Chọn đúng mạch đang cầm trên tay.</p>
                 </div>
                 <div class="sub-tabs-nav compact-subtabs">
@@ -182,6 +131,55 @@
                     <input type="checkbox" id="check-custom-erase">
                     <span data-i18n="check_custom_erase">Xóa trắng Flash trước khi nạp</span>
                   </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- BƯỚC 2: KẾT NỐI MẠCH + ẢNH SẢN PHẨM LỚN -->
+            <div class="step-card">
+              <div class="step-card-head">
+                <h2 data-i18n="step_connect_heading">2. Kết nối mạch</h2>
+                <p data-i18n="step1_sub">Cắm cáp dữ liệu USB rồi chọn cổng COM.</p>
+              </div>
+
+              <button id="btn-connect" type="button" class="btn btn-primary btn-full">
+                <span id="btn-connect-text" data-i18n="btn_connect_clean">Chọn cổng COM &amp; kết nối</span>
+              </button>
+
+              <!-- Compact Chip Info -->
+              <div class="chip-info-compact" id="chip-info-box">
+                <div class="chip-status-line">
+                  <span class="status-dot" id="status-dot"></span>
+                  <span id="chip-status-text" data-i18n="chip_status_unplugged">Chưa cắm thiết bị</span>
+                </div>
+                <div class="chip-meta-rows" id="chip-meta-rows">
+                  <div class="chip-meta-row">
+                    <span data-i18n="label_chip_type">Chip:</span>
+                    <strong id="chip-type">--</strong>
+                  </div>
+                  <div class="chip-meta-row">
+                    <span>MAC:</span>
+                    <strong id="chip-mac">--:--:--:--:--:--</strong>
+                  </div>
+                  <div class="chip-meta-row">
+                    <span>Flash:</span>
+                    <strong id="chip-flash-size">--</strong>
+                  </div>
+                  <div class="chip-meta-row">
+                    <span data-i18n="label_chip_status">Trạng thái:</span>
+                    <strong id="chip-license-tag" data-i18n="chip_waiting">Chờ cắm thiết bị</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hình ảnh lớn sản phẩm đang chọn ở khoảng trống phía dưới ô 2 -->
+              <div class="step2-product-preview" id="step2-product-preview" title="Bấm để phóng to hình ảnh">
+                <div class="step2-preview-header">
+                  <span id="step2-preview-title">Hub màn hình 2.8"</span>
+                  <span class="step2-preview-zoom" id="step2-preview-zoom">🔍</span>
+                </div>
+                <div class="step2-preview-img-box" id="step2-preview-img-box">
+                  <img id="step2-preview-img" src="assets/board-esp32s3-2.8.jpg" alt="Hình ảnh sản phẩm">
                 </div>
               </div>
             </div>
@@ -287,55 +285,6 @@
           </div>
         </div>
 
-        <!-- PANEL B: SƠ ĐỒ ĐI DÂY (PAGE 4 MOCKUP) -->
-        <div id="flasher-wiring-panel" hidden>
-          <div class="wiring-card">
-            <div class="wiring-diagram-stage">
-              <div class="wiring-diagram-box">
-                <div class="wiring-mcu-box">
-                  <strong>ESP32-C3</strong>
-                  <span data-i18n="wiring_dock_label">Đế phím cơ</span>
-                </div>
-
-                <div class="wiring-lines-col">
-                  <div class="wiring-row wire-orange">
-                    <span class="wire-gpio">GPIO 6</span>
-                    <span class="wire-line"></span>
-                    <span class="wire-target" data-i18n="wiring_key1">Phím 1</span>
-                  </div>
-                  <div class="wiring-row wire-blue">
-                    <span class="wire-gpio">GPIO 7</span>
-                    <span class="wire-line"></span>
-                    <span class="wire-target" data-i18n="wiring_key2">Phím 2</span>
-                  </div>
-                  <div class="wiring-row wire-yellow">
-                    <span class="wire-gpio">GPIO 10</span>
-                    <span class="wire-line"></span>
-                    <span class="wire-target" data-i18n="wiring_key3">Phím 3</span>
-                  </div>
-                  <div class="wiring-row wire-purple">
-                    <span class="wire-gpio">GPIO 3, 4, 5</span>
-                    <span class="wire-line"></span>
-                    <span class="wire-target" data-i18n="wiring_knob">Núm xoay KY-040</span>
-                  </div>
-                  <div class="wiring-row wire-green">
-                    <span class="wire-gpio">GPIO 2</span>
-                    <span class="wire-line"></span>
-                    <span class="wire-target" data-i18n="wiring_led">LED RGB WS2812B</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="wiring-footer-bar">
-              <p class="wiring-note" data-i18n="wiring_footer_note">
-                Dây nguồn (5V/3.3V/GND) cấp qua mạch sạc Type-C 5V 2A. Cắm cáp nạp vào cổng Type-C trên ESP32-C3 Super Mini.
-              </p>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-open-full-svg-wiring" data-i18n="btn_view_full_svg">Xem sơ đồ mạch chi tiết (SVG)</button>
-            </div>
-          </div>
-        </div>
-
       </section>
 
       <!-- ====================================================================
@@ -378,8 +327,8 @@
               <h3 data-i18n="p_n1_title">Robot bánh xích N1</h3>
               <p data-i18n="p_n1_sub">Lắp sẵn, mở hộp là chạy. Có bản chỉ vỏ.</p>
             </div>
-            <div class="pcard-img-box">
-              <img src="assets/ndz-logo.jpg" alt="Robot bánh xích N1" style="object-fit: contain; padding: 24px; background: #1c212e;">
+            <div class="pcard-img-box product-card-thumb" title="Bấm xem ảnh">
+              <img src="assets/robot-n1.jpg" alt="Robot bánh xích N1">
             </div>
             <div class="pcard-price" data-i18n="p_contact_price">Liên hệ</div>
             <div class="pcard-actions">
@@ -417,6 +366,7 @@
           </div>
           <div class="sub-mode-pills">
             <button type="button" class="pill-btn active" id="btn-guide-steps-tab" data-i18n="pill_guide_steps">Hướng dẫn nạp</button>
+            <button type="button" class="pill-btn" id="btn-guide-n1-wiring-tab" data-i18n="pill_n1_wiring">Sơ đồ dây Robot N1</button>
             <button type="button" class="pill-btn" id="btn-guide-t1-wiring-tab" data-i18n="pill_t1_wiring">Sơ đồ dây Robot T1</button>
             <button type="button" class="pill-btn" id="btn-guide-monitor-tab" data-i18n="pill_serial_monitor">Serial Monitor</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-jump-diy-flash" data-i18n="btn_open_diy_flash">Nạp file .BIN (DIY)</button>
@@ -434,8 +384,8 @@
 
             <div class="guide-step-card">
               <div class="guide-step-num">02</div>
-              <h3 data-i18n="gstep2_title">Kết nối cổng COM</h3>
-              <p data-i18n="gstep2_desc">Ở bước <b>1. Kết nối mạch</b>, chọn tốc độ <code>921600</code> (hoặc hạ xuống <code>115200</code> nếu cáp dài/nhiễu), bấm <b>Chọn cổng COM &amp; kết nối</b> rồi chọn đúng cổng của bo ESP32.</p>
+              <h3 data-i18n="gstep2_title">Chọn đúng mạch &amp; kết nối cổng COM</h3>
+              <p data-i18n="gstep2_desc">Ở bước <b>1. Chọn sản phẩm</b>, bấm đúng mạch bạn đang cầm (ví dụ Robot T1 dùng <b>ESP32-S3 N16R8</b>). Sau đó ở bước <b>2. Kết nối mạch</b>, bấm <b>Chọn cổng COM &amp; kết nối</b> (hệ thống tự dùng tốc độ tối ưu <code>921600</code>).</p>
             </div>
 
             <div class="guide-step-card">
@@ -446,43 +396,46 @@
 
             <div class="guide-step-card">
               <div class="guide-step-num">04</div>
-              <h3 data-i18n="gstep4_title">Chọn đúng mạch &amp; bắt đầu nạp</h3>
-              <p data-i18n="gstep4_desc">Ở bước <b>2. Chọn sản phẩm</b>, bấm đúng bo mạch đang cầm trên tay (ví dụ Robot T1 dùng <b>ESP32-S3 N16R8</b>), tích đủ 2 ô xác nhận ở bước 3 và bấm <b>Bắt đầu nạp firmware</b>.</p>
+              <h3 data-i18n="gstep4_title">Xác nhận &amp; bắt đầu nạp</h3>
+              <p data-i18n="gstep4_desc">Tích đủ 2 ô xác nhận ở bước <b>3. Xác nhận &amp; nạp</b> rồi bấm <b>Bắt đầu nạp firmware</b>. Mỗi máy tính được nạp miễn phí mỗi firmware 1 lần.</p>
             </div>
           </div>
 
           <div class="guide-t1-banner">
             <div>
-              <strong data-i18n="g_t1_banner_title">Lắp ráp phần cứng Robot bánh xích T1 (v1.6.23)</strong>
-              <span data-i18n="g_t1_banner_sub">Xem sơ đồ đi dây và bảng chân GPIO đầy đủ cho OLED, INMP441, MAX98357A, DRV8833, VL53L0X và bo Bluetooth.</span>
+              <strong data-i18n="g_t1_banner_title">Lắp ráp phần cứng Robot bánh xích N1 &amp; T1 (v1.6.23)</strong>
+              <span data-i18n="g_t1_banner_sub">Xem sơ đồ đi dây và bảng chân GPIO đầy đủ cho OLED, INMP441, MAX98357A, DRV8833 / MX1616, VL53L0X và bo Bluetooth.</span>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" id="btn-open-t1-wiring-inline" data-i18n="btn_view_t1_wiring">Xem sơ đồ dây Robot T1</button>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-open-n1-wiring-inline" data-i18n="btn_view_n1_wiring">Sơ đồ dây Robot N1</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-open-t1-wiring-inline" data-i18n="btn_view_t1_wiring">Sơ đồ dây Robot T1</button>
+            </div>
           </div>
         </div>
 
-        <!-- PANEL 2: SƠ ĐỒ DÂY LẮP RÁP ROBOT T1 -->
+        <!-- PANEL 2: SƠ ĐỒ DÂY LẮP RÁP ROBOT N1 / T1 -->
         <div id="guide-t1-wiring-panel" hidden>
           <div class="wiring-card">
             <div class="t1-wiring-head">
               <div>
-                <h2 data-i18n="t1_wiring_heading">Sơ đồ dây lắp ráp Robot T1 (ESP32-S3 N16R8 · v1.6.23)</h2>
-                <p data-i18n="t1_wiring_sub">Bấm vào ảnh để phóng to xem chi tiết từng chân. Lưu ý rút dây 5V của mạch sạc khi cắm USB nạp ESP32.</p>
+                <h2 id="t1-wiring-heading" data-i18n="t1_wiring_heading">Sơ đồ dây lắp ráp Robot T1 (ESP32-S3 N16R8 · v1.6.23)</h2>
+                <p id="t1-wiring-sub" data-i18n="t1_wiring_sub">Bấm vào ảnh để phóng to xem chi tiết từng chân. Lưu ý rút dây 5V của mạch sạc khi cắm USB nạp ESP32.</p>
               </div>
               <span class="t1-fw-badge">FW v1.6.23</span>
             </div>
 
             <!-- Ảnh sơ đồ đi dây thực tế (Bấm phóng to) -->
-            <div class="t1-photo-wiring-wrap" id="t1-photo-wiring-wrap" title="Bấm để phóng to sơ đồ đi dây Robot T1">
-              <img src="assets/so-do-di-day-robot-t1.jpg" alt="Sơ đồ đi dây lắp ráp Robot T1 ESP32-S3 N16R8" class="t1-photo-wiring-img">
+            <div class="t1-photo-wiring-wrap" id="t1-photo-wiring-wrap" title="Bấm để phóng to sơ đồ đi dây">
+              <img id="t1-photo-wiring-img" src="assets/so-do-di-day-robot-t1.jpg" alt="Sơ đồ đi dây lắp ráp Robot ESP32-S3 N16R8" class="t1-photo-wiring-img">
               <span class="t1-photo-zoom-hint">🔍 Bấm vào ảnh để xem phóng to</span>
             </div>
 
             <!-- Sơ đồ tóm tắt 3 cột + ghi chú an toàn -->
-            <div class="t1-schematic-grid">
+            <div class="t1-schematic-grid" id="t1-schematic-grid">
               <!-- CỘT TRÁI (4 MODULE) -->
               <div class="t1-mod-col t1-col-left">
                 <div class="t1-mod-card mod-blue">
-                  <h4>OLED 0.96" / 128×64 (I2C0)</h4>
+                  <h4 id="t1-oled-card-title">OLED 1.3" (128×64 · I2C0)</h4>
                   <ul>
                     <li>SDA → GPIO 41</li>
                     <li>SCL → GPIO 42</li>
@@ -511,7 +464,7 @@
                   <span class="t1-wire-arm"></span>
                 </div>
 
-                <div class="t1-mod-card mod-purple">
+                <div class="t1-mod-card mod-purple" id="t1-bt-bridge-card">
                   <h4>ESP32 Bluetooth (bo phụ)</h4>
                   <ul>
                     <li>TX (GPIO 43) → GPIO 16 (RX2)</li>
@@ -526,7 +479,7 @@
               <!-- CỘT GIỮA (ESP32-S3) -->
               <div class="t1-center-mcu">
                 <strong>ESP32-S3-N16R8</strong>
-                <span>Robot bánh xích T1</span>
+                <span id="t1-center-mcu-label">Robot bánh xích T1</span>
               </div>
 
               <!-- CỘT PHẢI (3 MODULE) -->
@@ -553,7 +506,7 @@
 
                 <div class="t1-mod-card mod-pink">
                   <h4>Nguồn Pin 3.7V, LED &amp; Ghi chú</h4>
-                  <ul>
+                  <ul id="t1-notes-list">
                     <li>Mạch sạc / tăng áp 5V → chân 5V &amp; GND</li>
                     <li>Đo cực +/− của pin 3.7V trước khi hàn</li>
                     <li>Rút dây 5V mạch sạc khi cắm USB nạp ESP32</li>

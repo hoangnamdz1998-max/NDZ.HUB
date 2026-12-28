@@ -34,7 +34,7 @@
       "name": "ĐẾ DOCK PHÍM CƠ MACRO (ESP32-C3)",
       "name_en": "MACRO KEYBOARD DOCK (ESP32-C3)",
       "chipFamily": "ESP32-C3",
-      "image": "assets/hub-screen-2.jpg",
+      "image": "assets/dock-macro-preview.jpg",
       "description": "Firmware điều khiển Media Bluetooth BLE HID (Núm xoay tăng/giảm âm lượng, 3 phím cơ next/prev/pause) & Đèn LED RGB WS2812B qua Web Captive Portal cho ESP32-C3 Super Mini.",
       "description_en": "Firmware for Bluetooth BLE HID Media Control (Rotary volume, 3 macro keys next/prev/pause) & WS2812B RGB LED via Web Captive Portal for ESP32-C3 Super Mini.",
       "price": "Miễn Phí (1 Lần)",
@@ -51,6 +51,46 @@
                 {
                   "path": "firmware/dock_macro_c3_merged.bin",
                   "offset": "0x0"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "robot-n1",
+      "name": "ROBOT BÁNH XÍCH N1 (ESP32-S3 N16R8) v1.6.23",
+      "name_en": "TRACKED ROBOT N1 (ESP32-S3 N16R8) v1.6.23",
+      "chipFamily": "ESP32-S3 N16R8",
+      "image": "assets/robot-n1.jpg",
+      "description": "Firmware trợ lý AI Tiếng Việt Xiaozhi dành cho Robot bánh xích N1 (ESP32-S3). Tự chọn ngẫu nhiên bài hát theo chủ đề/thể loại (ballad, EDM, bolero, thiếu nhi, bất kỳ...) kèm tự động chuyển nguồn Zing MP3 / YouTube, tự nhận diện 1 hoặc 2 mic INMP441 trên I2S, tự mở mắt sẵn sàng nói chuyện khi hết bài, sửa lỗi nghe nhầm tiếng Việt, chỉnh độ nhạy micro + Test Nói trực tiếp, tùy chỉnh số giây chạm cảm biến vào cấu hình WiFi, tìm kiếm tin tức, thời tiết, giá vàng realtime, điều khiển di chuyển bánh xích qua Bluetooth BLE, nút Boot dừng nhạc.",
+      "description_en": "Xiaozhi AI assistant firmware for Tracked Robot N1 (ESP32-S3). Features random song selection by genre/mood (ballad, EDM, bolero, kids, any...) with Zing MP3 / YouTube auto-fallback, 1 or 2 I2S INMP441 mic auto-detection, auto-returns to ready-to-talk after playback, Vietnamese ASR phonetic inference, Mic sensitivity + live Voice Test, configurable touch hold seconds for WiFi config, news, weather & gold prices, Bluetooth BLE track drive control, Boot button music stop.",
+      "price": "Miễn Phí (1 Lần)",
+      "versions": [
+        {
+          "version": "v1.6.23",
+          "releaseDate": "17/12/2026",
+          "modes": {
+            "clean": {
+              "title": "Cài mới hoàn toàn (Clean Install)",
+              "description": "Nạp toàn bộ hệ thống gồm Bootloader, Partition, Model và App sạch từ đầu.",
+              "erase": true,
+              "parts": [
+                {
+                  "path": "firmware/robot_t1_merged.bin",
+                  "offset": "0x0"
+                }
+              ]
+            },
+            "update": {
+              "title": "Cập nhật ứng dụng (App Only)",
+              "description": "Chỉ nạp lại ứng dụng Xiaozhi chính (giữ nguyên cấu hình WiFi và NVS).",
+              "erase": false,
+              "parts": [
+                {
+                  "path": "firmware/robot_t1_xiaozhi.bin",
+                  "offset": "0x100000"
                 }
               ]
             }

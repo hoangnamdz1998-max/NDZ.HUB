@@ -676,7 +676,14 @@ function getHardwareShortInfo(prod, isEn) {
   if (prod.id === "dock-macro") {
     return {
       title: isEn ? "Macro Keyboard Dock" : "Đế phím cơ",
-      thumb: "assets/board-esp32c3-supermini.jpg"
+      thumb: "assets/dock-macro-preview.jpg"
+    };
+  }
+  if (prod.id === "robot-n1") {
+    return {
+      title: isEn ? "Tracked Robot N1" : "Robot bánh xích N1",
+      chip: "ESP32-S3 N16R8 (16MB Flash · 8MB PSRAM)",
+      thumb: "assets/robot-n1.jpg"
     };
   }
   if (prod.id === "robot-t1") {
@@ -700,11 +707,50 @@ function getHardwareShortInfo(prod, isEn) {
   };
 }
 
+function updateStep2ProductPreview(prodId) {
+  const boxEl = document.getElementById("step2-product-preview");
+  const titleEl = document.getElementById("step2-preview-title");
+  const imgEl = document.getElementById("step2-preview-img");
+  const zoomEl = document.getElementById("step2-preview-zoom");
+  if (!boxEl || !imgEl || !manifestData?.products) return;
+
+  const activeTab = (document.querySelector(".sub-tabs-nav .tab-btn.active") || document.querySelector(".tab-btn.active"))?.dataset?.tab || "tab-product";
+  if (activeTab === "tab-custom") {
+    boxEl.style.display = "none";
+    return;
+  }
+
+  const prod = manifestData.products.find(p => p.id === prodId);
+  if (!prod) {
+    boxEl.style.display = "none";
+    return;
+  }
+
+  const isEn = getCurrentLang() === "en";
+  const info = getHardwareShortInfo(prod, isEn);
+  boxEl.style.display = "flex";
+  if (titleEl) titleEl.textContent = info.title;
+
+  if (info.thumb) {
+    imgEl.src = info.thumb;
+    imgEl.alt = info.title;
+    imgEl.style.display = "block";
+    if (zoomEl) zoomEl.style.display = "";
+    boxEl.style.cursor = "pointer";
+  } else {
+    imgEl.removeAttribute("src");
+    imgEl.style.display = "none";
+    if (zoomEl) zoomEl.style.display = "none";
+    boxEl.style.cursor = "default";
+  }
+}
+
 function syncHardwarePickerActive() {
   const activeId = selectProduct?.value;
   document.querySelectorAll(".hw-picker-card").forEach(card => {
     card.classList.toggle("active", card.dataset.productId === activeId);
   });
+  updateStep2ProductPreview(activeId);
 }
 
 function renderHardwarePickerCards() {
@@ -1004,7 +1050,9 @@ function updateHardwareCard(prodId) {
         </div>
       `;
     }
-  } else if (prodId === "robot-t1") {
+  } else if (prodId === "robot-t1" || prodId === "robot-n1") {
+    const isN1 = prodId === "robot-n1";
+    const modelTag = isN1 ? "N1" : "T1";
     if (chipPillsEl) {
       chipPillsEl.innerHTML = `
         <span class="board-chip-pill" style="background: #ea580c; color: #fff; font-weight: bold;">ESP32-S3 N16R8 · 240MHz</span>
@@ -1012,19 +1060,19 @@ function updateHardwareCard(prodId) {
       `;
     }
     if (specImgEl) {
-      specImgEl.src = "assets/robot-t1.jpg";
-      specImgEl.alt = isEn ? "Tracked Robot T1 (ESP32-S3)" : "Robot Bánh Xích T1 (ESP32-S3)";
+      specImgEl.src = isN1 ? "assets/robot-n1.jpg" : "assets/robot-t1.jpg";
+      specImgEl.alt = isEn ? `Tracked Robot ${modelTag} (ESP32-S3)` : `Robot Bánh Xích ${modelTag} (ESP32-S3)`;
     }
     if (overlayBadgeEl) {
-      overlayBadgeEl.textContent = isEn ? "🔍 Tracked Robot T1 (Click to zoom)" : "🔍 Ảnh thực tế Robot Bánh Xích T1 (Bấm phóng to)";
+      overlayBadgeEl.textContent = isEn ? `🔍 Tracked Robot ${modelTag} (Click to zoom)` : `🔍 Ảnh thực tế Robot Bánh Xích ${modelTag} (Bấm phóng to)`;
     }
     if (titleEl) {
-      titleEl.textContent = isEn ? "Tracked Robot T1 (ESP32-S3 AI Voice Assistant)" : "Robot Bánh Xích T1 (Trợ Lý AI ESP32-S3)";
+      titleEl.textContent = isEn ? `Tracked Robot ${modelTag} (ESP32-S3 AI Voice Assistant)` : `Robot Bánh Xích ${modelTag} (Trợ Lý AI ESP32-S3)`;
     }
     if (descEl) {
       descEl.innerHTML = isEn
-        ? "Powered by high-performance <b>ESP32-S3 Dual-Core 240MHz (16MB Flash, 8MB PSRAM)</b>, built-in microphone, speaker, YouTube/Zing MP3 online music, Google News RSS search and Bluetooth BLE crawler track drive control."
-        : "Trang bị chip <b>ESP32-S3 Dual-Core 240MHz (16MB Flash, 8MB PSRAM)</b>, micro thu âm, loa ngoài, phát nhạc YouTube/Zing MP3, tìm kiếm Google News RSS và điều khiển bánh xích qua Bluetooth BLE.";
+        ? `Powered by high-performance <b>ESP32-S3 Dual-Core 240MHz (16MB Flash, 8MB PSRAM)</b>, built-in microphone, speaker, YouTube/Zing MP3 online music, Google News RSS search and Bluetooth BLE crawler track drive control.`
+        : `Trang bị chip <b>ESP32-S3 Dual-Core 240MHz (16MB Flash, 8MB PSRAM)</b>, micro thu âm, loa ngoài, phát nhạc YouTube/Zing MP3, tìm kiếm Google News RSS và điều khiển bánh xích qua Bluetooth BLE.`;
     }
     if (featuresGridEl) {
       featuresGridEl.innerHTML = `
@@ -1060,8 +1108,8 @@ function updateHardwareCard(prodId) {
     }
     if (calloutEl) {
       calloutEl.innerHTML = isEn
-        ? "💡 <b>Flashing Notice:</b> Connect your Type-C cable to the <b>ESP32-S3 board</b> on Robot T1. If it doesn't enter flashing mode automatically, hold the <b>BOOT</b> button while plugging in the USB cable."
-        : "💡 <b>Lưu ý khi nạp:</b> Cắm cáp Type-C vào <b>bo ESP32-S3</b> trên Robot T1. Nếu máy tính không tự nhận chế độ nạp, hãy nhấn giữ nút <b>BOOT</b> khi cắm cáp USB.";
+        ? `💡 <b>Flashing Notice:</b> Connect your Type-C cable to the <b>ESP32-S3 board</b> on Robot ${modelTag}. If it doesn't enter flashing mode automatically, hold the <b>BOOT</b> button while plugging in the USB cable.`
+        : `💡 <b>Lưu ý khi nạp:</b> Cắm cáp Type-C vào <b>bo ESP32-S3</b> trên Robot ${modelTag}. Nếu máy tính không tự nhận chế độ nạp, hãy nhấn giữ nút <b>BOOT</b> khi cắm cáp USB.`;
     }
     if (imgTabsEl) {
       imgTabsEl.style.display = "none";
@@ -1313,6 +1361,7 @@ document.querySelectorAll(".sub-tabs-nav .tab-btn").forEach(btn => {
     if (leftProductOptions) {
       leftProductOptions.style.display = btn.dataset.tab === "tab-product" ? "" : "none";
     }
+    updateStep2ProductPreview(selectProduct?.value);
 
     updateConfirmedBoardName();
     if (checkBoardType) {
@@ -1363,49 +1412,6 @@ catFilterBtns.forEach(btn => {
 // Khởi tạo mặc định hiển thị Tất cả sản phẩm
 applyCategoryFilter("all");
 
-// Chuyển đổi chế độ Nạp firmware / Sơ đồ dây (Trang Nạp Firmware)
-const btnModeFlasher = document.getElementById("btn-mode-flasher");
-const btnModeWiring = document.getElementById("btn-mode-wiring");
-const flasherMainPanel = document.getElementById("flasher-main-panel");
-const flasherWiringPanel = document.getElementById("flasher-wiring-panel");
-const flasherPageTitle = document.getElementById("flasher-page-title");
-const flasherPageSubtitle = document.getElementById("flasher-page-subtitle");
-
-function switchFlasherViewMode(mode) {
-  const isWiring = mode === "wiring";
-  if (btnModeFlasher) btnModeFlasher.classList.toggle("active", !isWiring);
-  if (btnModeWiring) btnModeWiring.classList.toggle("active", isWiring);
-  if (flasherMainPanel) flasherMainPanel.hidden = isWiring;
-  if (flasherWiringPanel) flasherWiringPanel.hidden = !isWiring;
-
-  if (flasherPageTitle && flasherPageSubtitle) {
-    if (isWiring) {
-      flasherPageTitle.textContent = t("wiring_page_title", "Sơ đồ đi dây");
-      flasherPageSubtitle.textContent = t("wiring_page_sub", "Hình minh họa bố cục, chưa phải chân nối thật. Dây nguồn và GND chưa vẽ.");
-    } else {
-      flasherPageTitle.textContent = t("flasher_title_3step", "Nạp firmware trong 3 bước");
-      flasherPageSubtitle.textContent = t("flasher_sub_3step", "Làm lần lượt từ trái sang phải. Nhật ký và mẹo lỗi được thu gọn bên dưới.");
-    }
-  }
-}
-
-if (btnModeFlasher) btnModeFlasher.addEventListener("click", () => switchFlasherViewMode("flash"));
-if (btnModeWiring) btnModeWiring.addEventListener("click", () => switchFlasherViewMode("wiring"));
-
-const btnOpenFullSvgWiring = document.getElementById("btn-open-full-svg-wiring");
-if (btnOpenFullSvgWiring) {
-  btnOpenFullSvgWiring.addEventListener("click", () => {
-    const ml = document.getElementById("modal-lightbox");
-    const lImg = document.getElementById("lightbox-img");
-    const lCap = document.getElementById("lightbox-caption");
-    if (ml && lImg) {
-      lImg.src = "assets/so-do-di-day-dock-c3.svg";
-      if (lCap) lCap.textContent = getCurrentLang() === "en" ? "ESP32-C3 Macro Dock Wiring Diagram" : "Sơ đồ đi dây Đế Dock Phím Cơ ESP32-C3";
-      ml.classList.add("active");
-    }
-  });
-}
-
 // Modal thông số mạch đang chọn
 const modalBoardInfo = document.getElementById("modal-board-info");
 const btnQuickBoardInfo = document.getElementById("btn-quick-board-info");
@@ -1433,19 +1439,19 @@ const btnPdetailFlash = document.getElementById("btn-pdetail-flash");
 
 const PRODUCT_DETAILS_DATA = {
   n1: {
-    tag: "ESP32 · ROBOT N1",
+    tag: "ESP32-S3 N16R8 · ROBOT N1",
     title: "Robot bánh xích N1",
     title_en: "Tracked Robot N1",
-    desc: "Robot bánh xích lắp sẵn hoàn thiện, nạp sẵn firmware chính thức, kèm pin sạc và cáp Type-C. Mở hộp là chạy.",
-    desc_en: "Pre-assembled tracked robot with official firmware, rechargeable battery, and Type-C cable. Ready out of the box.",
-    flashId: null,
+    desc: "Robot bánh xích N1 lắp sẵn hoàn thiện, dùng chip ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), tích hợp trợ lý AI Xiaozhi Tiếng Việt và điều khiển bánh xích BLE.",
+    desc_en: "Pre-assembled tracked robot N1 powered by ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM) with Xiaozhi AI voice assistant and BLE track control.",
+    flashId: "robot-n1",
     variants: [
       {
         name: "Bản hoàn thiện (Full Box)",
         name_en: "Full Kit (Ready to Run)",
         price: "Liên hệ Zalo",
         price_en: "Contact Zalo",
-        desc: "Khung gầm, xích tải cao su, 2 motor giảm tốc, mạch ESP32 nạp sẵn FW, pin sạc + cáp Type-C."
+        desc: "Khung gầm, xích tải cao su, 2 motor giảm tốc, mạch ESP32-S3 N16R8 nạp sẵn FW, pin sạc + cáp Type-C."
       },
       {
         name: "Chỉ vỏ nhựa in 3D / File STL",
@@ -1511,7 +1517,6 @@ document.querySelectorAll(".btn-open-product-detail").forEach(btn => {
             selectProduct.value = data.flashId;
             onProductChange();
           }
-          switchFlasherViewMode("flash");
           document.querySelector('[data-nav="view-flasher"]')?.click();
         };
       } else {
@@ -1537,7 +1542,6 @@ document.getElementById("brand-home-link")?.addEventListener("click", (e) => {
   document.querySelector('[data-nav="view-flasher"]')?.click();
 });
 document.getElementById("btn-jump-diy-flash")?.addEventListener("click", () => {
-  switchFlasherViewMode("flash");
   document.querySelector('[data-nav="view-flasher"]')?.click();
   document.querySelector('.sub-tabs-nav .tab-btn[data-tab="tab-custom"]')?.click();
 });
@@ -1550,35 +1554,119 @@ document.getElementById("btn-faq-open-pro")?.addEventListener("click", () => {
 
 const btnGuideStepsTab = document.getElementById("btn-guide-steps-tab");
 const btnGuideT1WiringTab = document.getElementById("btn-guide-t1-wiring-tab");
+const btnGuideN1WiringTab = document.getElementById("btn-guide-n1-wiring-tab");
 const btnGuideMonitorTab = document.getElementById("btn-guide-monitor-tab");
 const guideStepsPanel = document.getElementById("guide-steps-panel");
 const guideT1WiringPanel = document.getElementById("guide-t1-wiring-panel");
 const guideMonitorPanel = document.getElementById("guide-monitor-panel");
 
 function switchGuideSubView(mode) {
+  const isT1 = mode === "t1-wiring";
+  const isN1 = mode === "n1-wiring";
+  const isWiring = isT1 || isN1;
   if (btnGuideStepsTab) btnGuideStepsTab.classList.toggle("active", mode === "steps");
-  if (btnGuideT1WiringTab) btnGuideT1WiringTab.classList.toggle("active", mode === "t1-wiring");
+  if (btnGuideT1WiringTab) btnGuideT1WiringTab.classList.toggle("active", isT1);
+  if (btnGuideN1WiringTab) btnGuideN1WiringTab.classList.toggle("active", isN1);
   if (btnGuideMonitorTab) btnGuideMonitorTab.classList.toggle("active", mode === "monitor");
   if (guideStepsPanel) guideStepsPanel.hidden = mode !== "steps";
-  if (guideT1WiringPanel) guideT1WiringPanel.hidden = mode !== "t1-wiring";
+  if (guideT1WiringPanel) guideT1WiringPanel.hidden = !isWiring;
   if (guideMonitorPanel) guideMonitorPanel.hidden = mode !== "monitor";
+
+  if (isWiring) {
+    const isEn = getCurrentLang() === "en";
+    const headingEl = document.getElementById("t1-wiring-heading");
+    const subEl = document.getElementById("t1-wiring-sub");
+    const mcuLabelEl = document.getElementById("t1-center-mcu-label");
+    const btCardEl = document.getElementById("t1-bt-bridge-card");
+    const schematicGridEl = document.getElementById("t1-schematic-grid");
+    const wiringPhotoEl = document.getElementById("t1-photo-wiring-img");
+    const oledCardTitleEl = document.getElementById("t1-oled-card-title");
+    const notesListEl = document.getElementById("t1-notes-list");
+    if (headingEl) {
+      headingEl.textContent = isN1
+        ? (isEn ? "Robot N1 Assembly Wiring (ESP32-S3 N16R8 · v1.6.23)" : "Sơ đồ dây lắp ráp Robot N1 (ESP32-S3 N16R8 · v1.6.23)")
+        : (isEn ? "Robot T1 Assembly Wiring (ESP32-S3 N16R8 · v1.6.23)" : "Sơ đồ dây lắp ráp Robot T1 (ESP32-S3 N16R8 · v1.6.23)");
+    }
+    if (subEl) {
+      subEl.textContent = isN1
+        ? (isEn
+          ? "Robot N1 uses OLED 0.96\" + Touch Sensor (GPIO 0), without the external ESP32 Bluetooth bridge. Unplug the 5V charger wire when flashing via USB."
+          : "Robot N1 dùng OLED 0.96\" + Cảm biến chạm (GPIO 0), không dùng bo ESP32 Bluetooth phụ. Nhớ rút dây 5V mạch sạc khi cắm USB nạp ESP32.")
+        : t("t1_wiring_sub", "Bấm vào ảnh để phóng to xem chi tiết từng chân. Lưu ý rút dây 5V của mạch sạc khi cắm USB nạp ESP32.");
+    }
+    if (wiringPhotoEl) {
+      wiringPhotoEl.src = isN1 ? "assets/so-do-di-day-robot-n1.jpg" : "assets/so-do-di-day-robot-t1.jpg";
+    }
+    if (oledCardTitleEl) {
+      oledCardTitleEl.textContent = isN1 ? 'OLED 0.96" (128×64 · I2C0)' : 'OLED 1.3" (128×64 · I2C0)';
+    }
+    if (notesListEl) {
+      notesListEl.innerHTML = isN1
+        ? `
+          <li>Mạch sạc / tăng áp 5V → chân 5V &amp; GND</li>
+          <li>Cảm biến chạm: I/O → GPIO 0 · VCC 3V3 · GND</li>
+          <li>Rút dây 5V mạch sạc khi cắm USB nạp ESP32</li>
+          <li>Đo cực +/− của pin 3.7V trước khi hàn</li>
+        `
+        : `
+          <li>Mạch sạc / tăng áp 5V → chân 5V &amp; GND</li>
+          <li>Đo cực +/− của pin 3.7V trước khi hàn</li>
+          <li>Rút dây 5V mạch sạc khi cắm USB nạp ESP32</li>
+          <li>LED mắt: GPIO 10, 11 · Bo: 48 · BOOT: 0</li>
+        `;
+    }
+    if (mcuLabelEl) {
+      mcuLabelEl.textContent = isN1 ? "Robot bánh xích N1" : "Robot bánh xích T1";
+    }
+    if (btCardEl) {
+      btCardEl.hidden = isN1;
+    }
+    if (schematicGridEl) {
+      schematicGridEl.classList.toggle("n1-mode", isN1);
+    }
+  }
 }
 
 if (btnGuideStepsTab) btnGuideStepsTab.addEventListener("click", () => switchGuideSubView("steps"));
 if (btnGuideT1WiringTab) btnGuideT1WiringTab.addEventListener("click", () => switchGuideSubView("t1-wiring"));
+if (btnGuideN1WiringTab) btnGuideN1WiringTab.addEventListener("click", () => switchGuideSubView("n1-wiring"));
 if (btnGuideMonitorTab) btnGuideMonitorTab.addEventListener("click", () => switchGuideSubView("monitor"));
 document.getElementById("btn-open-t1-wiring-inline")?.addEventListener("click", () => {
   switchGuideSubView("t1-wiring");
   window.scrollTo({ top: 0, behavior: "smooth" });
+});
+document.getElementById("btn-open-n1-wiring-inline")?.addEventListener("click", () => {
+  switchGuideSubView("n1-wiring");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("step2-product-preview")?.addEventListener("click", () => {
+  const imgEl = document.getElementById("step2-preview-img");
+  const titleEl = document.getElementById("step2-preview-title");
+  if (!imgEl || imgEl.style.display === "none" || !imgEl.getAttribute("src")) return;
+  const ml = document.getElementById("modal-lightbox");
+  const lImg = document.getElementById("lightbox-img");
+  const lCap = document.getElementById("lightbox-caption");
+  if (ml && lImg) {
+    lImg.src = imgEl.src;
+    if (lCap) lCap.textContent = titleEl?.textContent || "Hình ảnh sản phẩm";
+    ml.classList.add("active");
+  }
 });
 
 document.getElementById("t1-photo-wiring-wrap")?.addEventListener("click", () => {
   const ml = document.getElementById("modal-lightbox");
   const lImg = document.getElementById("lightbox-img");
   const lCap = document.getElementById("lightbox-caption");
+  const wiringPhotoEl = document.getElementById("t1-photo-wiring-img");
+  const isN1 = btnGuideN1WiringTab?.classList.contains("active");
   if (ml && lImg) {
-    lImg.src = "assets/so-do-di-day-robot-t1.jpg";
-    if (lCap) lCap.textContent = getCurrentLang() === "en" ? "Robot T1 Wiring Diagram (ESP32-S3-N16R8)" : "Sơ đồ đi dây lắp ráp Robot T1 (ESP32-S3-N16R8)";
+    lImg.src = wiringPhotoEl?.getAttribute("src") || "assets/so-do-di-day-robot-t1.jpg";
+    if (lCap) {
+      lCap.textContent = isN1
+        ? (getCurrentLang() === "en" ? "Robot N1 Wiring Diagram (ESP32-S3-N16R8)" : "Sơ đồ đi dây lắp ráp Robot N1 (ESP32-S3-N16R8)")
+        : (getCurrentLang() === "en" ? "Robot T1 Wiring Diagram (ESP32-S3-N16R8)" : "Sơ đồ đi dây lắp ráp Robot T1 (ESP32-S3-N16R8)");
+    }
     ml.classList.add("active");
   }
 });
@@ -2187,7 +2275,7 @@ btnConnect.addEventListener("click", async () => {
 
 async function connectESP() {
   try {
-    const baud = parseInt(selectBaud.value, 10);
+    const baud = selectBaud ? parseInt(selectBaud.value, 10) : 921600;
     const port = await navigator.serial.requestPort();
 
     transport = new Transport(port, true);
@@ -2609,16 +2697,6 @@ onLanguageChange(() => {
   updateConfirmedBoardName();
   updateHardwareCard(selectProduct?.value);
   refreshFlashButtonState();
-  if (flasherPageTitle && flasherPageSubtitle) {
-    const isWiring = btnModeWiring?.classList.contains("active");
-    if (isWiring) {
-      flasherPageTitle.textContent = t("wiring_page_title", "Sơ đồ đi dây");
-      flasherPageSubtitle.textContent = t("wiring_page_sub", "Hình minh họa bố cục, chưa phải chân nối thật. Dây nguồn và GND chưa vẽ.");
-    } else {
-      flasherPageTitle.textContent = t("flasher_title_3step", "Nạp firmware trong 3 bước");
-      flasherPageSubtitle.textContent = t("flasher_sub_3step", "Làm lần lượt từ trái sang phải. Nhật ký và mẹo lỗi được thu gọn bên dưới.");
-    }
-  }
   const activeThumb = document.querySelector(".hub-thumb-btn.active");
   if (activeThumb && hubGalleryBadge) {
     hubGalleryBadge.textContent = t(activeThumb.dataset.captionKey, activeThumb.dataset.caption);
