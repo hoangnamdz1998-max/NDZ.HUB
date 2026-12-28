@@ -468,7 +468,10 @@ export const translations = {
     hub_case_pkg_combo_btn: "🛒 Mua Cả Bộ Vỏ In 3D (120.000 đ)",
     hub_diy_screen_title: "Màn Hình ESP32-S3 2.8\" Cảm Ứng (Bo Mạch Tự Ráp)",
     hub_diy_screen_desc: "Mạch màn hình 2.8 inch ESP32-S3 rời để tự ráp vào vỏ in 3D và nạp firmware trên web.",
-    hub_diy_screen_btn: "🛒 Mua Màn Hình trên Shopee ↗",
+    hub_diy_screen_btn: "🛒 Mua Màn Hình ↗",
+    hub_zalo_support_title: "Tư Vấn Mua Hàng & Hỗ Trợ Kỹ Thuật (Nhóm Zalo)",
+    hub_zalo_support_desc: "Tham gia nhóm Zalo để được tư vấn đặt hàng, hướng dẫn lắp ráp và hỗ trợ kỹ thuật trực tiếp.",
+    hub_zalo_support_btn: "💬 Vào Nhóm Zalo Hỗ Trợ ↗",
 
     hub_spec_mcu_name: "Vi điều khiển (MCU)",
     hub_spec_mcu_val: "<strong>ESP32-S3 Dual-Core Xtensa LX7</strong> xung nhịp cao đến 240MHz",
@@ -1033,7 +1036,10 @@ export const translations = {
     hub_case_pkg_combo_btn: "🛒 Buy Full Case Set (120,000 VND)",
     hub_diy_screen_title: "2.8\" ESP32-S3 Touch Screen (DIY Board)",
     hub_diy_screen_desc: "Standalone 2.8-inch ESP32-S3 display board for DIY 3D-printed case assembly.",
-    hub_diy_screen_btn: "🛒 Buy Screen on Shopee ↗",
+    hub_diy_screen_btn: "🛒 Buy Screen ↗",
+    hub_zalo_support_title: "Purchase Consultation & Technical Support (Zalo Group)",
+    hub_zalo_support_desc: "Join our Zalo group for order consultation, assembly guidance, and direct technical support.",
+    hub_zalo_support_btn: "💬 Join Zalo Support Group ↗",
 
     hub_spec_mcu_name: "Microcontroller (MCU)",
     hub_spec_mcu_val: "<strong>ESP32-S3 Dual-Core Xtensa LX7</strong> clocked up to 240MHz",
