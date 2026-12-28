@@ -1435,6 +1435,7 @@ const pdetailTag = document.getElementById("pdetail-tag");
 const pdetailTitle = document.getElementById("pdetail-title");
 const pdetailMainImg = document.getElementById("pdetail-main-img");
 const pdetailImgBadge = document.getElementById("pdetail-img-badge");
+const pdetailThumbsRow = document.getElementById("pdetail-thumbs-row");
 const pdetailDesc = document.getElementById("pdetail-desc");
 const pdetailPricingTitle = document.getElementById("pdetail-pricing-title");
 const pdetailVariantsGrid = document.getElementById("pdetail-variants-grid");
@@ -1522,6 +1523,12 @@ const PRODUCT_DETAILS_DATA = {
     image: "assets/robot-t1.jpg",
     imgBadge: "Robot Bánh Xích T1 (Phiên Bản Pro)",
     imgBadge_en: "Tracked Robot T1 (Pro Version)",
+    gallery: [
+      { src: "assets/robot-t1.jpg", thumb: "Mặt Trước OLED", thumb_en: "Front OLED", caption: "Robot Bánh Xích T1 (Mặt Trước OLED 1.3\")", caption_en: "Tracked Robot T1 (Front 1.3\" OLED)" },
+      { src: "assets/robot-t1-2.jpg", thumb: "Mặt Sau & Nút", thumb_en: "Rear & Button", caption: "Mặt Sau Nút Bấm Kim Loại & Cổng Sạc Type-C", caption_en: "Rear Metal Button & Type-C Port" },
+      { src: "assets/robot-t1-3.jpg", thumb: "Chân Tiếp Xúc", thumb_en: "Pogo Contacts", caption: "Cơ Cấu Tháo Lắp Nam Châm & Chân Tiếp Xúc Pogo", caption_en: "Magnetic Mount & Pogo Pin Contacts" },
+      { src: "assets/robot-t1-4.jpg", thumb: "Tách Rời Cụm Đầu", thumb_en: "Modular Head", caption: "Tách Rời Cụm Đầu Robot T1 & Đế Bánh Xích", caption_en: "Detached Robot T1 Head & Tracked Base" }
+    ],
     desc: "Phiên bản Pro dùng chip ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), màn hình OLED 1.3\" lớn hơn, khung chịu tải cao, trợ lý AI Xiaozhi Tiếng Việt, tìm kiếm Wikipedia và kết nối loa Bluetooth ngoài.",
     desc_en: "Pro heavy-duty tracked robot powered by ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), larger 1.3\" OLED display, Xiaozhi AI voice assistant, Wikipedia search, and external Bluetooth speaker support.",
     flashId: "robot-t1",
@@ -1598,6 +1605,28 @@ document.querySelectorAll(".btn-open-product-detail").forEach(btn => {
       pdetailMainImg.alt = isEn ? data.title_en : data.title;
     }
     if (pdetailImgBadge) pdetailImgBadge.textContent = isEn ? data.imgBadge_en : data.imgBadge;
+    if (pdetailThumbsRow) {
+      if (data.gallery && data.gallery.length > 1) {
+        pdetailThumbsRow.style.display = "grid";
+        pdetailThumbsRow.innerHTML = data.gallery.map((g, idx) => `
+          <button type="button" class="hub-thumb-btn${idx === 0 ? ' active' : ''}" data-img="${g.src}" data-caption="${isEn ? g.caption_en : g.caption}">
+            <img src="${g.src}" alt="${isEn ? g.thumb_en : g.thumb}">
+            <span>${isEn ? g.thumb_en : g.thumb}</span>
+          </button>
+        `).join("");
+        pdetailThumbsRow.querySelectorAll(".hub-thumb-btn").forEach(tBtn => {
+          tBtn.addEventListener("click", () => {
+            pdetailThumbsRow.querySelectorAll(".hub-thumb-btn").forEach(b => b.classList.remove("active"));
+            tBtn.classList.add("active");
+            if (pdetailMainImg) pdetailMainImg.src = tBtn.dataset.img;
+            if (pdetailImgBadge) pdetailImgBadge.textContent = tBtn.dataset.caption;
+          });
+        });
+      } else {
+        pdetailThumbsRow.style.display = "none";
+        pdetailThumbsRow.innerHTML = "";
+      }
+    }
     if (pdetailDesc) pdetailDesc.textContent = isEn ? data.desc_en : data.desc;
     if (pdetailPricingTitle) pdetailPricingTitle.textContent = isEn ? "Pricing" : "Bảng Giá";
     if (pdetailZaloTitle) pdetailZaloTitle.textContent = isEn ? "Purchase Consultation & Technical Support (Zalo Group)" : "Tư Vấn Mua Hàng & Hỗ Trợ Kỹ Thuật (Nhóm Zalo)";
