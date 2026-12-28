@@ -1448,11 +1448,11 @@ const pdetailFeaturesGrid = document.getElementById("pdetail-features-grid");
 const btnPdetailFlash = document.getElementById("btn-pdetail-flash");
 
 const ROBOT_COMMON_FEATURES = [
+  { icon: "🌐", title: "Tìm Kiếm Thông Tin Qua Wikipedia", title_en: "Wikipedia Information Search", desc: "Tra cứu kiến thức, nhân vật, sự kiện nhanh chóng qua Wikipedia bằng giọng nói.", desc_en: "Look up facts, people and events quickly via Wikipedia by voice.", highlight: true },
+  { icon: "🎵", title: "Nghe Nhạc Theo Thể Loại", title_en: "Smart Genre Music Player", desc: "Tự chọn bài theo ballad, EDM, bolero... tự động chuyển Zing MP3 / YouTube.", desc_en: "Auto-picks songs by genre with Zing MP3 / YouTube fallback.", highlight: true },
   { icon: "🤖", title: "Trợ Lý Giọng Nói Xiaozhi AI", title_en: "Xiaozhi AI Voice Assistant", desc: "Hỏi đáp Tiếng Việt tự nhiên, biểu cảm mắt OLED sinh động.", desc_en: "Natural Vietnamese voice chat with expressive OLED eyes." },
   { icon: "🎓", title: "Gia Sư & Hỗ Trợ Học Tập", title_en: "AI Tutor & Study Support", desc: "Giải đáp bài tập, luyện tiếng Anh và giải thích kiến thức dễ hiểu.", desc_en: "Homework help, English practice and clear concept explanations." },
   { icon: "📖", title: "Kể Chuyện Cổ Tích & Lịch Sử", title_en: "Fairy Tales & History Stories", desc: "Kể chuyện cổ tích cho bé, kể chuyện lịch sử Việt Nam & thế giới.", desc_en: "Bedtime fairy tales and engaging Vietnamese & world history." },
-  { icon: "🌐", title: "Tìm Kiếm Thông Tin Qua Wikipedia", title_en: "Wikipedia Information Search", desc: "Tra cứu kiến thức, nhân vật, sự kiện nhanh chóng qua Wikipedia bằng giọng nói.", desc_en: "Look up facts, people and events quickly via Wikipedia by voice." },
-  { icon: "🎵", title: "Nghe Nhạc Theo Thể Loại", title_en: "Smart Genre Music Player", desc: "Tự chọn bài theo ballad, EDM, bolero... tự động chuyển Zing MP3 / YouTube.", desc_en: "Auto-picks songs by genre with Zing MP3 / YouTube fallback." },
   { icon: "🎙️", title: "Tự Nhận Diện 1 / 2 Mic INMP441", title_en: "1 / 2 Mic Auto-Detect", desc: "Chỉnh độ nhạy micro, Test Nói trực tiếp và sửa lỗi nghe nhầm.", desc_en: "Mic sensitivity tuning, live voice test, Vietnamese ASR fix." },
   { icon: "👆", title: "Cảm Biến Chạm & Nút BOOT", title_en: "Touch Sensor & BOOT Button", desc: "Chạm giữ vào cấu hình WiFi, nhấn BOOT dừng nhạc nhanh chóng.", desc_en: "Touch-hold for WiFi config, BOOT button to stop music." },
   { icon: "⛅", title: "Tin Tức, Thời Tiết & Giá Vàng", title_en: "News, Weather & Gold Rates", desc: "Tra cứu tin tức, thời tiết tỉnh thành và giá vàng realtime.", desc_en: "Real-time news, local weather forecast and gold prices." },
@@ -1631,7 +1631,7 @@ document.querySelectorAll(".btn-open-product-detail").forEach(btn => {
     if (pdetailFeaturesGrid) {
       const featureList = data.features || ROBOT_COMMON_FEATURES;
       pdetailFeaturesGrid.innerHTML = featureList.map(f => `
-        <div class="hub-modal-feat-card">
+        <div class="hub-modal-feat-card"${f.highlight ? ' style="border-color: var(--accent); background: rgba(249, 115, 22, 0.08);"' : ''}>
           <span class="feat-card-icon">${f.icon}</span>
           <div class="feat-card-content">
             <b>${isEn ? f.title_en : f.title}</b>
