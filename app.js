@@ -1610,9 +1610,9 @@ function switchGuideSubView(mode) {
         `
         : `
           <li>Mạch sạc / tăng áp 5V → chân 5V &amp; GND</li>
+          <li>Cảm biến chạm: I/O → GPIO 0 · VCC 3V3 · GND</li>
           <li>Đo cực +/− của pin 3.7V trước khi hàn</li>
           <li>Rút dây 5V mạch sạc khi cắm USB nạp ESP32</li>
-          <li>LED mắt: GPIO 10, 11 · Bo: 48 · BOOT: 0</li>
         `;
     }
     if (mcuLabelEl) {
