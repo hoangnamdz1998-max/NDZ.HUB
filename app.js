@@ -1449,15 +1449,19 @@ const btnPdetailFlash = document.getElementById("btn-pdetail-flash");
 
 const ROBOT_COMMON_FEATURES = [
   { icon: "🤖", title: "Trợ Lý Giọng Nói Xiaozhi AI", title_en: "Xiaozhi AI Voice Assistant", desc: "Hỏi đáp Tiếng Việt tự nhiên, biểu cảm mắt OLED sinh động.", desc_en: "Natural Vietnamese voice chat with expressive OLED eyes." },
-  { icon: "📚", title: "Tìm Kiếm Thông Tin Qua Wikipedia", title_en: "Wikipedia Information Search", desc: "Tra cứu kiến thức, nhân vật, sự kiện nhanh chóng qua Wikipedia bằng giọng nói.", desc_en: "Look up facts, people and events quickly via Wikipedia by voice." },
+  { icon: "🎓", title: "Gia Sư & Hỗ Trợ Học Tập", title_en: "AI Tutor & Study Support", desc: "Giải đáp bài tập, luyện tiếng Anh và giải thích kiến thức dễ hiểu.", desc_en: "Homework help, English practice and clear concept explanations." },
+  { icon: "📖", title: "Kể Chuyện Cổ Tích & Lịch Sử", title_en: "Fairy Tales & History Stories", desc: "Kể chuyện cổ tích cho bé, kể chuyện lịch sử Việt Nam & thế giới.", desc_en: "Bedtime fairy tales and engaging Vietnamese & world history." },
+  { icon: "🌐", title: "Tìm Kiếm Thông Tin Qua Wikipedia", title_en: "Wikipedia Information Search", desc: "Tra cứu kiến thức, nhân vật, sự kiện nhanh chóng qua Wikipedia bằng giọng nói.", desc_en: "Look up facts, people and events quickly via Wikipedia by voice." },
   { icon: "🎵", title: "Nghe Nhạc Theo Thể Loại", title_en: "Smart Genre Music Player", desc: "Tự chọn bài theo ballad, EDM, bolero... tự động chuyển Zing MP3 / YouTube.", desc_en: "Auto-picks songs by genre with Zing MP3 / YouTube fallback." },
   { icon: "🎙️", title: "Tự Nhận Diện 1 / 2 Mic INMP441", title_en: "1 / 2 Mic Auto-Detect", desc: "Chỉnh độ nhạy micro, Test Nói trực tiếp và sửa lỗi nghe nhầm.", desc_en: "Mic sensitivity tuning, live voice test, Vietnamese ASR fix." },
   { icon: "👆", title: "Cảm Biến Chạm & Nút BOOT", title_en: "Touch Sensor & BOOT Button", desc: "Chạm giữ vào cấu hình WiFi, nhấn BOOT dừng nhạc nhanh chóng.", desc_en: "Touch-hold for WiFi config, BOOT button to stop music." },
-  { icon: "⛅", title: "Tin Tức, Thời Tiết & Giá Vàng", title_en: "News, Weather & Gold Rates", desc: "Tra cứu tin tức, thời tiết tỉnh thành và giá vàng realtime.", desc_en: "Real-time news, local weather forecast and gold prices." }
+  { icon: "⛅", title: "Tin Tức, Thời Tiết & Giá Vàng", title_en: "News, Weather & Gold Rates", desc: "Tra cứu tin tức, thời tiết tỉnh thành và giá vàng realtime.", desc_en: "Real-time news, local weather forecast and gold prices." },
+  { icon: "📅", title: "Lịch Vạn Niên & Nhắc Nhở", title_en: "Lunar Calendar & Reminders", desc: "Xem âm lịch, ngày giờ hiện tại và đặt nhắc nhở bằng giọng nói.", desc_en: "Check lunar calendar, current time and set voice reminders." },
+  { icon: "🧩", title: "Đố Vui & Trò Chuyện Giải Trí", title_en: "Quizzes & Interactive Chat", desc: "Đố vui kiến thức, kể chuyện cười và tương tác cảm xúc vui nhộn.", desc_en: "Trivia quizzes, jokes and playful interactive conversations." }
 ];
 
 const ROBOT_T1_EXTRA_FEATURES = [
-  { icon: "🕹️", title: "Điều Khiển Bánh Xích Bluetooth BLE", title_en: "Bluetooth BLE Track Drive", desc: "Kết nối không dây bo phụ ESP32, điều khiển di chuyển linh hoạt.", desc_en: "Wireless ESP32 bridge for smooth track movement control." }
+  { icon: "🔊", title: "Kết Nối Loa Bluetooth Ngoài", title_en: "External Bluetooth Speaker", desc: "Kết nối không dây qua bo phụ ESP32 để phát nhạc & giọng nói ra loa Bluetooth ngoài.", desc_en: "Connects via ESP32 bridge to stream music & voice to an external Bluetooth speaker." }
 ];
 
 const PRODUCT_DETAILS_DATA = {
@@ -1518,8 +1522,8 @@ const PRODUCT_DETAILS_DATA = {
     image: "assets/robot-t1.jpg",
     imgBadge: "Robot Bánh Xích T1 (Phiên Bản Pro)",
     imgBadge_en: "Tracked Robot T1 (Pro Version)",
-    desc: "Phiên bản Pro dùng chip ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), màn hình OLED 1.3\" lớn hơn, khung chịu tải cao, trợ lý AI Xiaozhi Tiếng Việt, tìm kiếm Wikipedia và điều khiển bánh xích BLE.",
-    desc_en: "Pro heavy-duty tracked robot powered by ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), larger 1.3\" OLED display, Xiaozhi AI voice assistant, Wikipedia search, and BLE track control.",
+    desc: "Phiên bản Pro dùng chip ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), màn hình OLED 1.3\" lớn hơn, khung chịu tải cao, trợ lý AI Xiaozhi Tiếng Việt, tìm kiếm Wikipedia và kết nối loa Bluetooth ngoài.",
+    desc_en: "Pro heavy-duty tracked robot powered by ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), larger 1.3\" OLED display, Xiaozhi AI voice assistant, Wikipedia search, and external Bluetooth speaker support.",
     flashId: "robot-t1",
     variants: [
       {
@@ -1556,7 +1560,7 @@ const PRODUCT_DETAILS_DATA = {
       { name: "Bộ nhớ (Memory)", name_en: "Memory", val: "<strong>16MB Flash ROM</strong> + <strong>8MB Octal PSRAM</strong>", val_en: "<strong>16MB Flash ROM</strong> + <strong>8MB Octal PSRAM</strong>" },
       { name: "Màn hình hiển thị", name_en: "Display", val: "<strong>OLED 1.3 inch SH1106</strong> (128×64 · I2C)", val_en: "<strong>1.3\" SH1106 OLED</strong> (128×64 · I2C)" },
       { name: "Âm thanh & Voice AI", name_en: "Audio & Voice AI", val: "Mic <strong>INMP441</strong> (1/2 mic) + Loa <strong>MAX98357A</strong>", val_en: "<strong>INMP441</strong> Mic (1/2 mic) + <strong>MAX98357A</strong> Amp" },
-      { name: "Truyền động & Kết nối", name_en: "Drive & Connectivity", val: "Driver <strong>MX1616</strong> + Bo phụ ESP32 BLE · Wi-Fi", val_en: "<strong>MX1616</strong> Driver + ESP32 BLE Bridge · Wi-Fi" },
+      { name: "Truyền động & Kết nối", name_en: "Drive & Connectivity", val: "Driver <strong>MX1616</strong> + Bo phụ ESP32 phát loa Bluetooth ngoài · Wi-Fi", val_en: "<strong>MX1616</strong> Driver + ESP32 Bluetooth Audio Bridge · Wi-Fi" },
       { name: "Nguồn & Pin", name_en: "Power & Battery", val: "<strong>1 Pin 18650</strong> (3.7V) + Mạch sạc tăng áp 5V", val_en: "<strong>1× 18650 Battery</strong> (3.7V) + 5V Boost Charger" }
     ],
     features: [...ROBOT_COMMON_FEATURES, ...ROBOT_T1_EXTRA_FEATURES]
