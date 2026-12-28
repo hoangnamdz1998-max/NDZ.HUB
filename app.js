@@ -1461,7 +1461,7 @@ const ROBOT_COMMON_FEATURES = [
 ];
 
 const ROBOT_T1_EXTRA_FEATURES = [
-  { icon: "🔊", title: "Kết Nối Loa Bluetooth Ngoài", title_en: "External Bluetooth Speaker", desc: "Kết nối không dây qua bo phụ ESP32 để phát nhạc & giọng nói ra loa Bluetooth ngoài.", desc_en: "Connects via ESP32 bridge to stream music & voice to an external Bluetooth speaker." }
+  { icon: "🔊", title: "Kết Nối Loa Bluetooth Ngoài", title_en: "External Bluetooth Speaker", desc: "Kết nối không dây qua bo phụ ESP32 để phát nhạc & giọng nói ra loa Bluetooth ngoài.", desc_en: "Connects via ESP32 bridge to stream music & voice to an external Bluetooth speaker.", highlight: true }
 ];
 
 const PRODUCT_DETAILS_DATA = {
@@ -1577,7 +1577,11 @@ const PRODUCT_DETAILS_DATA = {
       { name: "Truyền động & Kết nối", name_en: "Drive & Connectivity", val: "Driver <strong>MX1616</strong> + Bo phụ ESP32 phát loa Bluetooth ngoài · Wi-Fi", val_en: "<strong>MX1616</strong> Driver + ESP32 Bluetooth Audio Bridge · Wi-Fi" },
       { name: "Nguồn & Pin", name_en: "Power & Battery", val: "<strong>1 Pin 18650</strong> (3.7V) + Mạch sạc tăng áp 5V", val_en: "<strong>1× 18650 Battery</strong> (3.7V) + 5V Boost Charger" }
     ],
-    features: [...ROBOT_COMMON_FEATURES, ...ROBOT_T1_EXTRA_FEATURES]
+    features: [
+      ...ROBOT_COMMON_FEATURES.slice(0, 2),
+      ...ROBOT_T1_EXTRA_FEATURES,
+      ...ROBOT_COMMON_FEATURES.slice(2)
+    ]
   }
 };
 
