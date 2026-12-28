@@ -1527,16 +1527,30 @@ const PRODUCT_DETAILS_DATA = {
     flashId: "robot-t1",
     variants: [
       {
-        tag: "Lắp Ráp Hoàn Thiện",
-        tag_en: "Fully Assembled",
-        name: "Bản Pro Hoàn Thiện",
-        name_en: "Pro Complete Kit",
-        price: "Liên hệ Zalo",
-        price_en: "Contact Zalo",
-        desc: "Khung gia cố chịu tải cao, màn hình OLED 1.3\", mạch ESP32-S3 N16R8 nạp sẵn FW, 1 pin 18650 + sạc tăng áp 5V.",
-        desc_en: "Reinforced heavy-duty frame, 1.3\" OLED, pre-flashed ESP32-S3 N16R8, 1x 18650 battery + 5V boost charger.",
-        btnText: "💬 Đặt Mua qua Zalo",
-        btnText_en: "💬 Order via Zalo",
+        tag: "Lắp Ráp Hoàn Thiện · Cơ Bản",
+        tag_en: "Fully Assembled · Standard",
+        name: "Bản Cơ Bản",
+        name_en: "Standard Kit",
+        price: "2.499.000 đ",
+        price_en: "2,499,000 VND",
+        desc: "Khung gia cố, OLED 1.3\", ESP32-S3 N16R8 nạp sẵn FW, 1 pin 18650 + sạc 5V (không gồm cảm biến va chạm & loa Bluetooth ngoài).",
+        desc_en: "Reinforced frame, 1.3\" OLED, pre-flashed ESP32-S3 N16R8, 1x 18650 + 5V charger (no collision sensor or external Bluetooth speaker bridge).",
+        btnText: "💬 Đặt Bản Cơ Bản (2.499.000 đ)",
+        btnText_en: "💬 Order Standard (2,499,000 VND)",
+        url: "https://zalo.me/0355589301",
+        isPrimary: false
+      },
+      {
+        tag: "Lắp Ráp Hoàn Thiện · Full",
+        tag_en: "Fully Assembled · Full",
+        name: "Bản Đủ Tính Năng",
+        name_en: "Full Feature Kit",
+        price: "2.799.000 đ",
+        price_en: "2,799,000 VND",
+        desc: "Đầy đủ cảm biến va chạm VL53L0X + bo phụ ESP32 kết nối loa Bluetooth ngoài + toàn bộ tính năng Robot T1 Pro.",
+        desc_en: "Includes VL53L0X collision sensor + ESP32 external Bluetooth speaker bridge + all Robot T1 Pro features.",
+        btnText: "💬 Đặt Bản Đủ Tính Năng (2.799.000 đ)",
+        btnText_en: "💬 Order Full Kit (2,799,000 VND)",
         url: "https://zalo.me/0355589301",
         isPrimary: true
       },
@@ -1545,12 +1559,12 @@ const PRODUCT_DETAILS_DATA = {
         tag_en: "3D Printed Case",
         name: "Vỏ In 3D Robot T1",
         name_en: "Robot T1 3D Printed Case",
-        price: "Xem giá trên Shopee",
-        price_en: "View on Shopee",
+        price: "360.000 đ",
+        price_en: "360,000 VND",
         desc: "Khung vỏ in 3D cấu trúc chịu lực chuẩn Robot T1, khe luồn dây nguồn và ngàm cảm biến tự ráp DIY.",
         desc_en: "Heavy-duty 3D-printed Robot T1 enclosure with power routing and sensor mounts for DIY build.",
-        btnText: "🛒 Mua Vỏ In 3D T1 ↗",
-        btnText_en: "🛒 Buy T1 3D Case ↗",
+        btnText: "🛒 Mua Vỏ In 3D T1 (360.000 đ) ↗",
+        btnText_en: "🛒 Buy T1 3D Case (360,000 VND) ↗",
         url: "https://s.shopee.vn/5LEbgYKIII",
         isPrimary: false
       }
@@ -1589,6 +1603,7 @@ document.querySelectorAll(".btn-open-product-detail").forEach(btn => {
     if (pdetailFeaturesTitle) pdetailFeaturesTitle.textContent = isEn ? "Built-in Apps & Features" : "Tất Cả Ứng Dụng & Tính Năng Tích Hợp Sẵn";
 
     if (pdetailVariantsGrid) {
+      pdetailVariantsGrid.style.gridTemplateColumns = data.variants.length >= 3 ? "repeat(3, 1fr)" : "repeat(2, 1fr)";
       pdetailVariantsGrid.innerHTML = data.variants.map(v => `
         <div class="hub-pricing-card${v.isPrimary ? ' featured' : ''}">
           <div class="hub-pricing-card-top">
