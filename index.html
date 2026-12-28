@@ -676,20 +676,54 @@
 
   <!-- MODAL: CHI TIẾT ROBOT N1 / T1 (TỪ TAB SẢN PHẨM) -->
   <div class="modal-overlay" id="modal-product-detail">
-    <div class="modal-box" style="max-width: 600px;">
+    <div class="modal-box modal-hub-box" style="max-width: 780px;">
       <div class="modal-header">
         <div>
-          <span class="pkg-tag" id="pdetail-tag">ESP32</span>
+          <span class="hub-modal-chip-badge" id="pdetail-tag">ESP32</span>
           <h3 id="pdetail-title" style="margin: 4px 0 0;">Chi tiết sản phẩm</h3>
         </div>
         <button type="button" class="modal-close" id="btn-close-product-detail">&times;</button>
       </div>
-      <div class="modal-body">
-        <p id="pdetail-desc" style="color: var(--text-secondary); margin-bottom: 14px;"></p>
-        <div class="pdetail-variants-grid" id="pdetail-variants-grid"></div>
-        <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
+      <div class="hub-modal-body">
+        <div class="hub-modal-main-img-wrap" style="margin-bottom: 14px;">
+          <img id="pdetail-main-img" src="assets/robot-t1.jpg" alt="Robot Preview" class="hub-main-preview-img">
+          <span class="hub-gallery-badge" id="pdetail-img-badge">Robot bánh xích</span>
+        </div>
+
+        <p id="pdetail-desc" style="color: var(--text-secondary); margin-bottom: 14px; font-size: 0.9rem; line-height: 1.55;"></p>
+
+        <div class="hub-detail-section" style="margin-top: 0;">
+          <h4 class="hub-detail-sec-title" id="pdetail-pricing-title">Bảng Giá</h4>
+          <div class="hub-modal-pricing-grid" id="pdetail-variants-grid" style="grid-template-columns: repeat(2, 1fr);"></div>
+
+          <div class="hub-pricing-card" style="margin-top: 12px; flex-direction: row; align-items: center; flex-wrap: wrap; border-color: rgba(0, 104, 255, 0.45); background: rgba(0, 104, 255, 0.1);">
+            <div class="hub-pricing-card-top" style="flex: 1; min-width: 220px;">
+              <span class="pkg-tag" style="background: rgba(0, 104, 255, 0.2); color: #60a5fa;">Nhóm Zalo</span>
+              <h5 id="pdetail-zalo-title">Tư Vấn Mua Hàng &amp; Hỗ Trợ Kỹ Thuật (Nhóm Zalo)</h5>
+              <p class="pkg-desc" id="pdetail-zalo-desc">Tham gia nhóm Zalo để được tư vấn đặt hàng, hướng dẫn lắp ráp và hỗ trợ kỹ thuật trực tiếp.</p>
+            </div>
+            <a href="https://zalo.me/g/6vrtqpuympv29wyque4x" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background: #0068ff; border-color: #0068ff; color: #ffffff;" id="pdetail-zalo-btn">
+              💬 Vào Nhóm Zalo Hỗ Trợ ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="hub-detail-section" id="pdetail-specs-section">
+          <h4 class="hub-detail-sec-title" id="pdetail-specs-title">Bảng Thông Số Phần Cứng Chi Tiết</h4>
+          <div class="hub-specs-table-wrap">
+            <table class="hub-specs-table">
+              <tbody id="pdetail-specs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="hub-detail-section" id="pdetail-features-section">
+          <h4 class="hub-detail-sec-title" id="pdetail-features-title">Tất Cả Ứng Dụng &amp; Tính Năng Tích Hợp Sẵn</h4>
+          <div class="hub-features-grid-modal" id="pdetail-features-grid"></div>
+        </div>
+
+        <div class="hub-modal-actions">
           <button type="button" class="btn btn-primary" id="btn-pdetail-flash" style="display: none;">⚡ Nạp Firmware cho mạch này</button>
-          <a href="https://zalo.me/g/6vrtqpuympv29wyque4x" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="btn-pdetail-zalo">💬 Mua / Hỏi qua Zalo</a>
         </div>
       </div>
     </div>

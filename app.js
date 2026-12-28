@@ -1433,57 +1433,124 @@ const modalProductDetail = document.getElementById("modal-product-detail");
 const btnCloseProductDetail = document.getElementById("btn-close-product-detail");
 const pdetailTag = document.getElementById("pdetail-tag");
 const pdetailTitle = document.getElementById("pdetail-title");
+const pdetailMainImg = document.getElementById("pdetail-main-img");
+const pdetailImgBadge = document.getElementById("pdetail-img-badge");
 const pdetailDesc = document.getElementById("pdetail-desc");
+const pdetailPricingTitle = document.getElementById("pdetail-pricing-title");
 const pdetailVariantsGrid = document.getElementById("pdetail-variants-grid");
+const pdetailZaloTitle = document.getElementById("pdetail-zalo-title");
+const pdetailZaloDesc = document.getElementById("pdetail-zalo-desc");
+const pdetailZaloBtn = document.getElementById("pdetail-zalo-btn");
+const pdetailSpecsTitle = document.getElementById("pdetail-specs-title");
+const pdetailSpecsTbody = document.getElementById("pdetail-specs-tbody");
+const pdetailFeaturesTitle = document.getElementById("pdetail-features-title");
+const pdetailFeaturesGrid = document.getElementById("pdetail-features-grid");
 const btnPdetailFlash = document.getElementById("btn-pdetail-flash");
+
+const ROBOT_COMMON_FEATURES = [
+  { icon: "🤖", title: "Trợ Lý Giọng Nói Xiaozhi AI", title_en: "Xiaozhi AI Voice Assistant", desc: "Hỏi đáp Tiếng Việt tự nhiên, biểu cảm mắt OLED sinh động.", desc_en: "Natural Vietnamese voice chat with expressive OLED eyes." },
+  { icon: "🎵", title: "Nghe Nhạc Theo Thể Loại", title_en: "Smart Genre Music Player", desc: "Tự chọn bài theo ballad, EDM, bolero... tự động chuyển Zing MP3 / YouTube.", desc_en: "Auto-picks songs by genre with Zing MP3 / YouTube fallback." },
+  { icon: "🎙️", title: "Tự Nhận Diện 1 / 2 Mic INMP441", title_en: "1 / 2 Mic Auto-Detect", desc: "Chỉnh độ nhạy micro, Test Nói trực tiếp và sửa lỗi nghe nhầm.", desc_en: "Mic sensitivity tuning, live voice test, Vietnamese ASR fix." },
+  { icon: "🕹️", title: "Điều Khiển Bánh Xích Bluetooth BLE", title_en: "Bluetooth BLE Track Drive", desc: "Kết nối không dây bo phụ ESP32, điều khiển di chuyển linh hoạt.", desc_en: "Wireless ESP32 bridge for smooth track movement control." },
+  { icon: "👆", title: "Cảm Biến Chạm & Nút BOOT", title_en: "Touch Sensor & BOOT Button", desc: "Chạm giữ vào cấu hình WiFi, nhấn BOOT dừng nhạc nhanh chóng.", desc_en: "Touch-hold for WiFi config, BOOT button to stop music." },
+  { icon: "⛅", title: "Tin Tức, Thời Tiết & Giá Vàng", title_en: "News, Weather & Gold Rates", desc: "Tra cứu tin tức, thời tiết tỉnh thành và giá vàng realtime.", desc_en: "Real-time news, local weather forecast and gold prices." }
+];
 
 const PRODUCT_DETAILS_DATA = {
   n1: {
-    tag: "ESP32-S3 N16R8 · ROBOT N1",
+    tag: "ESP32-S3 N16R8 · OLED 0.96\" · ROBOT N1",
     title: "Robot bánh xích N1",
     title_en: "Tracked Robot N1",
-    desc: "Robot bánh xích N1 lắp sẵn hoàn thiện, dùng chip ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), tích hợp trợ lý AI Xiaozhi Tiếng Việt và điều khiển bánh xích BLE.",
-    desc_en: "Pre-assembled tracked robot N1 powered by ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM) with Xiaozhi AI voice assistant and BLE track control.",
+    image: "assets/robot-n1.jpg",
+    imgBadge: "Robot Bánh Xích N1 (Lắp Sẵn Hoàn Thiện)",
+    imgBadge_en: "Tracked Robot N1 (Pre-Assembled)",
+    desc: "Robot bánh xích N1 lắp sẵn hoàn thiện, dùng chip ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), màn hình OLED 0.96\", tích hợp trợ lý AI Xiaozhi Tiếng Việt và điều khiển bánh xích BLE.",
+    desc_en: "Pre-assembled tracked robot N1 powered by ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), 0.96\" OLED display, Xiaozhi AI voice assistant, and BLE track control.",
     flashId: "robot-n1",
     variants: [
       {
-        name: "Bản hoàn thiện (Full Box)",
+        tag: "Lắp Ráp Hoàn Thiện",
+        tag_en: "Fully Assembled",
+        name: "Bản Hoàn Thiện (Full Box)",
         name_en: "Full Kit (Ready to Run)",
         price: "Liên hệ Zalo",
         price_en: "Contact Zalo",
-        desc: "Khung gầm, xích tải cao su, 2 motor giảm tốc, mạch ESP32-S3 N16R8 nạp sẵn FW, pin sạc + cáp Type-C."
+        desc: "Khung gầm, xích tải cao su, 2 motor giảm tốc, mạch ESP32-S3 N16R8 nạp sẵn FW, pin sạc + cáp Type-C.",
+        desc_en: "Chassis, rubber tracks, 2 gear motors, pre-flashed ESP32-S3 N16R8, rechargeable battery + Type-C cable.",
+        btnText: "💬 Đặt Mua qua Zalo",
+        btnText_en: "💬 Order via Zalo",
+        url: "https://zalo.me/0355589301",
+        isPrimary: true
       },
       {
-        name: "Chỉ vỏ nhựa in 3D / File STL",
-        name_en: "3D Printed Case / STL Files",
-        price: "Liên hệ Zalo",
-        price_en: "Contact Zalo",
-        desc: "Trọn bộ khung thân, ngàm motor, bánh gai xích, nắp chụp in 3D FDM 0.16mm chuẩn ốc M3."
+        tag: "Vỏ In 3D",
+        tag_en: "3D Printed Case",
+        name: "Vỏ In 3D Robot N1",
+        name_en: "Robot N1 3D Printed Case",
+        price: "Xem giá trên Shopee",
+        price_en: "View on Shopee",
+        desc: "Trọn bộ khung thân, ngàm motor, bánh gai xích, nắp chụp in 3D FDM chuẩn ốc M3 để tự ráp DIY.",
+        desc_en: "Complete 3D-printed body, motor mounts, track wheels and covers ready for DIY assembly.",
+        btnText: "🛒 Mua Vỏ In 3D N1 ↗",
+        btnText_en: "🛒 Buy N1 3D Case ↗",
+        url: "https://s.shopee.vn/gSm7xhgjG",
+        isPrimary: false
       }
+    ],
+    specs: [
+      { name: "Vi điều khiển (MCU)", name_en: "Microcontroller (MCU)", val: "<strong>ESP32-S3 N16R8</strong> Dual-Core 240MHz", val_en: "<strong>ESP32-S3 N16R8</strong> Dual-Core 240MHz" },
+      { name: "Bộ nhớ (Memory)", name_en: "Memory", val: "<strong>16MB Flash ROM</strong> + <strong>8MB Octal PSRAM</strong>", val_en: "<strong>16MB Flash ROM</strong> + <strong>8MB Octal PSRAM</strong>" },
+      { name: "Màn hình hiển thị", name_en: "Display", val: "<strong>OLED 0.96 inch</strong> (128×64 · I2C)", val_en: "<strong>0.96\" OLED</strong> (128×64 · I2C)" },
+      { name: "Âm thanh & Voice AI", name_en: "Audio & Voice AI", val: "Mic <strong>INMP441</strong> (1/2 mic) + Loa <strong>MAX98357A</strong>", val_en: "<strong>INMP441</strong> Mic (1/2 mic) + <strong>MAX98357A</strong> Amp" },
+      { name: "Truyền động & Kết nối", name_en: "Drive & Connectivity", val: "Driver <strong>MX1616</strong> + 2 Motor giảm tốc · Wi-Fi + BLE", val_en: "<strong>MX1616</strong> Driver + 2 Gear Motors · Wi-Fi + BLE" }
     ]
   },
   t1: {
-    tag: "ESP32-S3 N16R8 · PRO",
+    tag: "ESP32-S3 N16R8 · OLED 1.3\" · PRO",
     title: "Robot bánh xích T1",
     title_en: "Tracked Robot T1",
-    desc: "Phiên bản Pro dùng chip ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), khung hợp kim chịu tải lớn, gắn camera FPV, trợ lý AI Xiaozhi Tiếng Việt và điều khiển bánh xích BLE.",
-    desc_en: "Pro heavy-duty tracked robot powered by ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM) with FPV camera mount, Xiaozhi AI voice assistant, and BLE track control.",
+    image: "assets/robot-t1.jpg",
+    imgBadge: "Robot Bánh Xích T1 (Phiên Bản Pro)",
+    imgBadge_en: "Tracked Robot T1 (Pro Version)",
+    desc: "Phiên bản Pro dùng chip ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), màn hình OLED 1.3\" lớn hơn, khung chịu tải cao, trợ lý AI Xiaozhi Tiếng Việt và điều khiển bánh xích BLE.",
+    desc_en: "Pro heavy-duty tracked robot powered by ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), larger 1.3\" OLED display, Xiaozhi AI voice assistant, and BLE track control.",
     flashId: "robot-t1",
     variants: [
       {
-        name: "Bản Pro hoàn thiện",
+        tag: "Lắp Ráp Hoàn Thiện",
+        tag_en: "Fully Assembled",
+        name: "Bản Pro Hoàn Thiện",
         name_en: "Pro Complete Kit",
         price: "Liên hệ Zalo",
         price_en: "Contact Zalo",
-        desc: "Khung hợp kim gia cố, ngàm camera FPV, mạch công suất tản nhiệt nhôm, trợ lý AI Xiaozhi."
+        desc: "Khung gia cố chịu tải cao, màn hình OLED 1.3\", mạch ESP32-S3 N16R8 nạp sẵn FW, pin + sạc tăng áp 5V.",
+        desc_en: "Reinforced heavy-duty frame, 1.3\" OLED, pre-flashed ESP32-S3 N16R8, battery + 5V boost charger.",
+        btnText: "💬 Đặt Mua qua Zalo",
+        btnText_en: "💬 Order via Zalo",
+        url: "https://zalo.me/0355589301",
+        isPrimary: true
       },
       {
-        name: "Chỉ vỏ nhựa in 3D / File STL",
-        name_en: "3D Printed Case / STL Files",
-        price: "Liên hệ Zalo",
-        price_en: "Contact Zalo",
-        desc: "Khung vỏ PETG/ABS cấu trúc tổ ong chịu lực, khe luồn dây nguồn và ngàm cảm biến."
+        tag: "Vỏ In 3D",
+        tag_en: "3D Printed Case",
+        name: "Vỏ In 3D Robot T1",
+        name_en: "Robot T1 3D Printed Case",
+        price: "Xem giá trên Shopee",
+        price_en: "View on Shopee",
+        desc: "Khung vỏ in 3D cấu trúc chịu lực chuẩn Robot T1, khe luồn dây nguồn và ngàm cảm biến tự ráp DIY.",
+        desc_en: "Heavy-duty 3D-printed Robot T1 enclosure with power routing and sensor mounts for DIY build.",
+        btnText: "🛒 Mua Vỏ In 3D T1 ↗",
+        btnText_en: "🛒 Buy T1 3D Case ↗",
+        url: "https://s.shopee.vn/5LEbgYKIII",
+        isPrimary: false
       }
+    ],
+    specs: [
+      { name: "Vi điều khiển (MCU)", name_en: "Microcontroller (MCU)", val: "<strong>ESP32-S3 N16R8</strong> Dual-Core 240MHz", val_en: "<strong>ESP32-S3 N16R8</strong> Dual-Core 240MHz" },
+      { name: "Bộ nhớ (Memory)", name_en: "Memory", val: "<strong>16MB Flash ROM</strong> + <strong>8MB Octal PSRAM</strong>", val_en: "<strong>16MB Flash ROM</strong> + <strong>8MB Octal PSRAM</strong>" },
+      { name: "Màn hình hiển thị", name_en: "Display", val: "<strong>OLED 1.3 inch SH1106</strong> (128×64 · I2C)", val_en: "<strong>1.3\" SH1106 OLED</strong> (128×64 · I2C)" },
+      { name: "Âm thanh & Voice AI", name_en: "Audio & Voice AI", val: "Mic <strong>INMP441</strong> (1/2 mic) + Loa <strong>MAX98357A</strong>", val_en: "<strong>INMP441</strong> Mic (1/2 mic) + <strong>MAX98357A</strong> Amp" },
+      { name: "Truyền động & Kết nối", name_en: "Drive & Connectivity", val: "Driver <strong>MX1616</strong> + Bo phụ ESP32 BLE · Wi-Fi", val_en: "<strong>MX1616</strong> Driver + ESP32 BLE Bridge · Wi-Fi" }
     ]
   }
 };
@@ -1496,21 +1563,59 @@ document.querySelectorAll(".btn-open-product-detail").forEach(btn => {
     const isEn = getCurrentLang() === "en";
     if (pdetailTag) pdetailTag.textContent = data.tag;
     if (pdetailTitle) pdetailTitle.textContent = isEn ? data.title_en : data.title;
+    if (pdetailMainImg) {
+      pdetailMainImg.src = data.image;
+      pdetailMainImg.alt = isEn ? data.title_en : data.title;
+    }
+    if (pdetailImgBadge) pdetailImgBadge.textContent = isEn ? data.imgBadge_en : data.imgBadge;
     if (pdetailDesc) pdetailDesc.textContent = isEn ? data.desc_en : data.desc;
+    if (pdetailPricingTitle) pdetailPricingTitle.textContent = isEn ? "Pricing" : "Bảng Giá";
+    if (pdetailZaloTitle) pdetailZaloTitle.textContent = isEn ? "Purchase Consultation & Technical Support (Zalo Group)" : "Tư Vấn Mua Hàng & Hỗ Trợ Kỹ Thuật (Nhóm Zalo)";
+    if (pdetailZaloDesc) pdetailZaloDesc.textContent = isEn ? "Join our Zalo group for order consultation, assembly guidance, and direct technical support." : "Tham gia nhóm Zalo để được tư vấn đặt hàng, hướng dẫn lắp ráp và hỗ trợ kỹ thuật trực tiếp.";
+    if (pdetailZaloBtn) pdetailZaloBtn.textContent = isEn ? "💬 Join Zalo Support Group ↗" : "💬 Vào Nhóm Zalo Hỗ Trợ ↗";
+    if (pdetailSpecsTitle) pdetailSpecsTitle.textContent = isEn ? "Hardware Specifications" : "Bảng Thông Số Phần Cứng Chi Tiết";
+    if (pdetailFeaturesTitle) pdetailFeaturesTitle.textContent = isEn ? "Built-in Apps & Features" : "Tất Cả Ứng Dụng & Tính Năng Tích Hợp Sẵn";
+
     if (pdetailVariantsGrid) {
       pdetailVariantsGrid.innerHTML = data.variants.map(v => `
-        <div class="pdetail-variant-card">
-          <div class="pdetail-var-head">
-            <strong>${isEn ? v.name_en : v.name}</strong>
-            <span>${isEn ? v.price_en : v.price}</span>
+        <div class="hub-pricing-card${v.isPrimary ? ' featured' : ''}">
+          <div class="hub-pricing-card-top">
+            <span class="pkg-tag${v.isPrimary ? ' tag-hot' : ''}">${isEn ? v.tag_en : v.tag}</span>
+            <h5>${isEn ? v.name_en : v.name}</h5>
+            <div class="pkg-price-row">
+              <span class="pkg-price${v.isPrimary ? ' highlight-price' : ''}">${isEn ? v.price_en : v.price}</span>
+            </div>
+            <p class="pkg-desc">${isEn ? v.desc_en : v.desc}</p>
           </div>
-          <p>${v.desc}</p>
+          <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="btn ${v.isPrimary ? 'btn-primary' : 'btn-secondary'}">
+            ${isEn ? v.btnText_en : v.btnText}
+          </a>
+        </div>
+      `).join("");
+    }
+    if (pdetailSpecsTbody && data.specs) {
+      pdetailSpecsTbody.innerHTML = data.specs.map(s => `
+        <tr>
+          <td class="spec-name">${isEn ? s.name_en : s.name}</td>
+          <td class="spec-value">${isEn ? s.val_en : s.val}</td>
+        </tr>
+      `).join("");
+    }
+    if (pdetailFeaturesGrid) {
+      pdetailFeaturesGrid.innerHTML = ROBOT_COMMON_FEATURES.map(f => `
+        <div class="hub-modal-feat-card">
+          <span class="feat-card-icon">${f.icon}</span>
+          <div class="feat-card-content">
+            <b>${isEn ? f.title_en : f.title}</b>
+            <p>${isEn ? f.desc_en : f.desc}</p>
+          </div>
         </div>
       `).join("");
     }
     if (btnPdetailFlash) {
       if (data.flashId) {
         btnPdetailFlash.style.display = "inline-flex";
+        btnPdetailFlash.textContent = isEn ? "⚡ Flash Firmware for this Robot" : "⚡ Nạp Firmware cho mạch này";
         btnPdetailFlash.onclick = () => {
           modalProductDetail.classList.remove("active");
           if (selectProduct) {
