@@ -1449,11 +1449,15 @@ const btnPdetailFlash = document.getElementById("btn-pdetail-flash");
 
 const ROBOT_COMMON_FEATURES = [
   { icon: "🤖", title: "Trợ Lý Giọng Nói Xiaozhi AI", title_en: "Xiaozhi AI Voice Assistant", desc: "Hỏi đáp Tiếng Việt tự nhiên, biểu cảm mắt OLED sinh động.", desc_en: "Natural Vietnamese voice chat with expressive OLED eyes." },
+  { icon: "📚", title: "Tìm Kiếm Thông Tin Qua Wikipedia", title_en: "Wikipedia Information Search", desc: "Tra cứu kiến thức, nhân vật, sự kiện nhanh chóng qua Wikipedia bằng giọng nói.", desc_en: "Look up facts, people and events quickly via Wikipedia by voice." },
   { icon: "🎵", title: "Nghe Nhạc Theo Thể Loại", title_en: "Smart Genre Music Player", desc: "Tự chọn bài theo ballad, EDM, bolero... tự động chuyển Zing MP3 / YouTube.", desc_en: "Auto-picks songs by genre with Zing MP3 / YouTube fallback." },
   { icon: "🎙️", title: "Tự Nhận Diện 1 / 2 Mic INMP441", title_en: "1 / 2 Mic Auto-Detect", desc: "Chỉnh độ nhạy micro, Test Nói trực tiếp và sửa lỗi nghe nhầm.", desc_en: "Mic sensitivity tuning, live voice test, Vietnamese ASR fix." },
-  { icon: "🕹️", title: "Điều Khiển Bánh Xích Bluetooth BLE", title_en: "Bluetooth BLE Track Drive", desc: "Kết nối không dây bo phụ ESP32, điều khiển di chuyển linh hoạt.", desc_en: "Wireless ESP32 bridge for smooth track movement control." },
   { icon: "👆", title: "Cảm Biến Chạm & Nút BOOT", title_en: "Touch Sensor & BOOT Button", desc: "Chạm giữ vào cấu hình WiFi, nhấn BOOT dừng nhạc nhanh chóng.", desc_en: "Touch-hold for WiFi config, BOOT button to stop music." },
   { icon: "⛅", title: "Tin Tức, Thời Tiết & Giá Vàng", title_en: "News, Weather & Gold Rates", desc: "Tra cứu tin tức, thời tiết tỉnh thành và giá vàng realtime.", desc_en: "Real-time news, local weather forecast and gold prices." }
+];
+
+const ROBOT_T1_EXTRA_FEATURES = [
+  { icon: "🕹️", title: "Điều Khiển Bánh Xích Bluetooth BLE", title_en: "Bluetooth BLE Track Drive", desc: "Kết nối không dây bo phụ ESP32, điều khiển di chuyển linh hoạt.", desc_en: "Wireless ESP32 bridge for smooth track movement control." }
 ];
 
 const PRODUCT_DETAILS_DATA = {
@@ -1464,8 +1468,8 @@ const PRODUCT_DETAILS_DATA = {
     image: "assets/robot-n1.jpg",
     imgBadge: "Robot Bánh Xích N1 (Lắp Sẵn Hoàn Thiện)",
     imgBadge_en: "Tracked Robot N1 (Pre-Assembled)",
-    desc: "Robot bánh xích N1 lắp sẵn hoàn thiện, dùng chip ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), màn hình OLED 0.96\", tích hợp trợ lý AI Xiaozhi Tiếng Việt và điều khiển bánh xích BLE.",
-    desc_en: "Pre-assembled tracked robot N1 powered by ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), 0.96\" OLED display, Xiaozhi AI voice assistant, and BLE track control.",
+    desc: "Robot bánh xích N1 lắp sẵn hoàn thiện, dùng chip ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), màn hình OLED 0.96\", tích hợp trợ lý AI Xiaozhi Tiếng Việt, tìm kiếm thông tin qua Wikipedia và phát nhạc trực tuyến qua Wi-Fi.",
+    desc_en: "Pre-assembled tracked robot N1 powered by ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), 0.96\" OLED display, Xiaozhi AI voice assistant, Wikipedia search, and online music over Wi-Fi.",
     flashId: "robot-n1",
     variants: [
       {
@@ -1473,12 +1477,12 @@ const PRODUCT_DETAILS_DATA = {
         tag_en: "Fully Assembled",
         name: "Bản Hoàn Thiện (Full Box)",
         name_en: "Full Kit (Ready to Run)",
-        price: "Liên hệ Zalo",
-        price_en: "Contact Zalo",
+        price: "1.599.000 đ",
+        price_en: "1,599,000 VND",
         desc: "Khung gầm, xích tải cao su, 2 motor giảm tốc, mạch ESP32-S3 N16R8 nạp sẵn FW, pin sạc + cáp Type-C.",
         desc_en: "Chassis, rubber tracks, 2 gear motors, pre-flashed ESP32-S3 N16R8, rechargeable battery + Type-C cable.",
-        btnText: "💬 Đặt Mua qua Zalo",
-        btnText_en: "💬 Order via Zalo",
+        btnText: "💬 Đặt Mua qua Zalo (1.599.000 đ)",
+        btnText_en: "💬 Order via Zalo (1,599,000 VND)",
         url: "https://zalo.me/0355589301",
         isPrimary: true
       },
@@ -1487,12 +1491,12 @@ const PRODUCT_DETAILS_DATA = {
         tag_en: "3D Printed Case",
         name: "Vỏ In 3D Robot N1",
         name_en: "Robot N1 3D Printed Case",
-        price: "Xem giá trên Shopee",
-        price_en: "View on Shopee",
+        price: "120.000 đ",
+        price_en: "120,000 VND",
         desc: "Trọn bộ khung thân, ngàm motor, bánh gai xích, nắp chụp in 3D FDM chuẩn ốc M3 để tự ráp DIY.",
         desc_en: "Complete 3D-printed body, motor mounts, track wheels and covers ready for DIY assembly.",
-        btnText: "🛒 Mua Vỏ In 3D N1 ↗",
-        btnText_en: "🛒 Buy N1 3D Case ↗",
+        btnText: "🛒 Mua Vỏ In 3D N1 (120.000 đ) ↗",
+        btnText_en: "🛒 Buy N1 3D Case (120,000 VND) ↗",
         url: "https://s.shopee.vn/gSm7xhgjG",
         isPrimary: false
       }
@@ -1502,8 +1506,9 @@ const PRODUCT_DETAILS_DATA = {
       { name: "Bộ nhớ (Memory)", name_en: "Memory", val: "<strong>16MB Flash ROM</strong> + <strong>8MB Octal PSRAM</strong>", val_en: "<strong>16MB Flash ROM</strong> + <strong>8MB Octal PSRAM</strong>" },
       { name: "Màn hình hiển thị", name_en: "Display", val: "<strong>OLED 0.96 inch</strong> (128×64 · I2C)", val_en: "<strong>0.96\" OLED</strong> (128×64 · I2C)" },
       { name: "Âm thanh & Voice AI", name_en: "Audio & Voice AI", val: "Mic <strong>INMP441</strong> (1/2 mic) + Loa <strong>MAX98357A</strong>", val_en: "<strong>INMP441</strong> Mic (1/2 mic) + <strong>MAX98357A</strong> Amp" },
-      { name: "Truyền động & Kết nối", name_en: "Drive & Connectivity", val: "Driver <strong>MX1616</strong> + 2 Motor giảm tốc · Wi-Fi + BLE", val_en: "<strong>MX1616</strong> Driver + 2 Gear Motors · Wi-Fi + BLE" }
-    ]
+      { name: "Truyền động & Kết nối", name_en: "Drive & Connectivity", val: "Driver <strong>MX1616</strong> + 2 Motor giảm tốc · Wi-Fi 2.4GHz", val_en: "<strong>MX1616</strong> Driver + 2 Gear Motors · Wi-Fi 2.4GHz" }
+    ],
+    features: ROBOT_COMMON_FEATURES
   },
   t1: {
     tag: "ESP32-S3 N16R8 · OLED 1.3\" · PRO",
@@ -1512,8 +1517,8 @@ const PRODUCT_DETAILS_DATA = {
     image: "assets/robot-t1.jpg",
     imgBadge: "Robot Bánh Xích T1 (Phiên Bản Pro)",
     imgBadge_en: "Tracked Robot T1 (Pro Version)",
-    desc: "Phiên bản Pro dùng chip ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), màn hình OLED 1.3\" lớn hơn, khung chịu tải cao, trợ lý AI Xiaozhi Tiếng Việt và điều khiển bánh xích BLE.",
-    desc_en: "Pro heavy-duty tracked robot powered by ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), larger 1.3\" OLED display, Xiaozhi AI voice assistant, and BLE track control.",
+    desc: "Phiên bản Pro dùng chip ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), màn hình OLED 1.3\" lớn hơn, khung chịu tải cao, trợ lý AI Xiaozhi Tiếng Việt, tìm kiếm Wikipedia và điều khiển bánh xích BLE.",
+    desc_en: "Pro heavy-duty tracked robot powered by ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), larger 1.3\" OLED display, Xiaozhi AI voice assistant, Wikipedia search, and BLE track control.",
     flashId: "robot-t1",
     variants: [
       {
@@ -1551,7 +1556,8 @@ const PRODUCT_DETAILS_DATA = {
       { name: "Màn hình hiển thị", name_en: "Display", val: "<strong>OLED 1.3 inch SH1106</strong> (128×64 · I2C)", val_en: "<strong>1.3\" SH1106 OLED</strong> (128×64 · I2C)" },
       { name: "Âm thanh & Voice AI", name_en: "Audio & Voice AI", val: "Mic <strong>INMP441</strong> (1/2 mic) + Loa <strong>MAX98357A</strong>", val_en: "<strong>INMP441</strong> Mic (1/2 mic) + <strong>MAX98357A</strong> Amp" },
       { name: "Truyền động & Kết nối", name_en: "Drive & Connectivity", val: "Driver <strong>MX1616</strong> + Bo phụ ESP32 BLE · Wi-Fi", val_en: "<strong>MX1616</strong> Driver + ESP32 BLE Bridge · Wi-Fi" }
-    ]
+    ],
+    features: [...ROBOT_COMMON_FEATURES, ...ROBOT_T1_EXTRA_FEATURES]
   }
 };
 
@@ -1602,7 +1608,8 @@ document.querySelectorAll(".btn-open-product-detail").forEach(btn => {
       `).join("");
     }
     if (pdetailFeaturesGrid) {
-      pdetailFeaturesGrid.innerHTML = ROBOT_COMMON_FEATURES.map(f => `
+      const featureList = data.features || ROBOT_COMMON_FEATURES;
+      pdetailFeaturesGrid.innerHTML = featureList.map(f => `
         <div class="hub-modal-feat-card">
           <span class="feat-card-icon">${f.icon}</span>
           <div class="feat-card-content">
