@@ -1479,8 +1479,8 @@ const PRODUCT_DETAILS_DATA = {
         name_en: "Full Kit (Ready to Run)",
         price: "1.599.000 đ",
         price_en: "1,599,000 VND",
-        desc: "Khung gầm, xích tải cao su, 2 motor giảm tốc, mạch ESP32-S3 N16R8 nạp sẵn FW, pin sạc + cáp Type-C.",
-        desc_en: "Chassis, rubber tracks, 2 gear motors, pre-flashed ESP32-S3 N16R8, rechargeable battery + Type-C cable.",
+        desc: "Khung gầm, xích tải cao su, 2 motor giảm tốc, mạch ESP32-S3 N16R8 nạp sẵn FW, 2 pin 14250 song song + cáp Type-C.",
+        desc_en: "Chassis, rubber tracks, 2 gear motors, pre-flashed ESP32-S3 N16R8, 2x 14250 parallel batteries + Type-C cable.",
         btnText: "💬 Đặt Mua qua Zalo (1.599.000 đ)",
         btnText_en: "💬 Order via Zalo (1,599,000 VND)",
         url: "https://zalo.me/0355589301",
@@ -1506,7 +1506,8 @@ const PRODUCT_DETAILS_DATA = {
       { name: "Bộ nhớ (Memory)", name_en: "Memory", val: "<strong>16MB Flash ROM</strong> + <strong>8MB Octal PSRAM</strong>", val_en: "<strong>16MB Flash ROM</strong> + <strong>8MB Octal PSRAM</strong>" },
       { name: "Màn hình hiển thị", name_en: "Display", val: "<strong>OLED 0.96 inch</strong> (128×64 · I2C)", val_en: "<strong>0.96\" OLED</strong> (128×64 · I2C)" },
       { name: "Âm thanh & Voice AI", name_en: "Audio & Voice AI", val: "Mic <strong>INMP441</strong> (1/2 mic) + Loa <strong>MAX98357A</strong>", val_en: "<strong>INMP441</strong> Mic (1/2 mic) + <strong>MAX98357A</strong> Amp" },
-      { name: "Truyền động & Kết nối", name_en: "Drive & Connectivity", val: "Driver <strong>MX1616</strong> + 2 Motor giảm tốc · Wi-Fi 2.4GHz", val_en: "<strong>MX1616</strong> Driver + 2 Gear Motors · Wi-Fi 2.4GHz" }
+      { name: "Truyền động & Kết nối", name_en: "Drive & Connectivity", val: "Driver <strong>MX1616</strong> + 2 Motor giảm tốc · Wi-Fi 2.4GHz", val_en: "<strong>MX1616</strong> Driver + 2 Gear Motors · Wi-Fi 2.4GHz" },
+      { name: "Nguồn & Pin", name_en: "Power & Battery", val: "<strong>2 Pin 14250 đấu song song</strong> (3.7V)", val_en: "<strong>2× 14250 Batteries in Parallel</strong> (3.7V)" }
     ],
     features: ROBOT_COMMON_FEATURES
   },
@@ -1528,8 +1529,8 @@ const PRODUCT_DETAILS_DATA = {
         name_en: "Pro Complete Kit",
         price: "Liên hệ Zalo",
         price_en: "Contact Zalo",
-        desc: "Khung gia cố chịu tải cao, màn hình OLED 1.3\", mạch ESP32-S3 N16R8 nạp sẵn FW, pin + sạc tăng áp 5V.",
-        desc_en: "Reinforced heavy-duty frame, 1.3\" OLED, pre-flashed ESP32-S3 N16R8, battery + 5V boost charger.",
+        desc: "Khung gia cố chịu tải cao, màn hình OLED 1.3\", mạch ESP32-S3 N16R8 nạp sẵn FW, 1 pin 18650 + sạc tăng áp 5V.",
+        desc_en: "Reinforced heavy-duty frame, 1.3\" OLED, pre-flashed ESP32-S3 N16R8, 1x 18650 battery + 5V boost charger.",
         btnText: "💬 Đặt Mua qua Zalo",
         btnText_en: "💬 Order via Zalo",
         url: "https://zalo.me/0355589301",
@@ -1555,7 +1556,8 @@ const PRODUCT_DETAILS_DATA = {
       { name: "Bộ nhớ (Memory)", name_en: "Memory", val: "<strong>16MB Flash ROM</strong> + <strong>8MB Octal PSRAM</strong>", val_en: "<strong>16MB Flash ROM</strong> + <strong>8MB Octal PSRAM</strong>" },
       { name: "Màn hình hiển thị", name_en: "Display", val: "<strong>OLED 1.3 inch SH1106</strong> (128×64 · I2C)", val_en: "<strong>1.3\" SH1106 OLED</strong> (128×64 · I2C)" },
       { name: "Âm thanh & Voice AI", name_en: "Audio & Voice AI", val: "Mic <strong>INMP441</strong> (1/2 mic) + Loa <strong>MAX98357A</strong>", val_en: "<strong>INMP441</strong> Mic (1/2 mic) + <strong>MAX98357A</strong> Amp" },
-      { name: "Truyền động & Kết nối", name_en: "Drive & Connectivity", val: "Driver <strong>MX1616</strong> + Bo phụ ESP32 BLE · Wi-Fi", val_en: "<strong>MX1616</strong> Driver + ESP32 BLE Bridge · Wi-Fi" }
+      { name: "Truyền động & Kết nối", name_en: "Drive & Connectivity", val: "Driver <strong>MX1616</strong> + Bo phụ ESP32 BLE · Wi-Fi", val_en: "<strong>MX1616</strong> Driver + ESP32 BLE Bridge · Wi-Fi" },
+      { name: "Nguồn & Pin", name_en: "Power & Battery", val: "<strong>1 Pin 18650</strong> (3.7V) + Mạch sạc tăng áp 5V", val_en: "<strong>1× 18650 Battery</strong> (3.7V) + 5V Boost Charger" }
     ],
     features: [...ROBOT_COMMON_FEATURES, ...ROBOT_T1_EXTRA_FEATURES]
   }
