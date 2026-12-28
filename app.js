@@ -537,6 +537,9 @@ function syncRobotVersionOptions(prod) {
 
   if (fullLocked && selectVersion.querySelector('option[value="v1.6.22"]')) {
     selectVersion.value = "v1.6.22";
+  } else {
+    const firstAvailable = Array.from(selectVersion.options).find(o => !o.disabled);
+    if (firstAvailable) selectVersion.value = firstAvailable.value;
   }
 
   const noticeEl = document.getElementById("version-full-limit-notice");
