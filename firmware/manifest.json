@@ -95,6 +95,34 @@
               ]
             }
           }
+        },
+        {
+          "version": "v1.6.22",
+          "releaseDate": "29/12/2026",
+          "modes": {
+            "clean": {
+              "title": "Cài mới hoàn toàn (Clean Install)",
+              "description": "Nạp toàn bộ hệ thống v1.6.22 gồm Bootloader, Partition, Model và App sạch từ đầu.",
+              "erase": true,
+              "parts": [
+                {
+                  "path": "firmware/robot_t1_v1.6.22_merged.bin",
+                  "offset": "0x0"
+                }
+              ]
+            },
+            "update": {
+              "title": "Cập nhật ứng dụng (App Only)",
+              "description": "Chỉ nạp lại ứng dụng Xiaozhi v1.6.22 (giữ nguyên cấu hình WiFi và NVS).",
+              "erase": false,
+              "parts": [
+                {
+                  "path": "firmware/robot_t1_v1.6.22_xiaozhi.bin",
+                  "offset": "0x100000"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -130,6 +158,34 @@
               "parts": [
                 {
                   "path": "firmware/robot_t1_xiaozhi.bin",
+                  "offset": "0x100000"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "version": "v1.6.22",
+          "releaseDate": "29/12/2026",
+          "modes": {
+            "clean": {
+              "title": "Cài mới hoàn toàn (Clean Install)",
+              "description": "Nạp toàn bộ hệ thống v1.6.22 gồm Bootloader, Partition, Model và App sạch từ đầu.",
+              "erase": true,
+              "parts": [
+                {
+                  "path": "firmware/robot_t1_v1.6.22_merged.bin",
+                  "offset": "0x0"
+                }
+              ]
+            },
+            "update": {
+              "title": "Cập nhật ứng dụng (App Only)",
+              "description": "Chỉ nạp lại ứng dụng Xiaozhi v1.6.22 (giữ nguyên cấu hình WiFi và NVS).",
+              "erase": false,
+              "parts": [
+                {
+                  "path": "firmware/robot_t1_v1.6.22_xiaozhi.bin",
                   "offset": "0x100000"
                 }
               ]
