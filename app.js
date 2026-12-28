@@ -428,7 +428,7 @@ function updateFlashAllowanceUI() {
       limitRuleTitle.textContent = t("limit_rule_title_active");
     }
     if (limitRuleDesc) {
-      limitRuleDesc.innerHTML = t("limit_rule_desc_active");
+      limitRuleDesc.innerHTML = t("limit_rule_desc_compact", t("limit_rule_desc_active"));
     }
     return;
   }
@@ -469,8 +469,8 @@ function updateFlashAllowanceUI() {
   if (limitRuleDesc) {
     const detailFlashes = prodEntries.map((f, i) => `${isEn ? 'Flash #' : 'Lần '}${i + 1}: <b>${f.flashedAt}</b> (${f.mac})`).join(" | ");
     limitRuleDesc.innerHTML = `${t("limit_rule_desc_locked_prefix")} <b>${prodName}</b> (${detailFlashes || '1/1'}).<br>
-      <span style="color:#f87171; font-weight:700;">${t("limit_rule_desc_locked_cta")}</span><br>
-      <a href="${ZALO_ACTIVATION_URL}" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; background:#0068ff; color:#fff; padding:8px 16px; border-radius:8px; font-weight:700; text-decoration:none; box-shadow:0 2px 8px rgba(0,104,255,0.4);">
+      <span style="color:#f87171; font-weight:700;">${t("limit_rule_desc_locked_cta")}</span>
+      <a href="${ZALO_ACTIVATION_URL}" target="_blank" style="display:inline-block; margin-top:6px; color:#fb923c; font-weight:700; text-decoration:underline;">
         ${t("zalo_join_btn")}
       </a>`;
   }
@@ -489,9 +489,9 @@ function updateDeviceFlashStatus(mac) {
     }
     if (btnFlash) btnFlash.disabled = true;
     progressStatusText.textContent = (getCurrentLang() === "en" 
-      ? "This PC has reached its flashing limit. Please redeem a PRO license code!" 
-      : "Máy tính này đã dùng hết số lượt nạp. Vui lòng bấm 'Nhập Mã Kích Hoạt PRO' để nạp tiếp!");
-    logSystem(`[CẢNH BÁO TỪ CHỐI] Máy tính này đã dùng hết lượt nạp firmware miễn phí.`, "error");
+      ? "This firmware has used its 1 free flash on this PC. Enter a PRO key to flash again!" 
+      : "Firmware này đã dùng hết 1 lượt miễn phí trên máy này. Nhập mã PRO để nạp thêm!");
+    logSystem(`[CẢNH BÁO TỪ CHỐI] Máy tính này đã dùng hết 1 lượt miễn phí cho firmware đang chọn.`, "error");
     logSystem(`[KÍCH HOẠT PRO] Nhập mã bản quyền hoặc liên hệ Admin Zalo: ${ZALO_ACTIVATION_URL}`, "warn");
     return;
   }
@@ -666,6 +666,83 @@ async function loadManifest() {
   }
 }
 
+function getHardwareShortInfo(prod, isEn) {
+  if (prod.id === "hub-touch") {
+    return {
+      title: isEn ? '2.8" Touch Screen Hub' : 'Hub màn hình 2.8"',
+      thumb: "assets/board-esp32s3-2.8.jpg"
+    };
+  }
+  if (prod.id === "dock-macro") {
+    return {
+      title: isEn ? "Macro Keyboard Dock" : "Đế phím cơ",
+      thumb: "assets/board-esp32c3-supermini.jpg"
+    };
+  }
+  if (prod.id === "robot-t1") {
+    return {
+      title: isEn ? "Tracked Robot T1" : "Robot bánh xích T1",
+      chip: isEn ? "ESP32-S3 N16R8 (16MB Flash · 8MB PSRAM)" : "ESP32-S3 N16R8 (16MB Flash · 8MB PSRAM)",
+      thumb: "assets/robot-t1.jpg"
+    };
+  }
+  if (prod.id === "robot-t1-bridge") {
+    return {
+      title: isEn ? "Bluetooth Connection" : "Kết nối Bluetooth",
+      chip: "ESP32",
+      thumb: ""
+    };
+  }
+  return {
+    title: (isEn && prod.name_en) ? prod.name_en : prod.name,
+    chip: prod.chipFamily || "ESP32",
+    thumb: prod.image || "assets/ndz-logo.jpg"
+  };
+}
+
+function syncHardwarePickerActive() {
+  const activeId = selectProduct?.value;
+  document.querySelectorAll(".hw-picker-card").forEach(card => {
+    card.classList.toggle("active", card.dataset.productId === activeId);
+  });
+}
+
+function renderHardwarePickerCards() {
+  const listEl = document.getElementById("hw-picker-list");
+  if (!listEl || !manifestData?.products) return;
+  const isEn = getCurrentLang() === "en";
+  listEl.innerHTML = "";
+
+  manifestData.products.forEach((prod) => {
+    const info = getHardwareShortInfo(prod, isEn);
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "hw-picker-card";
+    card.dataset.productId = prod.id;
+    const thumbHtml = info.thumb
+      ? `<img src="${info.thumb}" alt="${info.title}">`
+      : ``;
+    card.innerHTML = `
+      <span class="hw-radio-dot" aria-hidden="true"></span>
+      <div class="hw-thumb-wrap">
+        ${thumbHtml}
+      </div>
+      <div class="hw-card-meta">
+        <strong class="hw-card-title">${info.title}</strong>
+        <span class="hw-card-chip">${info.chip || prod.chipFamily || "ESP32"}</span>
+      </div>
+    `;
+    card.addEventListener("click", () => {
+      if (selectProduct) {
+        selectProduct.value = prod.id;
+        onProductChange();
+      }
+    });
+    listEl.appendChild(card);
+  });
+  syncHardwarePickerActive();
+}
+
 function populateProducts() {
   if (!manifestData || !manifestData.products) return;
   const isEn = getCurrentLang() === "en";
@@ -679,6 +756,7 @@ function populateProducts() {
     if (currentVal ? prod.id === currentVal : idx === 0) opt.selected = true;
     selectProduct.appendChild(opt);
   });
+  renderHardwarePickerCards();
   onProductChange();
 }
 
@@ -716,6 +794,7 @@ function onProductChange() {
     selectVersion.appendChild(opt);
   });
 
+  syncHardwarePickerActive();
   updateConfirmedBoardName();
   updateHardwareCard(prodId);
   if (checkBoardType) {
@@ -745,6 +824,13 @@ function updateHardwareCard(prodId) {
   const hwLinksWrapEl = document.getElementById("board-hardware-links-wrap");
   const boardImgLink = document.getElementById("board-image-link") || document.querySelector(".board-image-wrapper");
   const shopeePillBtn = document.getElementById("board-shopee-pill-btn");
+
+  if (specImgEl) {
+    specImgEl.style.display = "";
+  }
+  if (boardImgLink) {
+    boardImgLink.style.background = "";
+  }
 
   if (prodId === "dock-macro") {
     if (boardImgLink) {
@@ -991,14 +1077,23 @@ function updateHardwareCard(prodId) {
       `;
     }
     if (specImgEl) {
-      specImgEl.src = "assets/robot-t1.jpg";
-      specImgEl.alt = isEn ? "Robot T1 Bluetooth Bridge (ESP32)" : "Cầu nối Bluetooth Robot T1 (ESP32)";
+      specImgEl.removeAttribute("src");
+      specImgEl.alt = isEn ? "Bluetooth Connection (ESP32)" : "Kết nối Bluetooth (ESP32)";
+      specImgEl.style.display = "none";
+    }
+    if (boardImgLink) {
+      boardImgLink.removeAttribute("href");
+      boardImgLink.removeAttribute("target");
+      boardImgLink.style.background = "var(--bg-card-inner)";
+    }
+    if (shopeePillBtn) {
+      shopeePillBtn.style.display = "none";
     }
     if (overlayBadgeEl) {
-      overlayBadgeEl.textContent = isEn ? "🔍 Robot T1 Bluetooth Bridge (Click to zoom)" : "🔍 Mạch Cầu Nối Bluetooth Robot T1 (Bấm phóng to)";
+      overlayBadgeEl.textContent = isEn ? "Bluetooth Connection (ESP32)" : "Kết nối Bluetooth (ESP32)";
     }
     if (titleEl) {
-      titleEl.textContent = isEn ? "Robot T1 Bluetooth Bridge Board (ESP32)" : "Bo Mạch Cầu Nối Bluetooth Robot T1 (ESP32)";
+      titleEl.textContent = isEn ? "Bluetooth Connection Board (ESP32)" : "Bo Mạch Kết Nối Bluetooth (ESP32)";
     }
     if (descEl) {
       descEl.innerHTML = isEn
@@ -1248,18 +1343,14 @@ document.querySelectorAll(".btn-select-product").forEach(btn => {
   });
 });
 
-// Bộ lọc danh mục sản phẩm: Hoàn thiện (complete) vs Vỏ nhựa in 3D (case)
+// Bộ lọc danh mục sản phẩm: Tất cả (all) / Robot (robot) / Hub & phím cơ (hub)
 const catFilterBtns = document.querySelectorAll(".cat-filter-btn");
-const productCards = document.querySelectorAll(".product-card[data-category]");
-const catalogSections = document.querySelectorAll(".catalog-section[data-category-section]");
+const productCards = document.querySelectorAll(".product-card-clean[data-category]");
 
 function applyCategoryFilter(filter) {
   catFilterBtns.forEach(b => b.classList.toggle("active", b.dataset.filter === filter));
-  catalogSections.forEach(s => {
-    s.style.display = (s.dataset.categorySection === filter) ? "" : "none";
-  });
   productCards.forEach(c => {
-    c.style.display = (c.dataset.category === filter) ? "" : "none";
+    c.style.display = (filter === "all" || c.dataset.category === filter) ? "" : "none";
   });
 }
 
@@ -1269,8 +1360,228 @@ catFilterBtns.forEach(btn => {
   });
 });
 
-// Khởi tạo mặc định hiển thị Sản Phẩm Hoàn Thiện
-applyCategoryFilter("complete");
+// Khởi tạo mặc định hiển thị Tất cả sản phẩm
+applyCategoryFilter("all");
+
+// Chuyển đổi chế độ Nạp firmware / Sơ đồ dây (Trang Nạp Firmware)
+const btnModeFlasher = document.getElementById("btn-mode-flasher");
+const btnModeWiring = document.getElementById("btn-mode-wiring");
+const flasherMainPanel = document.getElementById("flasher-main-panel");
+const flasherWiringPanel = document.getElementById("flasher-wiring-panel");
+const flasherPageTitle = document.getElementById("flasher-page-title");
+const flasherPageSubtitle = document.getElementById("flasher-page-subtitle");
+
+function switchFlasherViewMode(mode) {
+  const isWiring = mode === "wiring";
+  if (btnModeFlasher) btnModeFlasher.classList.toggle("active", !isWiring);
+  if (btnModeWiring) btnModeWiring.classList.toggle("active", isWiring);
+  if (flasherMainPanel) flasherMainPanel.hidden = isWiring;
+  if (flasherWiringPanel) flasherWiringPanel.hidden = !isWiring;
+
+  if (flasherPageTitle && flasherPageSubtitle) {
+    if (isWiring) {
+      flasherPageTitle.textContent = t("wiring_page_title", "Sơ đồ đi dây");
+      flasherPageSubtitle.textContent = t("wiring_page_sub", "Hình minh họa bố cục, chưa phải chân nối thật. Dây nguồn và GND chưa vẽ.");
+    } else {
+      flasherPageTitle.textContent = t("flasher_title_3step", "Nạp firmware trong 3 bước");
+      flasherPageSubtitle.textContent = t("flasher_sub_3step", "Làm lần lượt từ trái sang phải. Nhật ký và mẹo lỗi được thu gọn bên dưới.");
+    }
+  }
+}
+
+if (btnModeFlasher) btnModeFlasher.addEventListener("click", () => switchFlasherViewMode("flash"));
+if (btnModeWiring) btnModeWiring.addEventListener("click", () => switchFlasherViewMode("wiring"));
+
+const btnOpenFullSvgWiring = document.getElementById("btn-open-full-svg-wiring");
+if (btnOpenFullSvgWiring) {
+  btnOpenFullSvgWiring.addEventListener("click", () => {
+    const ml = document.getElementById("modal-lightbox");
+    const lImg = document.getElementById("lightbox-img");
+    const lCap = document.getElementById("lightbox-caption");
+    if (ml && lImg) {
+      lImg.src = "assets/so-do-di-day-dock-c3.svg";
+      if (lCap) lCap.textContent = getCurrentLang() === "en" ? "ESP32-C3 Macro Dock Wiring Diagram" : "Sơ đồ đi dây Đế Dock Phím Cơ ESP32-C3";
+      ml.classList.add("active");
+    }
+  });
+}
+
+// Modal thông số mạch đang chọn
+const modalBoardInfo = document.getElementById("modal-board-info");
+const btnQuickBoardInfo = document.getElementById("btn-quick-board-info");
+const btnCloseBoardInfo = document.getElementById("btn-close-board-info");
+if (btnQuickBoardInfo && modalBoardInfo) {
+  btnQuickBoardInfo.addEventListener("click", () => modalBoardInfo.classList.add("active"));
+}
+if (btnCloseBoardInfo && modalBoardInfo) {
+  btnCloseBoardInfo.addEventListener("click", () => modalBoardInfo.classList.remove("active"));
+}
+if (modalBoardInfo) {
+  modalBoardInfo.addEventListener("click", (e) => {
+    if (e.target === modalBoardInfo) modalBoardInfo.classList.remove("active");
+  });
+}
+
+// Modal chi tiết Robot N1 / T1 (từ tab Sản phẩm)
+const modalProductDetail = document.getElementById("modal-product-detail");
+const btnCloseProductDetail = document.getElementById("btn-close-product-detail");
+const pdetailTag = document.getElementById("pdetail-tag");
+const pdetailTitle = document.getElementById("pdetail-title");
+const pdetailDesc = document.getElementById("pdetail-desc");
+const pdetailVariantsGrid = document.getElementById("pdetail-variants-grid");
+const btnPdetailFlash = document.getElementById("btn-pdetail-flash");
+
+const PRODUCT_DETAILS_DATA = {
+  n1: {
+    tag: "ESP32 · ROBOT N1",
+    title: "Robot bánh xích N1",
+    title_en: "Tracked Robot N1",
+    desc: "Robot bánh xích lắp sẵn hoàn thiện, nạp sẵn firmware chính thức, kèm pin sạc và cáp Type-C. Mở hộp là chạy.",
+    desc_en: "Pre-assembled tracked robot with official firmware, rechargeable battery, and Type-C cable. Ready out of the box.",
+    flashId: null,
+    variants: [
+      {
+        name: "Bản hoàn thiện (Full Box)",
+        name_en: "Full Kit (Ready to Run)",
+        price: "Liên hệ Zalo",
+        price_en: "Contact Zalo",
+        desc: "Khung gầm, xích tải cao su, 2 motor giảm tốc, mạch ESP32 nạp sẵn FW, pin sạc + cáp Type-C."
+      },
+      {
+        name: "Chỉ vỏ nhựa in 3D / File STL",
+        name_en: "3D Printed Case / STL Files",
+        price: "Liên hệ Zalo",
+        price_en: "Contact Zalo",
+        desc: "Trọn bộ khung thân, ngàm motor, bánh gai xích, nắp chụp in 3D FDM 0.16mm chuẩn ốc M3."
+      }
+    ]
+  },
+  t1: {
+    tag: "ESP32-S3 N16R8 · PRO",
+    title: "Robot bánh xích T1",
+    title_en: "Tracked Robot T1",
+    desc: "Phiên bản Pro dùng chip ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), khung hợp kim chịu tải lớn, gắn camera FPV, trợ lý AI Xiaozhi Tiếng Việt và điều khiển bánh xích BLE.",
+    desc_en: "Pro heavy-duty tracked robot powered by ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM) with FPV camera mount, Xiaozhi AI voice assistant, and BLE track control.",
+    flashId: "robot-t1",
+    variants: [
+      {
+        name: "Bản Pro hoàn thiện",
+        name_en: "Pro Complete Kit",
+        price: "Liên hệ Zalo",
+        price_en: "Contact Zalo",
+        desc: "Khung hợp kim gia cố, ngàm camera FPV, mạch công suất tản nhiệt nhôm, trợ lý AI Xiaozhi."
+      },
+      {
+        name: "Chỉ vỏ nhựa in 3D / File STL",
+        name_en: "3D Printed Case / STL Files",
+        price: "Liên hệ Zalo",
+        price_en: "Contact Zalo",
+        desc: "Khung vỏ PETG/ABS cấu trúc tổ ong chịu lực, khe luồn dây nguồn và ngàm cảm biến."
+      }
+    ]
+  }
+};
+
+document.querySelectorAll(".btn-open-product-detail").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const id = btn.dataset.detailId;
+    const data = PRODUCT_DETAILS_DATA[id];
+    if (!data || !modalProductDetail) return;
+    const isEn = getCurrentLang() === "en";
+    if (pdetailTag) pdetailTag.textContent = data.tag;
+    if (pdetailTitle) pdetailTitle.textContent = isEn ? data.title_en : data.title;
+    if (pdetailDesc) pdetailDesc.textContent = isEn ? data.desc_en : data.desc;
+    if (pdetailVariantsGrid) {
+      pdetailVariantsGrid.innerHTML = data.variants.map(v => `
+        <div class="pdetail-variant-card">
+          <div class="pdetail-var-head">
+            <strong>${isEn ? v.name_en : v.name}</strong>
+            <span>${isEn ? v.price_en : v.price}</span>
+          </div>
+          <p>${v.desc}</p>
+        </div>
+      `).join("");
+    }
+    if (btnPdetailFlash) {
+      if (data.flashId) {
+        btnPdetailFlash.style.display = "inline-flex";
+        btnPdetailFlash.onclick = () => {
+          modalProductDetail.classList.remove("active");
+          if (selectProduct) {
+            selectProduct.value = data.flashId;
+            onProductChange();
+          }
+          switchFlasherViewMode("flash");
+          document.querySelector('[data-nav="view-flasher"]')?.click();
+        };
+      } else {
+        btnPdetailFlash.style.display = "none";
+      }
+    }
+    modalProductDetail.classList.add("active");
+  });
+});
+
+if (btnCloseProductDetail && modalProductDetail) {
+  btnCloseProductDetail.addEventListener("click", () => modalProductDetail.classList.remove("active"));
+}
+if (modalProductDetail) {
+  modalProductDetail.addEventListener("click", (e) => {
+    if (e.target === modalProductDetail) modalProductDetail.classList.remove("active");
+  });
+}
+
+// Liên kết nhanh trong tab Công cụ & Hỗ trợ & Brand
+document.getElementById("brand-home-link")?.addEventListener("click", (e) => {
+  e.preventDefault();
+  document.querySelector('[data-nav="view-flasher"]')?.click();
+});
+document.getElementById("btn-jump-diy-flash")?.addEventListener("click", () => {
+  switchFlasherViewMode("flash");
+  document.querySelector('[data-nav="view-flasher"]')?.click();
+  document.querySelector('.sub-tabs-nav .tab-btn[data-tab="tab-custom"]')?.click();
+});
+document.getElementById("btn-tools-activate-pro")?.addEventListener("click", () => {
+  openActivateProModal();
+});
+document.getElementById("btn-faq-open-pro")?.addEventListener("click", () => {
+  openActivateProModal();
+});
+
+const btnGuideStepsTab = document.getElementById("btn-guide-steps-tab");
+const btnGuideT1WiringTab = document.getElementById("btn-guide-t1-wiring-tab");
+const btnGuideMonitorTab = document.getElementById("btn-guide-monitor-tab");
+const guideStepsPanel = document.getElementById("guide-steps-panel");
+const guideT1WiringPanel = document.getElementById("guide-t1-wiring-panel");
+const guideMonitorPanel = document.getElementById("guide-monitor-panel");
+
+function switchGuideSubView(mode) {
+  if (btnGuideStepsTab) btnGuideStepsTab.classList.toggle("active", mode === "steps");
+  if (btnGuideT1WiringTab) btnGuideT1WiringTab.classList.toggle("active", mode === "t1-wiring");
+  if (btnGuideMonitorTab) btnGuideMonitorTab.classList.toggle("active", mode === "monitor");
+  if (guideStepsPanel) guideStepsPanel.hidden = mode !== "steps";
+  if (guideT1WiringPanel) guideT1WiringPanel.hidden = mode !== "t1-wiring";
+  if (guideMonitorPanel) guideMonitorPanel.hidden = mode !== "monitor";
+}
+
+if (btnGuideStepsTab) btnGuideStepsTab.addEventListener("click", () => switchGuideSubView("steps"));
+if (btnGuideT1WiringTab) btnGuideT1WiringTab.addEventListener("click", () => switchGuideSubView("t1-wiring"));
+if (btnGuideMonitorTab) btnGuideMonitorTab.addEventListener("click", () => switchGuideSubView("monitor"));
+document.getElementById("btn-open-t1-wiring-inline")?.addEventListener("click", () => {
+  switchGuideSubView("t1-wiring");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("t1-photo-wiring-wrap")?.addEventListener("click", () => {
+  const ml = document.getElementById("modal-lightbox");
+  const lImg = document.getElementById("lightbox-img");
+  const lCap = document.getElementById("lightbox-caption");
+  if (ml && lImg) {
+    lImg.src = "assets/so-do-di-day-robot-t1.jpg";
+    if (lCap) lCap.textContent = getCurrentLang() === "en" ? "Robot T1 Wiring Diagram (ESP32-S3-N16R8)" : "Sơ đồ đi dây lắp ráp Robot T1 (ESP32-S3-N16R8)";
+    ml.classList.add("active");
+  }
+});
 
 // Modal Tư vấn & Đặt hàng sản phẩm / Đặt in vỏ 3D
 const modalOrder = document.getElementById("modal-order");
@@ -1336,14 +1647,11 @@ document.querySelectorAll(".btn-open-hub-details").forEach(btn => {
   });
 });
 
-// Bấm vào thẻ sản phẩm Màn hình (HUB MÀN HÌNH / VỎ HUB CẢM ỨNG)
-document.querySelectorAll('.product-card[data-is-hub="true"]').forEach(card => {
-  card.style.cursor = "pointer";
-  card.addEventListener("click", (e) => {
-    // Nếu bấm vào nút Đặt hàng Zalo thì không mở modal specs
-    if (e.target.closest(".btn-order-action") || e.target.closest(".btn-view-hub-specs")) {
-      return;
-    }
+// Bấm vào thumbnail Hub màn hình trong tab Sản phẩm -> mở Modal Chi Tiết Hub
+document.querySelectorAll('.product-card-thumb[data-open-hub="true"]').forEach(thumb => {
+  thumb.style.cursor = "pointer";
+  thumb.addEventListener("click", (e) => {
+    e.stopPropagation();
     openHubDetailsModal();
   });
 });
@@ -1440,6 +1748,8 @@ if (modalLightbox) {
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     if (modalHubDetails?.classList.contains("active")) closeHubDetailsModal();
+    if (modalBoardInfo?.classList.contains("active")) modalBoardInfo.classList.remove("active");
+    if (modalProductDetail?.classList.contains("active")) modalProductDetail.classList.remove("active");
     if (modalLightbox?.classList.contains("active")) modalLightbox.classList.remove("active");
     if (modalOrder?.classList.contains("active")) modalOrder.classList.remove("active");
     if (modalDriver?.classList.contains("open")) modalDriver.classList.remove("open");
@@ -1969,7 +2279,7 @@ async function disconnectESP() {
   updateDeviceFlashStatus("");
   refreshFlashButtonState();
 
-  btnConnectText.textContent = t("btn_connect_idle");
+  btnConnectText.textContent = t("btn_connect_clean");
   btnConnect.classList.replace("btn-outline", "btn-primary");
   btnFlash.disabled = true;
   btnErase.disabled = true;
@@ -2247,15 +2557,15 @@ btnMonitorClear.addEventListener("click", () => {
 });
 
 // 10. Modal Hướng dẫn Driver & Chuyển Tab
-btnDriverGuide.addEventListener("click", () => {
-  const guideTabBtn = document.querySelector('[data-nav="view-guide"]');
-  if (guideTabBtn) {
-    guideTabBtn.click();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  } else if (modalDriver) {
-    modalDriver.classList.add("open");
-  }
-});
+if (btnDriverGuide) {
+  btnDriverGuide.addEventListener("click", () => {
+    if (modalDriver) {
+      modalDriver.classList.add("open");
+    } else {
+      document.querySelector('[data-nav="view-guide"]')?.click();
+    }
+  });
+}
 if (btnCloseDriver) {
   btnCloseDriver.addEventListener("click", () => modalDriver.classList.remove("open"));
 }
@@ -2288,7 +2598,7 @@ refreshFlashButtonState();
 
 // Lắng nghe thay đổi ngôn ngữ để cập nhật lại các trạng thái động
 onLanguageChange(() => {
-  btnConnectText.textContent = isConnected ? t("btn_connect_connected") : t("btn_connect_idle");
+  btnConnectText.textContent = isConnected ? t("btn_connect_connected") : t("btn_connect_clean");
   chipStatusText.textContent = isConnected ? t("chip_status_connected") : t("chip_status_unplugged");
   btnMonitorToggle.textContent = isMonitoring ? t("btn_monitor_stop") : t("btn_monitor_start");
   if (!isFlashing) {
@@ -2299,6 +2609,16 @@ onLanguageChange(() => {
   updateConfirmedBoardName();
   updateHardwareCard(selectProduct?.value);
   refreshFlashButtonState();
+  if (flasherPageTitle && flasherPageSubtitle) {
+    const isWiring = btnModeWiring?.classList.contains("active");
+    if (isWiring) {
+      flasherPageTitle.textContent = t("wiring_page_title", "Sơ đồ đi dây");
+      flasherPageSubtitle.textContent = t("wiring_page_sub", "Hình minh họa bố cục, chưa phải chân nối thật. Dây nguồn và GND chưa vẽ.");
+    } else {
+      flasherPageTitle.textContent = t("flasher_title_3step", "Nạp firmware trong 3 bước");
+      flasherPageSubtitle.textContent = t("flasher_sub_3step", "Làm lần lượt từ trái sang phải. Nhật ký và mẹo lỗi được thu gọn bên dưới.");
+    }
+  }
   const activeThumb = document.querySelector(".hub-thumb-btn.active");
   if (activeThumb && hubGalleryBadge) {
     hubGalleryBadge.textContent = t(activeThumb.dataset.captionKey, activeThumb.dataset.caption);

@@ -10,459 +10,164 @@
 </head>
 <body>
 
-  <!-- Site Header -->
+  <!-- Top Navigation Header (Clean Single Bar matching Reference) -->
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand">
-        <div class="brand-logo" title="NDZ HUB">
-          <img src="assets/ndz-logo.jpg" alt="NDZ Logo" class="brand-logo-img">
-        </div>
-        <div class="brand-text">
-          <h1>NDZ HUB <span class="brand-badge">FLASHER PRO</span></h1>
-          <p data-i18n="brand_subtitle">Nền tảng Nạp Firmware & Bản Quyền Phần Cứng IoT</p>
-        </div>
-      </div>
+      <a href="#view-flasher" class="brand" id="brand-home-link">
+        <img src="assets/ndz-logo.jpg" alt="NDZ Logo" class="brand-logo-img">
+        <span class="brand-name">NDZ HUB</span>
+      </a>
 
-      <div class="header-links">
-        <!-- Nút chuyển đổi ngôn ngữ Anh - Việt -->
+      <nav class="header-nav" aria-label="Main Navigation">
+        <button type="button" class="nav-tab-btn active" data-nav="view-flasher" data-i18n="nav_flasher">Nạp Firmware</button>
+        <button type="button" class="nav-tab-btn" data-nav="view-products" data-i18n="nav_products_short">Sản phẩm</button>
+        <button type="button" class="nav-tab-btn" data-nav="view-monitor" data-i18n="nav_tools">Hướng dẫn</button>
+        <button type="button" class="nav-tab-btn" data-nav="view-guide" data-i18n="nav_support">Hỗ trợ</button>
+      </nav>
+
+      <div class="header-actions">
         <div class="lang-switch" id="lang-switch" role="group" aria-label="Language Selector">
-          <button type="button" class="lang-btn active" data-lang="vi" title="Tiếng Việt">
-            <span class="lang-flag">🇻🇳</span>
-            <span class="lang-label">VI</span>
-          </button>
-          <button type="button" class="lang-btn" data-lang="en" title="English">
-            <span class="lang-flag">🇬🇧</span>
-            <span class="lang-label">EN</span>
-          </button>
+          <button type="button" class="lang-btn active" data-lang="vi" title="Tiếng Việt">VI</button>
+          <span class="lang-sep">/</span>
+          <button type="button" class="lang-btn" data-lang="en" title="English">EN</button>
         </div>
-
-        <button class="btn-header" id="btn-driver-guide">
+        <button type="button" class="btn-icon-admin" id="btn-open-admin-portal" title="Quản trị viên (Admin)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-            <line x1="12" y1="17" x2="12.01" y2="17"></line>
-          </svg>
-          <span data-i18n="btn_driver_guide">Driver & Trợ giúp</span>
-        </button>
-        <a href="#" class="btn-header btn-zalo" onclick="return false;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C6.48 2 2 6.03 2 11c0 2.87 1.5 5.43 3.84 7.04L5 22l4.24-1.41C10.13 20.84 11.05 21 12 21c5.52 0 10-4.03 10-9s-4.48-9-10-9z"/>
-          </svg>
-          <span data-i18n="btn_zalo_support">Nhóm Zalo hỗ trợ</span>
-        </a>
-        <button type="button" class="btn-header btn-admin-portal" id="btn-open-admin-portal" title="Khu vực Quản trị viên NDZ">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
-          <span data-i18n="btn_admin_portal">Admin</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Top Navigation Tabs (White Theme) -->
-  <nav class="main-nav-container">
-    <div class="container">
-      <div class="nav-tabs-wrapper">
-        <button class="nav-tab-btn active" data-nav="view-flasher">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-          </svg>
-          <span data-i18n="nav_flasher">Nạp Firmware</span>
-        </button>
-
-        <button class="nav-tab-btn" data-nav="view-products">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-          <span data-i18n="nav_products">Sản Phẩm & Bản Quyền</span>
-        </button>
-
-        <button class="nav-tab-btn" data-nav="view-monitor">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="4 17 10 11 4 5"></polyline>
-            <line x1="12" y1="19" x2="20" y2="19"></line>
-          </svg>
-          <span data-i18n="nav_monitor">Serial Monitor</span>
-        </button>
-
-        <button class="nav-tab-btn" data-nav="view-guide">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-          </svg>
-          <span data-i18n="nav_guide">Hướng Dẫn & Cài Driver</span>
-        </button>
-      </div>
-    </div>
-  </nav>
-
   <!-- Browser Support Warning -->
-  <div class="browser-alert" id="browser-alert" hidden>
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-      <line x1="12" y1="9" x2="12" y2="13"></line>
-      <line x1="12" y1="17" x2="12.01" y2="17"></line>
-    </svg>
-    <span data-i18n="browser_alert_text">Trình duyệt hiện tại không hỗ trợ <b>Web Serial API</b>. Vui lòng mở trang web này bằng <b>Google Chrome</b>, <b>Microsoft Edge</b> hoặc <b>Opera / Cốc Cốc</b> trên máy tính để nạp firmware.</span>
+  <div class="container">
+    <div class="browser-alert" id="browser-alert" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+      <span data-i18n="browser_alert_text">Trình duyệt hiện tại không hỗ trợ <b>Web Serial API</b>. Vui lòng mở trang web này bằng <b>Google Chrome</b>, <b>Microsoft Edge</b> hoặc <b>Opera / Cốc Cốc</b> trên máy tính để nạp firmware.</span>
+    </div>
   </div>
 
   <main class="main-content">
     <div class="container">
 
       <!-- ====================================================================
-           TAB VIEW 1: NẠP FIRMWARE (FLASHER)
+           TAB VIEW 1: NẠP FIRMWARE (3 BƯỚC TRÁI -> PHẢI + SƠ ĐỒ DÂY)
            ==================================================================== -->
       <section id="view-flasher" class="main-view-panel active">
-        
-        <!-- Intro Hero Box -->
-        <div class="intro-box">
-          <div class="intro-box-logo">
-            <img src="assets/ndz-logo.jpg" alt="NDZ HUB Logo" class="hero-logo-img">
+
+        <div class="page-head-row">
+          <div>
+            <h1 class="page-title" id="flasher-page-title" data-i18n="flasher_title_3step">Nạp firmware trong 3 bước</h1>
+            <p class="page-subtitle" id="flasher-page-subtitle" data-i18n="flasher_sub_3step">Làm lần lượt từ trái sang phải. Nhật ký và mẹo lỗi được thu gọn bên dưới.</p>
           </div>
-          <div class="intro-box-text">
-            <h2 data-i18n="hero_title">Nạp Firmware Trực Tiếp Qua Trình Duyệt</h2>
-            <p data-i18n="hero_desc">Kết nối cáp USB với máy tính, chọn cổng COM và nạp firmware cho dòng chip ESP32/ESP32-S3/ESP32-C3 chỉ trong vài giây mà không cần cài đặt Arduino IDE.</p>
-          </div>
-          <div class="intro-quick-badges">
-            <span class="quick-badge" data-i18n="hero_badge_webserial">⚡ Web Serial API</span>
-            <span class="quick-badge" data-i18n="hero_badge_esptool">🛡️ esptool-js 5.6</span>
-            <span class="quick-badge" data-i18n="hero_badge_speed">🚀 Tốc độ 921600</span>
+          <div class="sub-mode-pills">
+            <button type="button" class="pill-btn active" id="btn-mode-flasher" data-flasher-view="flash" data-i18n="pill_flash_mode">Nạp firmware</button>
+            <button type="button" class="pill-btn" id="btn-mode-wiring" data-flasher-view="wiring" data-i18n="pill_wiring_mode">Sơ đồ dây</button>
           </div>
         </div>
 
-        <div class="layout-grid">
-          
-          <!-- Cột 1 (Trái): Kết nối & Thông tin phần cứng -->
-          <div class="col-hardware">
-            <div class="card">
-              <div class="card-title">
-                <span class="step-num">1</span>
-                <span data-i18n="step1_title">Kết nối Thiết bị</span>
+        <!-- PANEL A: 3-STEP FLASHER -->
+        <div id="flasher-main-panel">
+          <div class="steps-grid">
+
+            <!-- BƯỚC 1: KẾT NỐI MẠCH -->
+            <div class="step-card">
+              <div class="step-card-head">
+                <h2 data-i18n="step1_heading">1. Kết nối mạch</h2>
+                <p data-i18n="step1_sub">Cắm cáp dữ liệu USB rồi chọn cổng COM.</p>
               </div>
 
               <div class="form-group">
-                <label for="select-baud" data-i18n="label_baud">Tốc độ nạp (Baudrate):</label>
+                <label for="select-baud" data-i18n="label_baud_clean">Tốc độ nạp</label>
                 <select id="select-baud" class="form-select">
-                  <option value="921600" selected data-i18n="baud_921600">921600 (Siêu tốc - Khuyên dùng)</option>
-                  <option value="460800" data-i18n="baud_460800">460800 (Nhanh & Ổn định)</option>
-                  <option value="115200" data-i18n="baud_115200">115200 (Tiêu chuẩn - Chống nhiễu cáp)</option>
+                  <option value="921600" selected data-i18n="baud_921600">921600 (khuyên dùng)</option>
+                  <option value="460800" data-i18n="baud_460800">460800 (ổn định)</option>
+                  <option value="115200" data-i18n="baud_115200">115200 (chống nhiễu cáp)</option>
                 </select>
               </div>
 
-              <button id="btn-connect" class="btn btn-primary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                </svg>
-                <span id="btn-connect-text" data-i18n="btn_connect_idle">Chọn Cổng COM & Kết Nối</span>
+              <button id="btn-connect" type="button" class="btn btn-primary btn-full">
+                <span id="btn-connect-text" data-i18n="btn_connect_clean">Chọn cổng COM &amp; kết nối</span>
               </button>
 
-              <!-- Box thông tin chip sau khi kết nối -->
-              <div class="chip-info-box" id="chip-info-box">
-                <div class="chip-status-badge">
+              <!-- Compact Chip Info -->
+              <div class="chip-info-compact" id="chip-info-box">
+                <div class="chip-status-line">
                   <span class="status-dot" id="status-dot"></span>
                   <span id="chip-status-text" data-i18n="chip_status_unplugged">Chưa cắm thiết bị</span>
                 </div>
-                
-                <div class="chip-details-list">
-                  <div class="chip-detail-item">
-                    <span class="label" data-i18n="label_chip_type">Dòng vi điều khiển:</span>
-                    <span class="val" id="chip-type">--</span>
+                <div class="chip-meta-rows" id="chip-meta-rows">
+                  <div class="chip-meta-row">
+                    <span data-i18n="label_chip_type">Chip:</span>
+                    <strong id="chip-type">--</strong>
                   </div>
-                  <div class="chip-detail-item">
-                    <span class="label" data-i18n="label_chip_mac">Định danh MAC (Chip ID):</span>
-                    <span class="val" id="chip-mac">--:--:--:--:--:--</span>
+                  <div class="chip-meta-row">
+                    <span>MAC:</span>
+                    <strong id="chip-mac">--:--:--:--:--:--</strong>
                   </div>
-                  <div class="chip-detail-item">
-                    <span class="label" data-i18n="label_chip_flash">Dung lượng Flash:</span>
-                    <span class="val" id="chip-flash-size">--</span>
+                  <div class="chip-meta-row">
+                    <span>Flash:</span>
+                    <strong id="chip-flash-size">--</strong>
                   </div>
-                  <div class="chip-detail-item">
-                    <span class="label" data-i18n="label_machine_limit">Lượt nạp sản phẩm này:</span>
-                    <span class="val" id="machine-license-tag" style="color: #10b981;" data-i18n="machine_free_remaining">Còn 1 lượt nạp miễn phí</span>
-                  </div>
-                  <div class="chip-detail-item">
-                    <span class="label" data-i18n="label_chip_status">Trạng thái chip cắm vào:</span>
-                    <span class="val" id="chip-license-tag" style="color: #94a3b8;" data-i18n="chip_waiting">Chờ cắm thiết bị</span>
+                  <div class="chip-meta-row">
+                    <span data-i18n="label_chip_status">Trạng thái:</span>
+                    <strong id="chip-license-tag" data-i18n="chip_waiting">Chờ cắm thiết bị</strong>
                   </div>
                 </div>
               </div>
-
-              <!-- Mẹo nút BOOT -->
-              <div class="boot-tip-box" data-i18n="boot_tip">
-                💡 <b>Mẹo khi mạch không nhận:</b> Nhấn giữ nút <b>BOOT</b> trên bo mạch, nhấn nhả nút <b>EN (RST)</b> rồi nhả nút <b>BOOT</b> ra để vào chế độ nạp (Download Mode).
-              </div>
             </div>
 
-            <!-- Card cấu hình phiên bản, xác nhận & tiến hành nạp (chuyển sang cột trái) -->
-            <div class="card">
-              <div id="left-product-options" class="left-product-options">
-                <div class="form-group">
-                  <label for="select-version" data-i18n="label_select_version">Phiên bản Firmware:</label>
+            <!-- BƯỚC 2: CHỌN SẢN PHẨM -->
+            <div class="step-card col-flashing">
+              <div class="step-card-head-row">
+                <div class="step-card-head">
+                  <h2 data-i18n="step2_heading">2. Chọn sản phẩm</h2>
+                  <p data-i18n="step2_sub">Chọn đúng mạch đang cầm trên tay.</p>
+                </div>
+                <div class="sub-tabs-nav compact-subtabs">
+                  <button type="button" class="tab-btn active" data-tab="tab-product" data-i18n="subtab_ndz">NDZ</button>
+                  <button type="button" class="tab-btn" data-tab="tab-custom" data-i18n="subtab_diy">.BIN DIY</button>
+                </div>
+              </div>
+
+              <!-- SUB TAB 1: CHỌN PHẦN CỨNG NDZ -->
+              <div id="tab-product" class="tab-content active">
+                <label class="field-label" data-i18n="label_hw_pick">Phần cứng (bấm vào mạch giống của bạn)</label>
+
+                <!-- Select hidden kept in sync for app.js logic -->
+                <select id="select-product" class="sr-only" aria-hidden="true"></select>
+
+                <!-- Visual Hardware Selector Cards -->
+                <div class="hw-picker-list" id="hw-picker-list">
+                  <!-- Populated / synced dynamically from manifest.json -->
+                </div>
+
+                <div class="form-group" style="margin-top: 14px; margin-bottom: 0;">
+                  <div class="version-label-row">
+                    <label for="select-version" data-i18n="label_select_version_clean">Phiên bản firmware</label>
+                    <button type="button" class="link-inline-btn" id="btn-quick-board-info" data-i18n="btn_view_board_spec">Xem thông số mạch</button>
+                  </div>
                   <select id="select-version" class="form-select"></select>
                 </div>
 
-                <!-- Chế độ nạp (Cài mới hoàn toàn) -->
-                <div class="form-group">
-                  <label data-i18n="label_mode">Chế độ cài đặt:</label>
-                  <div class="mode-options">
-                    <label class="mode-card selected" id="mode-card-clean" style="cursor: default; width: 100%;">
-                      <input type="radio" name="flash-mode" value="clean" checked style="display: none;">
-                      <div class="title" data-i18n="mode_clean_title">⚡ Cài mới hoàn toàn (Clean Install)</div>
-                      <div class="sub" data-i18n="mode_clean_desc">Tự động xóa trắng bộ nhớ Flash, nạp Bootloader + Phân vùng + Ứng dụng sạch từ đầu.</div>
-                    </label>
-                  </div>
-                </div>
-
-                <!-- Chính sách nạp miễn phí 1 lần/máy tính & Kích hoạt PRO -->
-                <div class="limit-rule-box" id="limit-rule-box">
-                  <div class="limit-rule-header" id="limit-rule-header">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5">
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                    </svg>
-                    <span id="limit-rule-title" data-i18n="limit_rule_title_active">Chính Sách Nạp Miễn Phí (1 Lần / Mỗi Sản Phẩm FW):</span>
-                  </div>
-                  <p id="limit-rule-desc" data-i18n="limit_rule_desc_active">Mỗi sản phẩm / firmware được hỗ trợ <b>1 lượt nạp miễn phí</b> trên máy tính này. Nếu bạn muốn kích hoạt nạp thêm cho sản phẩm này, vui lòng tham gia nhóm Zalo để được hỗ trợ: <a href="https://zalo.me/g/6vrtqpuympv29wyque4x" target="_blank" style="color: #38bdf8; font-weight: 700; text-decoration: underline;">💬 Nhóm Zalo Kích Hoạt Nạp Thêm</a>.</p>
-                  
-                  <div class="limit-rule-actions-row">
-                    <div class="machine-id-badge-inline">
-                      <span class="machine-id-label" data-i18n="label_your_machine_id">Mã máy của bạn:</span>
-                      <code class="machine-id-code" id="display-machine-id">NDZ-MC-....</code>
-                      <button type="button" class="btn-copy-chip" id="btn-copy-machine-id" title="Sao chép mã máy">
-                        📋 <span data-i18n="btn_copy_machine_id">Sao chép</span>
-                      </button>
-                    </div>
-
-                    <button type="button" class="btn-activate-pro-trigger" id="btn-open-activate-pro">
-                      <span data-i18n="btn_open_activate_pro">🔑 Nhập Mã Kích Hoạt PRO / Thêm Lượt</span>
-                    </button>
-                  </div>
-                </div>
+                <!-- Hidden radio for clean install mode compatibility -->
+                <label id="mode-card-clean" class="sr-only">
+                  <input type="radio" name="flash-mode" value="clean" checked>
+                </label>
               </div>
 
-              <!-- CÁC BƯỚC TÍCH XÁC NHẬN AN TOÀN TRƯỚC KHI NẠP -->
-              <div class="pre-flash-checklist" id="pre-flash-checklist">
-                <div class="checklist-header">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <path d="M9 11l3 3L22 4"></path>
-                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-                  </svg>
-                  <span data-i18n="checklist_header">Các Bước Tích Xác Nhận Bắt Buộc Trước Khi Nạp:</span>
-                </div>
-
-                <div class="checklist-items">
-                  <!-- Tích 1: Xác nhận đã cắm mạch vào -->
-                  <label class="checklist-item" id="item-check-plugged">
-                    <input type="checkbox" id="check-board-plugged">
-                    <div class="check-content">
-                      <span class="check-title" data-i18n="check1_title">1. Xác nhận đã cắm mạch:</span>
-                      <span class="check-desc" data-i18n="check1_desc">Tôi xác nhận đã cắm bo mạch ESP32 vào cổng USB máy tính qua cáp truyền dữ liệu và đã bấm kết nối thành công.</span>
-                    </div>
-                  </label>
-
-                  <!-- Tích 2: Xác nhận mạch đó là mạch nào -->
-                  <label class="checklist-item" id="item-check-board-type">
-                    <input type="checkbox" id="check-board-type">
-                    <div class="check-content">
-                      <span class="check-title" data-i18n="check2_title">2. Xác nhận đúng loại mạch:</span>
-                      <span class="check-desc">
-                        <span data-i18n="check2_desc_before">Tôi xác nhận bo mạch đang cầm trên tay đúng là: </span>
-                        <b class="highlight-target-board" id="confirm-board-name">ROBOT BÁNH XÍCH N1</b> 
-                        <span data-i18n="check2_desc_after">(khớp với phần cứng cần nạp, tránh nạp nhầm gây hỏng mạch).</span>
-                      </span>
-                    </div>
-                  </label>
-                </div>
-              </div>
-
-              <!-- FLASH PROGRESS & ACTION BUTTONS -->
-              <div class="progress-container">
-                <div class="progress-header">
-                  <span class="status-text" id="progress-status-text" data-i18n="progress_ready">Sẵn sàng</span>
-                  <span id="progress-percent" style="font-weight: 700; color: var(--accent);">0%</span>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" id="progress-fill"></div>
-                </div>
-              </div>
-
-              <div class="flash-actions-row">
-                <button id="btn-flash" class="btn btn-success" disabled>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                  </svg>
-                  <span data-i18n="btn_flash_text">Bắt Đầu Nạp Firmware</span>
-                </button>
-
-                <button id="btn-erase" class="btn btn-danger" disabled title="Xóa sạch toàn bộ bộ nhớ flash của ESP" data-i18n="btn_erase_text">
-                  Xóa Flash
-                </button>
-              </div>
-
-              <!-- TERMINAL CONSOLE -->
-              <div class="terminal-card">
-                <div class="terminal-header">
-                  <span data-i18n="console_title">Nhật ký nạp (Console Log):</span>
-                  <div class="actions">
-                    <button type="button" class="terminal-btn" id="btn-copy-log" data-i18n="btn_copy_log">Sao chép</button>
-                    <button type="button" class="terminal-btn" id="btn-clear-log" data-i18n="btn_clear_log">Xóa</button>
-                  </div>
-                </div>
-                <div class="terminal-body" id="terminal-body">
-<span class="log-info" data-i18n="log_ready_init">[Hệ thống] Sẵn sàng. Vui lòng cắm cáp USB và bấm 'Chọn Cổng COM & Kết Nối'.</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Cột 2 (Phải): Chọn Firmware, Bản quyền & Nạp -->
-          <div class="col-flashing">
-            <div class="card">
-              
-              <div class="card-title">
-                <span class="step-num">2</span>
-                <span data-i18n="step2_title">Cấu hình Firmware & Nạp</span>
-              </div>
-
-              <!-- Sub Tabs (Sản phẩm vs File Custom) -->
-              <div class="sub-tabs-nav">
-                <button class="tab-btn active" data-tab="tab-product">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <path d="M16 10a4 4 0 0 1-8 0"></path>
-                  </svg>
-                  <span data-i18n="subtab_product">Firmware Sản Phẩm NDZ</span>
-                </button>
-                <button class="tab-btn" data-tab="tab-custom">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                  </svg>
-                  <span data-i18n="subtab_custom">File .BIN Tự Chọn (DIY)</span>
-                </button>
-              </div>
-
-              <!-- SUB TAB 1: SẢN PHẨM THƯƠNG MẠI & BẢN QUYỀN -->
-              <div id="tab-product" class="tab-content active">
-                <div class="form-group board-select-group">
-                  <label for="select-product" class="label-select-board">
-                    <span class="label-title-wrap">
-                      <span class="label-icon">🎯</span>
-                      <span data-i18n="label_select_product">Chọn phần cứng bo mạch cần nạp:</span>
-                    </span>
-                    <span class="board-select-badge" data-i18n="board_select_badge">⚡ Bo mạch chuẩn chính hãng NDZ</span>
-                  </label>
-                  <select id="select-product" class="form-select form-select-board"></select>
-                </div>
-
-                <!-- Khung nhận diện phần cứng trực quan kèm ảnh thực tế (Phóng to & Nổi bật) -->
-                <div class="board-hardware-card" id="board-hardware-card">
-                  <div class="board-card-header">
-                    <div class="board-tag-wrap">
-                      <span class="live-pulse-dot"></span>
-                      <span class="board-tag" data-i18n="board_tag">⚡ Nhận diện phần cứng tương thích</span>
-                    </div>
-                    <div class="board-chip-pills-wrap" id="board-chip-pills-wrap">
-                      <span class="board-chip-pill">ESP32-S3 · 240MHz</span>
-                      <span class="board-chip-pill pill-sub">16MB Flash · 8MB PSRAM</span>
-                    </div>
-                  </div>
-                  
-                  <div class="board-card-body">
-                    <!-- Cột ảnh bo mạch & nút chuyển đổi ảnh -->
-                    <div class="board-img-col">
-                      <!-- Ảnh trực quan bo mạch phần cứng thực tế (Bấm mở link đặt mua) -->
-                      <a href="https://s.shopee.vn/1BNzJeZ9XY" target="_blank" rel="noopener noreferrer" class="board-image-wrapper" id="board-image-link" title="Bấm vào để mở link mua bo mạch (Mở tab mới)">
-                        <img src="assets/board-esp32s3-2.8.jpg" alt="Bo mạch ESP32-S3 Màn hình 2.8 inch" class="board-spec-img" id="board-spec-img">
-                        <span class="board-img-overlay-badge" id="board-img-overlay-badge" data-i18n="board_img_overlay">🛒 Đặt mua bo mạch (Bấm mở link) ↗</span>
-                      </a>
-                      <!-- Nút chuyển đổi ảnh khi có nhiều ảnh (Sơ đồ / Ảnh thực tế) -->
-                      <div class="board-img-tabs" id="board-img-tabs" style="display: none;">
-                        <button type="button" class="btn-img-tab active" id="btn-tab-diagram">📊 Sơ đồ đi dây</button>
-                        <button type="button" class="btn-img-tab" id="btn-tab-realphoto">📷 Ảnh ESP32-C3</button>
-                      </div>
-                    </div>
-
-                    <!-- Chi tiết thông số bo mạch -->
-                    <div class="board-spec-details">
-                      <div class="board-spec-head-row">
-                        <h4 class="board-spec-title" id="board-spec-title" data-i18n="board_spec_title">Bo Mạch Màn Hình 2.8" Cảm Ứng ESP32-S3</h4>
-                        <div class="board-spec-actions-badges">
-                          <span class="board-target-verified-badge" data-i18n="board_verified_badge">✓ Đã tương thích 100%</span>
-                          <a href="https://s.shopee.vn/1BNzJeZ9XY" target="_blank" rel="noopener noreferrer" class="board-shopee-pill-btn" id="board-shopee-pill-btn" data-i18n="board_shopee_btn">🛒 Đặt mua ngay ↗</a>
-                        </div>
-                      </div>
-                      <p class="board-spec-desc" id="board-spec-desc" data-i18n="board_spec_desc">Trang bị chip <b>ESP32-S3 Dual-Core 240MHz</b> mạnh mẽ, tích hợp sẵn màn hình LCD cảm ứng 2.8 inch, micro thu âm đàm thoại và cổng cắm loa ngoài mini.</p>
-                      
-                      <div class="board-features-grid" id="board-features-grid">
-                        <div class="board-feature-item">
-                          <span class="feat-icon">🖥️</span>
-                          <div class="feat-text-wrap">
-                            <div class="feat-label" data-i18n="feat_screen_label">Màn hình:</div>
-                            <div class="feat-val" data-i18n="feat_screen_val">LCD 2.8" Cảm ứng màu</div>
-                          </div>
-                        </div>
-                        <div class="board-feature-item">
-                          <span class="feat-icon">⚡</span>
-                          <div class="feat-text-wrap">
-                            <div class="feat-label" data-i18n="feat_mcu_label">Vi xử lý:</div>
-                            <div class="feat-val" data-i18n="feat_mcu_val">ESP32-S3 (240MHz)</div>
-                          </div>
-                        </div>
-                        <div class="board-feature-item">
-                          <span class="feat-icon">🔊</span>
-                          <div class="feat-text-wrap">
-                            <div class="feat-label" data-i18n="feat_audio_label">Âm thanh:</div>
-                            <div class="feat-val" data-i18n="feat_audio_val">Mic trên bo + Jack Loa JST</div>
-                          </div>
-                        </div>
-                        <div class="board-feature-item">
-                          <span class="feat-icon">🔌</span>
-                          <div class="feat-text-wrap">
-                            <div class="feat-label" data-i18n="feat_port_label">Cổng nạp:</div>
-                            <div class="feat-val" data-i18n="feat_port_val">Type-C (Web Serial)</div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="board-guide-callout" id="board-guide-callout" data-i18n="board_guide_callout">
-                        💡 <b>Lưu ý khi cắm:</b> Cắm cáp Type-C vào cổng USB của bo mạch. Nhớ cắm giắc loa mini 2 dây (Đỏ/Đen) vào cổng JST trên bo để phát âm thanh trợ lý Xiaozhi.
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Danh sách link mua linh kiện phần cứng tương thích -->
-                  <div class="board-hardware-links-wrap" id="board-hardware-links-wrap"></div>
-                </div>
-
-                <!-- Product description box with real image preview -->
-                <div class="product-meta" id="product-meta" style="display: none;">
-                  <div class="product-meta-flex">
-                    <div class="product-meta-thumb" id="product-meta-thumb">
-                      <img id="product-meta-img" src="assets/hub-screen-1.jpg" alt="Hub Màn Hình 2.8" class="product-meta-preview-img">
-                    </div>
-                    <div class="product-meta-info">
-                      <div class="desc" id="product-desc">Đang tải thông tin sản phẩm...</div>
-                      <div class="tags">
-                        <span class="tag-badge" id="product-chip-badge">ESP32-S3</span>
-                        <span class="tag-badge" id="product-price-badge" style="color: #059669;">Giá: Miễn Phí</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- SUB TAB 2: NẠP FILE TÙY CHỌN .BIN -->
+              <!-- SUB TAB 2: FILE .BIN TỰ CHỌN (DIY) -->
               <div id="tab-custom" class="tab-content">
-                <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px;" data-i18n="custom_tab_desc">
-                  Dành cho lập trình viên nạp file tự biên dịch từ Arduino IDE hoặc ESP-IDF. Nhập địa chỉ phân vùng (Offset) dạng Hex (ví dụ: 0x0000, 0x8000, 0x10000).
+                <p class="diy-desc" data-i18n="custom_tab_desc">
+                  Nạp file `.bin` tự biên dịch từ Arduino IDE hoặc ESP-IDF. Nhập địa chỉ Offset dạng Hex (VD: `0x0000`, `0x10000`).
                 </p>
-                
+
                 <div id="custom-files-container">
                   <div class="custom-file-row">
                     <input type="text" class="form-control file-offset" value="0x10000" placeholder="0x10000">
@@ -471,605 +176,577 @@
                   </div>
                 </div>
 
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; margin-bottom: 16px;">
-                  <button type="button" id="btn-add-file-row" class="btn btn-outline" style="width: auto; padding: 6px 14px; font-size: 0.84rem;" data-i18n="btn_add_partition">
-                    + Thêm file phân vùng
-                  </button>
-                  <label style="font-size: 0.85rem; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <div class="diy-actions-row">
+                  <button type="button" id="btn-add-file-row" class="btn btn-secondary btn-sm" data-i18n="btn_add_partition">+ Thêm file phân vùng</button>
+                  <label class="diy-erase-check">
                     <input type="checkbox" id="check-custom-erase">
                     <span data-i18n="check_custom_erase">Xóa trắng Flash trước khi nạp</span>
                   </label>
                 </div>
               </div>
-
             </div>
+
+            <!-- BƯỚC 3: XÁC NHẬN & NẠP -->
+            <div class="step-card">
+              <div class="step-card-head">
+                <h2 data-i18n="step3_heading">3. Xác nhận &amp; nạp</h2>
+                <p id="machine-license-tag" class="allowance-line" data-i18n="machine_free_remaining">Còn 1 lượt nạp miễn phí.</p>
+              </div>
+
+              <!-- Checklist 2 bước -->
+              <div class="checklist-clean" id="pre-flash-checklist">
+                <label class="check-row" id="item-check-plugged">
+                  <input type="checkbox" id="check-board-plugged">
+                  <span class="check-row-text" data-i18n="check1_short">Đã cắm mạch và kết nối</span>
+                </label>
+
+                <label class="check-row" id="item-check-board-type">
+                  <input type="checkbox" id="check-board-type">
+                  <span class="check-row-text">
+                    <span data-i18n="check2_short">Đúng loại mạch</span>
+                    <span class="board-chip-inline" id="confirm-board-name">HUB MÀN HÌNH 2.8 INCH</span>
+                  </span>
+                </label>
+              </div>
+
+              <button id="btn-flash" type="button" class="btn btn-primary btn-full" disabled>
+                <span data-i18n="btn_flash_clean">Bắt đầu nạp firmware</span>
+              </button>
+
+              <!-- Progress Bar -->
+              <div class="progress-container">
+                <div class="progress-header">
+                  <span class="status-text" id="progress-status-text" data-i18n="progress_ready">Sẵn sàng</span>
+                  <span id="progress-percent" class="progress-pct">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="progress-fill"></div>
+                </div>
+              </div>
+
+              <!-- Secondary Tools: Erase & License Status -->
+              <div class="step3-footer-tools">
+                <button id="btn-erase" type="button" class="btn btn-secondary btn-sm" disabled data-i18n="btn_erase_text">Xóa Flash</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-open-activate-pro" data-i18n="btn_activate_short">🔑 Nhập mã PRO</button>
+              </div>
+
+              <!-- Compact Allowance / Machine ID Box -->
+              <div class="limit-rule-box compact" id="limit-rule-box">
+                <div class="limit-rule-header" id="limit-rule-header">
+                  <span id="limit-rule-title" data-i18n="limit_rule_title_active">Mỗi máy tính: 1 lần / mỗi FW</span>
+                </div>
+                <p id="limit-rule-desc" data-i18n="limit_rule_desc_compact">Mỗi máy tính được nạp miễn phí <b>mỗi FW 1 lần</b>. Cần thêm lượt hãy <a href="https://zalo.me/g/6vrtqpuympv29wyque4x" target="_blank">vào nhóm Zalo</a>.</p>
+                <div class="machine-id-compact-row">
+                  <span data-i18n="label_your_machine_id">Mã máy:</span>
+                  <code id="display-machine-id">NDZ-MC-....</code>
+                  <button type="button" class="btn-copy-mini" id="btn-copy-machine-id" data-i18n="btn_copy_machine_id">Sao chép</button>
+                </div>
+              </div>
+            </div>
+
           </div>
 
+          <!-- 2 ACCORDIONS THU GỌN BÊN DƯỚI (CONSOLE & MẠCH KHÔNG NHẬN) -->
+          <div class="accordions-grid">
+            <details class="accordion-card" id="console-accordion">
+              <summary class="accordion-summary">
+                <span class="acc-arrow">▸</span>
+                <div class="acc-text">
+                  <strong data-i18n="acc_console_title">Nhật ký nạp (Console)</strong>
+                  <span data-i18n="acc_console_sub">Bấm để mở khi cần xem chi tiết.</span>
+                </div>
+              </summary>
+              <div class="accordion-body">
+                <div class="terminal-toolbar">
+                  <button type="button" class="btn btn-secondary btn-xs" id="btn-copy-log" data-i18n="btn_copy_log">Sao chép</button>
+                  <button type="button" class="btn btn-secondary btn-xs" id="btn-clear-log" data-i18n="btn_clear_log">Xóa</button>
+                </div>
+                <div class="terminal-body" id="terminal-body">
+<span class="log-info" data-i18n="log_ready_init">[Hệ thống] Sẵn sàng. Vui lòng cắm cáp USB và bấm 'Chọn cổng COM &amp; kết nối'.</span>
+                </div>
+              </div>
+            </details>
+
+            <details class="accordion-card" id="boot-tip-accordion">
+              <summary class="accordion-summary">
+                <span class="acc-arrow">▸</span>
+                <div class="acc-text">
+                  <strong data-i18n="acc_boot_title">Mạch không nhận?</strong>
+                  <span data-i18n="acc_boot_sub">Giữ BOOT, nhấn nhả EN, rồi thả BOOT.</span>
+                </div>
+              </summary>
+              <div class="accordion-body">
+                <p class="boot-help-text" data-i18n="boot_tip">
+                  💡 <b>Mẹo khi mạch không nhận:</b> Nhấn giữ nút <b>BOOT</b> trên bo mạch, nhấn nhả nút <b>EN (RST)</b> rồi nhả nút <b>BOOT</b> ra để vào chế độ nạp (Download Mode). Đảm bảo dùng cáp truyền dữ liệu (không phải cáp chỉ sạc).
+                </p>
+                <div style="margin-top: 10px;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-driver-guide" data-i18n="btn_open_driver_modal">Xem hướng dẫn cài Driver CH340 / CP210x</button>
+                </div>
+              </div>
+            </details>
+          </div>
         </div>
+
+        <!-- PANEL B: SƠ ĐỒ ĐI DÂY (PAGE 4 MOCKUP) -->
+        <div id="flasher-wiring-panel" hidden>
+          <div class="wiring-card">
+            <div class="wiring-diagram-stage">
+              <div class="wiring-diagram-box">
+                <div class="wiring-mcu-box">
+                  <strong>ESP32-C3</strong>
+                  <span data-i18n="wiring_dock_label">Đế phím cơ</span>
+                </div>
+
+                <div class="wiring-lines-col">
+                  <div class="wiring-row wire-orange">
+                    <span class="wire-gpio">GPIO 6</span>
+                    <span class="wire-line"></span>
+                    <span class="wire-target" data-i18n="wiring_key1">Phím 1</span>
+                  </div>
+                  <div class="wiring-row wire-blue">
+                    <span class="wire-gpio">GPIO 7</span>
+                    <span class="wire-line"></span>
+                    <span class="wire-target" data-i18n="wiring_key2">Phím 2</span>
+                  </div>
+                  <div class="wiring-row wire-yellow">
+                    <span class="wire-gpio">GPIO 10</span>
+                    <span class="wire-line"></span>
+                    <span class="wire-target" data-i18n="wiring_key3">Phím 3</span>
+                  </div>
+                  <div class="wiring-row wire-purple">
+                    <span class="wire-gpio">GPIO 3, 4, 5</span>
+                    <span class="wire-line"></span>
+                    <span class="wire-target" data-i18n="wiring_knob">Núm xoay KY-040</span>
+                  </div>
+                  <div class="wiring-row wire-green">
+                    <span class="wire-gpio">GPIO 2</span>
+                    <span class="wire-line"></span>
+                    <span class="wire-target" data-i18n="wiring_led">LED RGB WS2812B</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="wiring-footer-bar">
+              <p class="wiring-note" data-i18n="wiring_footer_note">
+                Dây nguồn (5V/3.3V/GND) cấp qua mạch sạc Type-C 5V 2A. Cắm cáp nạp vào cổng Type-C trên ESP32-C3 Super Mini.
+              </p>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-open-full-svg-wiring" data-i18n="btn_view_full_svg">Xem sơ đồ mạch chi tiết (SVG)</button>
+            </div>
+          </div>
+        </div>
+
       </section>
 
       <!-- ====================================================================
-           TAB VIEW 2: SẢN PHẨM & BÁO GIÁ (CATALOG)
+           TAB VIEW 2: SẢN PHẨM (PAGE 2 MOCKUP - MỖI SẢN PHẨM 1 THẺ)
            ==================================================================== -->
       <section id="view-products" class="main-view-panel">
-        
-        <div class="catalog-header">
-          <div class="catalog-header-badge-row">
-            <div class="catalog-logo-badge">
-              <img src="assets/ndz-logo.jpg" alt="NDZ Logo" class="catalog-logo-img">
-            </div>
-            <span class="catalog-brand-label" data-i18n="catalog_badge">HỆ SINH THÁI IOT CHÍNH HÃNG NDZ</span>
-          </div>
-          <h2 data-i18n="catalog_title">Hệ Sinh Thái Sản Phẩm NDZ HUB</h2>
-          <p data-i18n="catalog_subtitle">Khám phá trọn bộ <b>Thiết bị hoàn thiện</b> sẵn sàng chạy và <b>Vỏ nhựa in 3D</b> chất lượng cao.</p>
-        </div>
-
-        <!-- Category Filter Pills (Phong cách Cute Đen Trắng Cam) -->
-        <div class="product-category-filters">
-          <button type="button" class="cat-filter-btn active" data-filter="complete" data-i18n="filter_complete">
-            <span class="cat-icon">🤖</span> Sản Phẩm Hoàn Thiện (5)
-          </button>
-          <button type="button" class="cat-filter-btn" data-filter="case" data-i18n="filter_case">
-            <span class="cat-icon">🧱</span> Vỏ Nhựa In 3D (5)
-          </button>
-        </div>
-
-        <!-- =================== NHÓM 2: SẢN PHẨM HOÀN THIỆN =================== -->
-        <div class="catalog-section" data-category-section="complete">
-          <div class="catalog-section-header">
-            <div class="catalog-section-title" data-i18n="sec_complete_title">
-              <span>🤖</span> Sản Phẩm Hoàn Thiện (Cắm Nguồn Là Chạy)
-            </div>
-            <span class="catalog-section-badge badge-device-sec" data-i18n="sec_complete_badge">Full Kit Lắp Sẵn</span>
-          </div>
-
-          <div class="products-grid">
-            <!-- Complete Card 1 -->
-            <div class="product-card" data-category="complete">
-              <div class="product-card-top">
-                <div class="product-cat-tag tag-device" data-i18n="tag_complete">🤖 Sản Phẩm Hoàn Thiện</div>
-                <span class="product-chip-badge" data-i18n="n1_chip_badge">ESP32 · Sẵn Hàng</span>
-                <h3 data-i18n="n1_title">ROBOT BÁNH XÍCH N1</h3>
-                <div class="price-row">
-                  <span class="price" style="font-size: 1.3rem; color: #2563eb;" data-i18n="n1_price">Full Box 100%</span>
-                  <span class="price-note" data-i18n="n1_price_note">/ Đầy đủ linh kiện & pin</span>
-                </div>
-                <ul class="product-specs-list">
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="n1_spec1">Lắp sẵn 100%: Khung gầm, cụm xích tải cao su, 2 động cơ giảm tốc.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="n1_spec2">Mạch vi điều khiển nạp sẵn Firmware NDZ chính thức, kích hoạt sẵn.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="n1_spec3">Kèm khối pin sạc dung lượng cao + cáp Type-C, mở hộp là chạy.</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="product-card-actions">
-                <button type="button" class="btn btn-order-action btn-order-device" data-product-name="Robot Bánh Xích N1 (Bản Hoàn Thiện 100%)" data-i18n="btn_order_device">
-                  💬 Tư Vấn & Mua Hàng (Zalo)
-                </button>
-              </div>
-            </div>
-
-            <!-- Complete Card 2 -->
-            <div class="product-card" data-category="complete">
-              <div class="product-card-thumb" title="Bấm vào để xem ảnh phóng to">
-                <img src="assets/robot-t1.jpg" alt="Robot Bánh Xích T1" class="product-thumb-img pos-robot">
-                <span class="thumb-badge" data-i18n="t1_thumb_badge">Ảnh thực tế Robot T1 🔍</span>
-              </div>
-              <div class="product-card-top">
-                <div class="product-cat-tag tag-device" data-i18n="tag_complete">🤖 Sản Phẩm Hoàn Thiện</div>
-                <span class="product-chip-badge" data-i18n="t1_chip_badge">ESP32 · Bản Pro</span>
-                <h3 data-i18n="t1_title">ROBOT BÁNH XÍCH T1</h3>
-                <div class="price-row">
-                  <span class="price" style="font-size: 1.3rem; color: #2563eb;" data-i18n="t1_price">Bản Pro Tải Nặng</span>
-                  <span class="price-note" data-i18n="t1_price_note">/ Cảm biến & Camera</span>
-                </div>
-                <ul class="product-specs-list">
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="t1_spec1">Khung xe bánh xích hạng nặng hợp kim gia cố chịu tải lớn.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="t1_spec2">Trang bị cụm quét chướng ngại vật & ngàm gắn camera FPV.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="t1_spec3">Mạch công suất tản nhiệt nhôm, nạp sẵn FW cân bằng lực kéo.</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="product-card-actions">
-                <button type="button" class="btn btn-primary btn-select-product" data-product-id="robot-t1" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #ea580c, #f97316); border: 2px solid #c2410c; color: #fff; font-weight: 700; margin-bottom: 8px;">
-                  <span data-i18n="btn_flash_robot_t1">⚡ Nạp Firmware Robot T1 (ESP32-S3)</span>
-                </button>
-                <button type="button" class="btn btn-order-action btn-order-device" data-product-name="Robot Bánh Xích T1 (Bản Pro Vượt Địa Hình)" data-i18n="btn_order_device">
-                  💬 Tư Vấn & Mua Hàng (Zalo)
-                </button>
-              </div>
-            </div>
-
-            <!-- Complete Card 3: COMBO CẢ BỘ -->
-            <div class="product-card" data-category="complete" data-is-hub="true">
-              <div class="product-card-thumb" title="Bấm vào để xem ảnh phóng to">
-                <img src="assets/hub-screen-1.jpg" alt="Combo Hub Màn Hình + Đế Phím Cơ" class="product-thumb-img pos-hub">
-                <span class="thumb-badge" data-i18n="hub_combo_thumb_badge">Ảnh trọn bộ để bàn 🔍</span>
-              </div>
-              <div class="product-card-top">
-                <div class="product-cat-tag tag-device" data-i18n="tag_complete">🤖 Sản Phẩm Hoàn Thiện</div>
-                <span class="product-chip-badge" data-i18n="hub_combo_chip">ESP32-S3 · Combo Cả Bộ</span>
-                <h3 data-i18n="hub_combo_title">COMBO HUB MÀN HÌNH + ĐẾ PHÍM CƠ</h3>
-                <div class="price-row">
-                  <span class="price" style="font-size: 1.3rem; color: #f59e0b;" data-i18n="hub_combo_price">1.400.000 đ</span>
-                  <span class="price-note" data-i18n="hub_combo_price_note">/ Trọn bộ cả 2 món (Tiết kiệm 100K)</span>
-                </div>
-                <ul class="product-specs-list">
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="hub_combo_spec1">Trọn gói Màn hình 2.8" cảm ứng + Đế dock phím cơ macro 3 switch + Núm xoay.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="hub_combo_spec2">Núm xoay vô cực kim loại chỉnh âm lượng mượt mà, LED RGB gầm phát sáng đổi màu.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="hub_combo_spec3">Nạp sẵn hệ điều hành NDZ Touch OS, cắm cáp Type-C là dùng ngay.</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="product-card-actions">
-                <button type="button" class="btn btn-view-hub-specs btn-open-hub-details" data-i18n="btn_view_hub_details">
-                  🔍 Xem Bảng Mô Tả & Hình Ảnh
-                </button>
-                <button type="button" class="btn btn-primary btn-order-action btn-order-device" data-product-name="Combo Trọn Bộ Hub Màn Hình + Đế Phím Cơ (1.400.000 đ)" data-i18n="btn_order_device">
-                  💬 Tư Vấn & Mua Hàng (Zalo)
-                </button>
-              </div>
-            </div>
-
-            <!-- Complete Card 4: MÀN HÌNH LẺ -->
-            <div class="product-card" data-category="complete" data-is-hub="true">
-              <div class="product-card-thumb" title="Bấm vào để xem ảnh phóng to">
-                <img src="assets/hub-screen-standalone.jpg" alt="Hub Màn Hình Cảm Ứng (Màn Hình Lẻ)" class="product-thumb-img pos-hub">
-                <span class="thumb-badge" data-i18n="hub_screen_only_thumb_badge">Ảnh màn hình lẻ để bàn 🔍</span>
-              </div>
-              <div class="product-card-top">
-                <div class="product-cat-tag tag-device" data-i18n="tag_complete">🤖 Sản Phẩm Hoàn Thiện</div>
-                <span class="product-chip-badge" data-i18n="hub_screen_only_chip">ESP32-S3 · Màn Hình Lẻ</span>
-                <h3 data-i18n="hub_screen_only_title">HUB MÀN HÌNH CẢM ỨNG (MÀN HÌNH LẺ)</h3>
-                <div class="price-row">
-                  <span class="price" style="font-size: 1.3rem; color: #2563eb;" data-i18n="hub_screen_only_price">1.000.000 đ</span>
-                  <span class="price-note" data-i18n="hub_screen_only_price_note">/ Chỉ Màn hình + Vỏ hoàn thiện</span>
-                </div>
-                <ul class="product-specs-list">
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="hub_screen_only_spec1">Màn hình màu cảm ứng 2.8" đa điểm sắc nét, kèm loa ngoài và mic thu âm.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="hub_screen_only_spec2">Vỏ bảo vệ in 3D công thái học viền cam đen, chân cao su chống trượt trên bàn.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="hub_screen_only_spec3">Cổng Type-C cấp nguồn độc lập, chạy đầy đủ 12 ứng dụng và trợ lý Xiaozhi AI.</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="product-card-actions">
-                <button type="button" class="btn btn-primary btn-select-product" data-product-id="hub-touch" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #2563eb, #3b82f6); border: 2px solid #1d4ed8; color: #fff; font-weight: 700;">
-                  <span data-i18n="btn_flash_screen">⚡ Nạp Firmware Màn Hình (ESP32-S3)</span>
-                </button>
-                <button type="button" class="btn btn-view-hub-specs btn-open-hub-details" data-i18n="btn_view_hub_details">
-                  🔍 Xem Bảng Mô Tả & Hình Ảnh
-                </button>
-                <button type="button" class="btn btn-order-action btn-order-device" data-product-name="Hub Màn Hình Cảm Ứng (Bản Màn Hình Lẻ - 1.000.000 đ)" data-i18n="btn_order_device">
-                  💬 Tư Vấn & Mua Hàng (Zalo)
-                </button>
-              </div>
-            </div>
-
-            <!-- Complete Card 5: ĐẾ DOCK LẺ -->
-            <div class="product-card" data-category="complete" data-is-hub="true">
-              <div class="product-card-thumb" title="Bấm vào để xem ảnh phóng to">
-                <img src="assets/hub-screen-2.jpg" alt="Đế Dock Phím Cơ Macro (Đế Lẻ)" class="product-thumb-img pos-hub">
-                <span class="thumb-badge" data-i18n="hub_dock_only_thumb_badge">Cận cảnh dock phím cơ 🔍</span>
-              </div>
-              <div class="product-card-top">
-                <div class="product-cat-tag tag-device" data-i18n="tag_complete">🤖 Sản Phẩm Hoàn Thiện</div>
-                <span class="product-chip-badge" data-i18n="hub_dock_only_chip">Phím Cơ · Núm Xoay RGB</span>
-                <h3 data-i18n="hub_dock_only_title">ĐẾ DOCK PHÍM CƠ MACRO (ĐẾ LẺ)</h3>
-                <div class="price-row">
-                  <span class="price" style="font-size: 1.3rem; color: #059669;" data-i18n="hub_dock_only_price">500.000 đ</span>
-                  <span class="price-note" data-i18n="hub_dock_only_price_note">/ Đế dock phím cơ + LED RGB</span>
-                </div>
-                <ul class="product-specs-list">
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="hub_dock_only_spec1">Đế dock 3 phím cơ switch cao cấp gõ nảy, kèm núm xoay kim loại đa năng.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="hub_dock_only_spec2">Dải đèn LED RGB phát sáng gầm bàn đổi màu theo hiệu ứng hiện đại.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="hub_dock_only_spec3">Rãnh ngàm thiết kế vừa khít để cắm nâng giữ màn hình Hub 2.8" góc nghiêng chuẩn.</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="product-card-actions">
-                <button type="button" class="btn btn-primary btn-select-product" data-product-id="dock-macro" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #059669, #10b981); border: 2px solid #047857; color: #fff; font-weight: 700;">
-                  <span data-i18n="btn_flash_dock">⚡ Nạp Firmware Cho Đế Này (ESP32-C3)</span>
-                </button>
-                <button type="button" class="btn btn-view-hub-specs btn-open-hub-details" data-i18n="btn_view_hub_details">
-                  🔍 Xem Bảng Mô Tả & Hình Ảnh
-                </button>
-                <button type="button" class="btn btn-order-action btn-order-device" data-product-name="Đế Dock Phím Cơ Macro (Bản Đế Lẻ - 500.000 đ)" data-i18n="btn_order_device">
-                  💬 Tư Vấn & Mua Hàng (Zalo)
-                </button>
-              </div>
-            </div>
+        <div class="page-head-row">
+          <div>
+            <h1 class="page-title" data-i18n="products_title_clean">Sản phẩm</h1>
+            <p class="page-subtitle" data-i18n="products_sub_clean">Mỗi sản phẩm một thẻ. Phiên bản (nguyên bộ hay chỉ vỏ in 3D) chọn trong trang chi tiết.</p>
           </div>
         </div>
 
-        <!-- =================== NHÓM 3: VỎ NHỰA IN 3D =================== -->
-        <div class="catalog-section" data-category-section="case">
-          <div class="catalog-section-header">
-            <div class="catalog-section-title" data-i18n="sec_case_title">
-              <span>🧱</span> Vỏ Nhựa In 3D (Dành Cho Anh Em DIY & Sửa Chữa)
+        <div class="filter-pills-row">
+          <button type="button" class="cat-filter-btn active" data-filter="all" data-i18n="filter_all">Tất cả</button>
+          <button type="button" class="cat-filter-btn" data-filter="robot" data-i18n="filter_robot">Robot</button>
+          <button type="button" class="cat-filter-btn" data-filter="hub" data-i18n="filter_hub">Hub &amp; phím cơ</button>
+        </div>
+
+        <div class="products-grid-clean">
+          <!-- Card 1: Hub màn hình 2.8" -->
+          <div class="product-card-clean" data-category="hub">
+            <div class="pcard-head">
+              <h3 data-i18n="p_hub_title">Hub màn hình 2.8"</h3>
+              <p data-i18n="p_hub_sub">Màn hình lẻ, đế lẻ hoặc combo. Có bản chỉ vỏ.</p>
             </div>
-            <span class="catalog-section-badge badge-case-sec" data-i18n="sec_case_badge">In 3D / File STL</span>
+            <div class="pcard-img-box product-card-thumb" data-open-hub="true" title="Bấm xem chi tiết">
+              <img src="assets/hub-screen-1.jpg" alt="Hub màn hình 2.8 inch">
+            </div>
+            <div class="pcard-price" data-i18n="p_hub_price">Từ 1.000.000 đ</div>
+            <div class="pcard-actions">
+              <button type="button" class="btn btn-secondary btn-open-hub-details" data-i18n="btn_details">Chi tiết</button>
+              <button type="button" class="btn btn-primary btn-order-action" data-product-name="Hub màn hình 2.8 inch (Combo / Lẻ / Vỏ 3D)" data-i18n="btn_buy_zalo">Mua qua Zalo</button>
+            </div>
           </div>
 
-          <div class="products-grid">
-            <!-- Case Card 1 -->
-            <div class="product-card" data-category="case">
-              <div class="product-card-top">
-                <div class="product-cat-tag tag-case" data-i18n="tag_case">🧱 Vỏ Nhựa In 3D</div>
-                <span class="product-chip-badge">PLA+ / PETG</span>
-                <h3 data-i18n="n1_case_title">VỎ NHỰA ROBOT N1</h3>
-                <div class="price-row">
-                  <span class="price" style="font-size: 1.3rem; color: #9333ea;" data-i18n="n1_case_price">Đặt In / File STL</span>
-                  <span class="price-note" data-i18n="n1_case_price_note">/ Nhiều tùy chọn màu</span>
-                </div>
-                <ul class="product-specs-list">
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="n1_case_spec1">Trọn bộ chi tiết: Khung thân, ngàm motor, bánh gai xích & nắp chụp.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="n1_case_spec2">In công nghệ FDM độ phân giải cao 0.16mm, infill dày dặn chống gãy.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="n1_case_spec3">Chuẩn xác từng lỗ ốc M3, khớp khít hoàn hảo bo mạch ESP32.</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="product-card-actions">
-                <button type="button" class="btn btn-order-action btn-order-case" data-product-name="Bộ Vỏ Nhựa In 3D - Robot N1" data-i18n="btn_order_case">
-                  📦 Đặt In Nhựa / Tải File STL
-                </button>
-              </div>
+          <!-- Card 2: Robot bánh xích N1 -->
+          <div class="product-card-clean" data-category="robot">
+            <div class="pcard-head">
+              <h3 data-i18n="p_n1_title">Robot bánh xích N1</h3>
+              <p data-i18n="p_n1_sub">Lắp sẵn, mở hộp là chạy. Có bản chỉ vỏ.</p>
             </div>
-
-            <!-- Case Card 2 -->
-            <div class="product-card" data-category="case">
-              <div class="product-card-thumb" title="Bấm vào để xem ảnh phóng to">
-                <img src="assets/robot-t1.jpg" alt="Vỏ Nhựa Robot T1" class="product-thumb-img pos-robot">
-                <span class="thumb-badge" data-i18n="t1_case_thumb_badge">Ảnh khung vỏ Robot T1 🔍</span>
-              </div>
-              <div class="product-card-top">
-                <div class="product-cat-tag tag-case" data-i18n="tag_case">🧱 Vỏ Nhựa In 3D</div>
-                <span class="product-chip-badge">PETG / ABS Chịu Lực</span>
-                <h3 data-i18n="t1_case_title">VỎ NHỰA ROBOT T1</h3>
-                <div class="price-row">
-                  <span class="price" style="font-size: 1.3rem; color: #9333ea;" data-i18n="t1_case_price">Đặt In / File STL</span>
-                  <span class="price-note" data-i18n="t1_case_price_note">/ Chống va đập</span>
-                </div>
-                <ul class="product-specs-list">
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="t1_case_spec1">Khung xe chịu lực cấu trúc tổ ong, chống biến dạng khi leo trèo.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="t1_case_spec2">Có sẵn khe luồn dây cáp nguồn và ngàm kẹp cảm biến khoảng cách.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="t1_case_spec3">Cung cấp file 3D STL gốc hoặc nhận in thành phẩm giao tận nhà.</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="product-card-actions">
-                <button type="button" class="btn btn-order-action btn-order-case" data-product-name="Bộ Vỏ Nhựa In 3D - Robot T1" data-i18n="btn_order_case">
-                  📦 Đặt In Nhựa / Tải File STL
-                </button>
-              </div>
+            <div class="pcard-img-box">
+              <img src="assets/ndz-logo.jpg" alt="Robot bánh xích N1" style="object-fit: contain; padding: 24px; background: #1c212e;">
             </div>
-
-            <!-- Case Card 3: COMBO CẢ BỘ VỎ HUB -->
-            <div class="product-card" data-category="case" data-is-hub="true">
-              <div class="product-card-thumb" title="Bấm vào để xem ảnh phóng to">
-                <img src="assets/hub-screen-1.jpg" alt="Combo Vỏ Hub Màn Hình + Đế Phím Cơ" class="product-thumb-img pos-hub">
-                <span class="thumb-badge" data-i18n="hub_case_combo_thumb_badge">Trọn bộ vỏ màn hình & đế 🔍</span>
-              </div>
-              <div class="product-card-top">
-                <div class="product-cat-tag tag-case" data-i18n="tag_case">🧱 Vỏ Nhựa In 3D</div>
-                <span class="product-chip-badge" data-i18n="hub_case_combo_chip">PLA+ / PETG · Trọn Bộ Vỏ</span>
-                <h3 data-i18n="hub_case_combo_title">COMBO VỎ HUB + ĐẾ PHÍM CƠ</h3>
-                <div class="price-row">
-                  <span class="price" style="font-size: 1.3rem; color: #9333ea;" data-i18n="hub_case_combo_price">150.000 đ</span>
-                  <span class="price-note" data-i18n="hub_case_combo_price_note">/ Trọn bộ cả 2 món (Vỏ Màn Hình + Vỏ Đế)</span>
-                </div>
-                <ul class="product-specs-list">
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="hub_case_combo_spec1">Trọn bộ vỏ màn hình 2.8" góc nghiêng công thái học + Vỏ đế dock 3 phím macro & núm xoay.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="hub_case_combo_spec2">Khoét chuẩn cổng sạc Type-C, khe cắm cáp kết nối gầm và vị trí tản nhiệt bo mạch tối ưu.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="hub_case_combo_spec3">In công nghệ 3D FDM sắc nét, màu sắc tùy chọn (Cam Đen / Full Đen / Trắng Cam).</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="product-card-actions">
-                <button type="button" class="btn btn-view-hub-specs btn-open-hub-details" data-i18n="btn_view_hub_details">
-                  🔍 Xem Bảng Mô Tả & Hình Ảnh
-                </button>
-                <button type="button" class="btn btn-primary btn-order-action btn-order-case" data-product-name="Combo Trọn Bộ Vỏ Hub + Đế Phím Cơ (150.000 đ)" data-i18n="btn_order_case">
-                  📦 Đặt In Cả Bộ Vỏ (150.000 đ)
-                </button>
-              </div>
+            <div class="pcard-price" data-i18n="p_contact_price">Liên hệ</div>
+            <div class="pcard-actions">
+              <button type="button" class="btn btn-secondary btn-open-product-detail" data-detail-id="n1" data-i18n="btn_details">Chi tiết</button>
+              <button type="button" class="btn btn-primary btn-order-action" data-product-name="Robot Bánh Xích N1 (Full Kit / Vỏ 3D)" data-i18n="btn_buy_zalo">Mua qua Zalo</button>
             </div>
+          </div>
 
-            <!-- Case Card 4: VỎ MÀN HÌNH LẺ -->
-            <div class="product-card" data-category="case" data-is-hub="true">
-              <div class="product-card-thumb" title="Bấm vào để xem ảnh phóng to">
-                <img src="assets/hub-screen-standalone.jpg" alt="Vỏ Màn Hình Cảm Ứng Lẻ" class="product-thumb-img pos-hub">
-                <span class="thumb-badge" data-i18n="hub_case_screen_thumb_badge">Vỏ màn hình độc lập 🔍</span>
-              </div>
-              <div class="product-card-top">
-                <div class="product-cat-tag tag-case" data-i18n="tag_case">🧱 Vỏ Nhựa In 3D</div>
-                <span class="product-chip-badge" data-i18n="hub_case_screen_chip">PLA+ · Vỏ Màn Hình Lẻ</span>
-                <h3 data-i18n="hub_case_screen_title">VỎ MÀN HÌNH CẢM ỨNG (VỎ LẺ)</h3>
-                <div class="price-row">
-                  <span class="price" style="font-size: 1.3rem; color: #9333ea;" data-i18n="hub_case_screen_price">100.000 đ</span>
-                  <span class="price-note" data-i18n="hub_case_screen_price_note">/ Chỉ vỏ màn hình (Không kèm vỏ đế)</span>
-                </div>
-                <ul class="product-specs-list">
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="hub_case_screen_spec1">Vỏ bảo vệ màn hình 2.8 inch cảm ứng viền cam đen thể thao, ôm khít bo mạch ESP32-S3.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="hub_case_screen_spec2">Có sẵn ngàm gắn loa mini bên trong và khe cắm cáp sạc Type-C bên hông.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="hub_case_screen_spec3">Thiết kế ngàm bấm chuẩn xác, tháo lắp thay thế linh kiện cực kỳ tiện lợi.</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="product-card-actions">
-                <button type="button" class="btn btn-view-hub-specs btn-open-hub-details" data-i18n="btn_view_hub_details">
-                  🔍 Xem Bảng Mô Tả & Hình Ảnh
-                </button>
-                <button type="button" class="btn btn-order-action btn-order-case" data-product-name="Vỏ Màn Hình Cảm Ứng Lẻ (100.000 đ)" data-i18n="btn_order_case">
-                  📦 Đặt In Vỏ Màn Hình (100.000 đ)
-                </button>
-              </div>
+          <!-- Card 3: Robot bánh xích T1 -->
+          <div class="product-card-clean" data-category="robot">
+            <div class="pcard-head">
+              <h3 data-i18n="p_t1_title">Robot bánh xích T1</h3>
+              <p data-i18n="p_t1_sub">Bản Pro, tải nặng, gắn camera. Có bản chỉ vỏ.</p>
             </div>
-
-            <!-- Case Card 5: VỎ ĐẾ DOCK LẺ -->
-            <div class="product-card" data-category="case" data-is-hub="true">
-              <div class="product-card-thumb" title="Bấm vào để xem ảnh phóng to">
-                <img src="assets/hub-screen-2.jpg" alt="Vỏ Đế Dock Phím Cơ Lẻ" class="product-thumb-img pos-hub">
-                <span class="thumb-badge" data-i18n="hub_case_dock_thumb_badge">Vỏ dock bàn phím macro 🔍</span>
-              </div>
-              <div class="product-card-top">
-                <div class="product-cat-tag tag-case" data-i18n="tag_case">🧱 Vỏ Nhựa In 3D</div>
-                <span class="product-chip-badge" data-i18n="hub_case_dock_chip">PLA+ · Vỏ Đế Lẻ</span>
-                <h3 data-i18n="hub_case_dock_title">VỎ ĐẾ DOCK PHÍM CƠ (VỎ ĐẾ LẺ)</h3>
-                <div class="price-row">
-                  <span class="price" style="font-size: 1.3rem; color: #9333ea;" data-i18n="hub_case_dock_price">50.000 đ</span>
-                  <span class="price-note" data-i18n="hub_case_dock_price_note">/ Chỉ vỏ đế (Không kèm vỏ màn hình)</span>
-                </div>
-                <ul class="product-specs-list">
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="hub_case_dock_spec1">Vỏ đế dock thiết kế chứa 3 switch phím cơ chuẩn Cherry/Gateron và 1 núm xoay vô cực.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="hub_case_dock_spec2">Khoang dẫn sáng bên dưới giúp hiệu ứng dải LED RGB gầm lan tỏa rực rỡ.</span>
-                  </li>
-                  <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span data-i18n="hub_case_dock_spec3">Chân đế bám đầm chắc trên bàn làm việc, có ngàm kết nối khớp với vỏ màn hình.</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="product-card-actions">
-                <button type="button" class="btn btn-view-hub-specs btn-open-hub-details" data-i18n="btn_view_hub_details">
-                  🔍 Xem Bảng Mô Tả & Hình Ảnh
-                </button>
-                <button type="button" class="btn btn-order-action btn-order-case" data-product-name="Vỏ Đế Dock Phím Cơ Lẻ (50.000 đ)" data-i18n="btn_order_case">
-                  📦 Đặt In Vỏ Đế (50.000 đ)
-                </button>
-              </div>
+            <div class="pcard-img-box product-card-thumb" title="Bấm xem ảnh">
+              <img src="assets/robot-t1.jpg" alt="Robot bánh xích T1">
+            </div>
+            <div class="pcard-price" data-i18n="p_contact_price">Liên hệ</div>
+            <div class="pcard-actions">
+              <button type="button" class="btn btn-secondary btn-open-product-detail" data-detail-id="t1" data-i18n="btn_details">Chi tiết</button>
+              <button type="button" class="btn btn-primary btn-order-action" data-product-name="Robot Bánh Xích T1 (Bản Pro / Vỏ 3D)" data-i18n="btn_buy_zalo">Mua qua Zalo</button>
             </div>
           </div>
         </div>
-
-        <!-- Trust & Support Info Banner -->
-        <div class="trust-banner">
-          <div class="trust-item">
-            <div class="trust-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            </div>
-            <div class="trust-text">
-              <h4 data-i18n="trust1_title">Bản Quyền Theo MAC</h4>
-              <p data-i18n="trust1_desc">Mỗi key gắn chặt với chip phần cứng của bạn, an toàn tuyệt đối và vĩnh viễn.</p>
-            </div>
-          </div>
-
-          <div class="trust-item">
-            <div class="trust-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
-            </div>
-            <div class="trust-text">
-              <h4 data-i18n="trust2_title">Cập Nhật Trực Tuyến</h4>
-              <p data-i18n="trust2_desc">Dễ dàng nạp các bản cập nhật mới nhất từ NDZ HUB chỉ với 1 cú click chuột.</p>
-            </div>
-          </div>
-
-          <div class="trust-item">
-            <div class="trust-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-            </div>
-            <div class="trust-text">
-              <h4 data-i18n="trust3_title">Hỗ Trợ Kỹ Thuật Zalo</h4>
-              <p data-i18n="trust3_desc">Hỗ trợ cấu hình từ xa qua Ultraview/AnyDesk khi gặp khó khăn phần cứng.</p>
-            </div>
-          </div>
-        </div>
-
       </section>
 
       <!-- ====================================================================
-           TAB VIEW 3: SERIAL MONITOR FULL VIEW
+           TAB VIEW 3: HƯỚNG DẪN (CHI TIẾT NẠP FW + SERIAL MONITOR)
            ==================================================================== -->
       <section id="view-monitor" class="main-view-panel">
-        <div class="monitor-view-card">
-          <div class="monitor-toolbar">
-            <div class="monitor-toolbar-left">
-              <button type="button" id="btn-monitor-toggle" class="btn btn-primary" style="width: auto; padding: 8px 16px;" disabled data-i18n="btn_monitor_start">
-                Bắt đầu đọc Serial
-              </button>
-              <button type="button" id="btn-monitor-clear" class="btn btn-outline" style="width: auto; padding: 8px 16px;" data-i18n="btn_monitor_clear">
-                Xóa màn hình
-              </button>
-              <select id="select-monitor-baud" class="form-select" style="width: auto; padding: 8px 12px; font-size: 0.85rem;">
-                <option value="115200" selected>115200 baud</option>
-                <option value="9600">9600 baud</option>
-                <option value="74880">74880 baud (ESP Boot)</option>
-                <option value="921600">921600 baud</option>
-              </select>
+        <div class="page-head-row">
+          <div>
+            <h1 class="page-title" data-i18n="tools_title">Hướng dẫn</h1>
+            <p class="page-subtitle" data-i18n="tools_sub">Các bước chuẩn bị cáp, vào chế độ nạp và kiểm tra mạch qua Serial Monitor.</p>
+          </div>
+          <div class="sub-mode-pills">
+            <button type="button" class="pill-btn active" id="btn-guide-steps-tab" data-i18n="pill_guide_steps">Hướng dẫn nạp</button>
+            <button type="button" class="pill-btn" id="btn-guide-t1-wiring-tab" data-i18n="pill_t1_wiring">Sơ đồ dây Robot T1</button>
+            <button type="button" class="pill-btn" id="btn-guide-monitor-tab" data-i18n="pill_serial_monitor">Serial Monitor</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-jump-diy-flash" data-i18n="btn_open_diy_flash">Nạp file .BIN (DIY)</button>
+          </div>
+        </div>
+
+        <!-- PANEL 1: HƯỚNG DẪN CHI TIẾT -->
+        <div id="guide-steps-panel">
+          <div class="guide-steps-grid">
+            <div class="guide-step-card">
+              <div class="guide-step-num">01</div>
+              <h3 data-i18n="gstep1_title">Chuẩn bị trình duyệt &amp; cáp USB</h3>
+              <p data-i18n="gstep1_desc">Mở trang web bằng <b>Google Chrome</b>, <b>Microsoft Edge</b> hoặc <b>Cốc Cốc</b> trên máy tính (Web Serial API không chạy trên điện thoại). Dùng <b>cáp truyền dữ liệu</b> có đủ dây D+/D-, tránh dùng cáp chỉ sạc.</p>
             </div>
-            <div style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="monitor_sub_desc">
-              Đọc dữ liệu debug thời gian thực từ chip ESP32
+
+            <div class="guide-step-card">
+              <div class="guide-step-num">02</div>
+              <h3 data-i18n="gstep2_title">Kết nối cổng COM</h3>
+              <p data-i18n="gstep2_desc">Ở bước <b>1. Kết nối mạch</b>, chọn tốc độ <code>921600</code> (hoặc hạ xuống <code>115200</code> nếu cáp dài/nhiễu), bấm <b>Chọn cổng COM &amp; kết nối</b> rồi chọn đúng cổng của bo ESP32.</p>
+            </div>
+
+            <div class="guide-step-card">
+              <div class="guide-step-num">03</div>
+              <h3 data-i18n="gstep3_title">Mẹo vào Bootloader (BOOT + EN)</h3>
+              <p data-i18n="gstep3_desc">Nếu báo lỗi Timeout hoặc không nhận mạch: nhấn giữ nút <b>BOOT</b>, bấm nhả nút <b>EN (RST)</b>, sau đó thả nút <b>BOOT</b> rồi bấm kết nối lại. Với Đế phím cơ C3, cắm cáp vào cổng Type-C trên bo ESP32-C3.</p>
+            </div>
+
+            <div class="guide-step-card">
+              <div class="guide-step-num">04</div>
+              <h3 data-i18n="gstep4_title">Chọn đúng mạch &amp; bắt đầu nạp</h3>
+              <p data-i18n="gstep4_desc">Ở bước <b>2. Chọn sản phẩm</b>, bấm đúng bo mạch đang cầm trên tay (ví dụ Robot T1 dùng <b>ESP32-S3 N16R8</b>), tích đủ 2 ô xác nhận ở bước 3 và bấm <b>Bắt đầu nạp firmware</b>.</p>
             </div>
           </div>
 
-          <div class="monitor-screen" id="monitor-screen" data-i18n="monitor_screen_init">
+          <div class="guide-t1-banner">
+            <div>
+              <strong data-i18n="g_t1_banner_title">Lắp ráp phần cứng Robot bánh xích T1 (v1.6.23)</strong>
+              <span data-i18n="g_t1_banner_sub">Xem sơ đồ đi dây và bảng chân GPIO đầy đủ cho OLED, INMP441, MAX98357A, DRV8833, VL53L0X và bo Bluetooth.</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-open-t1-wiring-inline" data-i18n="btn_view_t1_wiring">Xem sơ đồ dây Robot T1</button>
+          </div>
+        </div>
+
+        <!-- PANEL 2: SƠ ĐỒ DÂY LẮP RÁP ROBOT T1 -->
+        <div id="guide-t1-wiring-panel" hidden>
+          <div class="wiring-card">
+            <div class="t1-wiring-head">
+              <div>
+                <h2 data-i18n="t1_wiring_heading">Sơ đồ dây lắp ráp Robot T1 (ESP32-S3 N16R8 · v1.6.23)</h2>
+                <p data-i18n="t1_wiring_sub">Bấm vào ảnh để phóng to xem chi tiết từng chân. Lưu ý rút dây 5V của mạch sạc khi cắm USB nạp ESP32.</p>
+              </div>
+              <span class="t1-fw-badge">FW v1.6.23</span>
+            </div>
+
+            <!-- Ảnh sơ đồ đi dây thực tế (Bấm phóng to) -->
+            <div class="t1-photo-wiring-wrap" id="t1-photo-wiring-wrap" title="Bấm để phóng to sơ đồ đi dây Robot T1">
+              <img src="assets/so-do-di-day-robot-t1.jpg" alt="Sơ đồ đi dây lắp ráp Robot T1 ESP32-S3 N16R8" class="t1-photo-wiring-img">
+              <span class="t1-photo-zoom-hint">🔍 Bấm vào ảnh để xem phóng to</span>
+            </div>
+
+            <!-- Sơ đồ tóm tắt 3 cột + ghi chú an toàn -->
+            <div class="t1-schematic-grid">
+              <!-- CỘT TRÁI (4 MODULE) -->
+              <div class="t1-mod-col t1-col-left">
+                <div class="t1-mod-card mod-blue">
+                  <h4>OLED 0.96" / 128×64 (I2C0)</h4>
+                  <ul>
+                    <li>SDA → GPIO 41</li>
+                    <li>SCL → GPIO 42</li>
+                    <li>VCC → 3V3 · GND → GND</li>
+                  </ul>
+                  <span class="t1-wire-arm"></span>
+                </div>
+
+                <div class="t1-mod-card mod-green">
+                  <h4>Mic INMP441 (I2S)</h4>
+                  <ul>
+                    <li>WS → GPIO 4 · SCK → GPIO 5</li>
+                    <li>SD → GPIO 6</li>
+                    <li>VDD → 3V3 · GND, L/R → GND</li>
+                  </ul>
+                  <span class="t1-wire-arm"></span>
+                </div>
+
+                <div class="t1-mod-card mod-yellow">
+                  <h4>Loa MAX98357A (I2S)</h4>
+                  <ul>
+                    <li>DIN → GPIO 7 · BCLK → GPIO 15 · LRC → GPIO 16</li>
+                    <li>VIN → 5V · GND → GND</li>
+                    <li>GAIN, SD: để trống</li>
+                  </ul>
+                  <span class="t1-wire-arm"></span>
+                </div>
+
+                <div class="t1-mod-card mod-purple">
+                  <h4>ESP32 Bluetooth (bo phụ)</h4>
+                  <ul>
+                    <li>TX (GPIO 43) → GPIO 16 (RX2)</li>
+                    <li>RX (GPIO 44) ← GPIO 17 (TX2)</li>
+                    <li>GPIO 15 → GPIO 26 · GPIO 16 → GPIO 25</li>
+                    <li>GPIO 18 → GPIO 22 (DIN) · GND ↔ GND</li>
+                  </ul>
+                  <span class="t1-wire-arm"></span>
+                </div>
+              </div>
+
+              <!-- CỘT GIỮA (ESP32-S3) -->
+              <div class="t1-center-mcu">
+                <strong>ESP32-S3-N16R8</strong>
+                <span>Robot bánh xích T1</span>
+              </div>
+
+              <!-- CỘT PHẢI (3 MODULE) -->
+              <div class="t1-mod-col t1-col-right">
+                <div class="t1-mod-card mod-orange">
+                  <h4>Driver MX1616 / DRV8833 (2 động cơ)</h4>
+                  <ul>
+                    <li>IN1 → GPIO 2 · IN2 → GPIO 1 (Động cơ trái A)</li>
+                    <li>IN3 → GPIO 21 · IN4 → GPIO 8 (Động cơ phải B)</li>
+                    <li>5V, GND nối chung · (DRV8833 kéo EEP/SLP → 3V3)</li>
+                  </ul>
+                  <span class="t1-wire-arm"></span>
+                </div>
+
+                <div class="t1-mod-card mod-cyan">
+                  <h4>VL53L0X (I2C1)</h4>
+                  <ul>
+                    <li>SDA → GPIO 40 · SCL → GPIO 39</li>
+                    <li>VIN → 3V3 · GND → GND</li>
+                    <li>GPIO1, XSHUT: để trống</li>
+                  </ul>
+                  <span class="t1-wire-arm"></span>
+                </div>
+
+                <div class="t1-mod-card mod-pink">
+                  <h4>Nguồn Pin 3.7V, LED &amp; Ghi chú</h4>
+                  <ul>
+                    <li>Mạch sạc / tăng áp 5V → chân 5V &amp; GND</li>
+                    <li>Đo cực +/− của pin 3.7V trước khi hàn</li>
+                    <li>Rút dây 5V mạch sạc khi cắm USB nạp ESP32</li>
+                    <li>LED mắt: GPIO 10, 11 · Bo: 48 · BOOT: 0</li>
+                  </ul>
+                  <span class="t1-wire-arm"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: SERIAL MONITOR -->
+        <div id="guide-monitor-panel" hidden>
+          <div class="monitor-view-card">
+            <div class="monitor-toolbar">
+              <div class="monitor-toolbar-left">
+                <button type="button" id="btn-monitor-toggle" class="btn btn-primary" disabled data-i18n="btn_monitor_start">
+                  Bắt đầu đọc Serial
+                </button>
+                <button type="button" id="btn-monitor-clear" class="btn btn-secondary" data-i18n="btn_monitor_clear">
+                  Xóa màn hình
+                </button>
+                <select id="select-monitor-baud" class="form-select" style="width: auto;">
+                  <option value="115200" selected>115200 baud</option>
+                  <option value="9600">9600 baud</option>
+                  <option value="74880">74880 baud (ESP Boot)</option>
+                  <option value="921600">921600 baud</option>
+                </select>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-tools-activate-pro" data-i18n="btn_activate_short">🔑 Nhập mã PRO</button>
+              </div>
+              <div class="monitor-hint" data-i18n="monitor_sub_desc">
+                Đọc dữ liệu debug thời gian thực từ chip ESP32
+              </div>
+            </div>
+
+            <div class="monitor-screen" id="monitor-screen" data-i18n="monitor_screen_init">
 [Serial Monitor] Sẵn sàng. Vui lòng kết nối cổng COM ở tab 'Nạp Firmware' trước khi bắt đầu đọc log.
-          </div>
+            </div>
 
-          <div class="monitor-input-row">
-            <input type="text" id="input-monitor-send" class="form-control" placeholder="Nhập chuỗi lệnh AT hoặc ký tự gửi xuống ESP32..." data-i18n-placeholder="input_monitor_placeholder" disabled>
-            <button type="button" id="btn-monitor-send" class="btn btn-primary" style="width: 120px;" disabled data-i18n="btn_monitor_send">
-              Gửi (Send)
-            </button>
+            <div class="monitor-input-row">
+              <input type="text" id="input-monitor-send" class="form-control" placeholder="Nhập chuỗi lệnh AT hoặc ký tự gửi xuống ESP32..." data-i18n-placeholder="input_monitor_placeholder" disabled>
+              <button type="button" id="btn-monitor-send" class="btn btn-primary" style="width: 120px;" disabled data-i18n="btn_monitor_send">
+                Gửi
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- ====================================================================
-           TAB VIEW 4: HƯỚNG DẪN & CÀI ĐẶT DRIVER
+           TAB VIEW 4: HỖ TRỢ (PAGE 3 MOCKUP - DRIVER, ZALO & FAQ)
            ==================================================================== -->
       <section id="view-guide" class="main-view-panel">
-        
-        <div class="guide-grid">
-          
-          <div class="guide-card">
-            <h3>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-              <span data-i18n="guide1_title">1. Cài đặt Driver USB Serial</span>
-            </h3>
-            <p data-i18n="guide1_desc">Hầu hết bo mạch ESP32 giao tiếp với máy tính qua chip nạp UART **CH340** hoặc **CP2102**. Nếu bấm "Chọn Cổng COM" mà danh sách trống:</p>
-            <div class="driver-download-box">
-              <div class="driver-item">
-                <div>
-                  <b data-i18n="guide1_ch340_title">Driver CH340 / CH341 (Phổ biến nhất)</b>
-                  <div style="font-size: 0.8rem; color: var(--text-muted);" data-i18n="guide1_ch340_sub">Dành cho hầu hết các kit ESP32 giá rẻ, NodeMCU</div>
-                </div>
-                <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" target="_blank" rel="noopener" class="btn btn-outline" style="width: auto; padding: 6px 12px; font-size: 0.82rem;" data-i18n="btn_download_driver">Tải Driver</a>
-              </div>
-              <div class="driver-item">
-                <div>
-                  <b data-i18n="guide1_cp210_title">Driver Silicon Labs CP210x</b>
-                  <div style="font-size: 0.8rem; color: var(--text-muted);" data-i18n="guide1_cp210_sub">Dành cho ESP32 DevKit chính hãng, Doit</div>
-                </div>
-                <a href="https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers" target="_blank" rel="noopener" class="btn btn-outline" style="width: auto; padding: 6px 12px; font-size: 0.82rem;" data-i18n="btn_download_driver">Tải Driver</a>
-              </div>
-            </div>
+        <div class="page-head-row">
+          <div>
+            <h1 class="page-title" data-i18n="support_title">Hỗ trợ</h1>
+            <p class="page-subtitle" data-i18n="support_sub">Gom driver, hướng dẫn và liên hệ về một chỗ.</p>
           </div>
-
-          <div class="guide-card">
-            <h3>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
-              <span data-i18n="guide2_title">2. Mẹo Nhấn Nút BOOT & EN</span>
-            </h3>
-            <p data-i18n="guide2_desc">Một số bo mạch không có mạch tự động kích hoạt Download Mode (DTR/RTS). Khi gặp thông báo lỗi kết nối hoặc Timeout:</p>
-            <ol>
-              <li data-i18n="guide2_step1">Dùng ngón tay <b>nhấn và giữ nút BOOT</b> (hoặc IO0) trên bo mạch.</li>
-              <li data-i18n="guide2_step2">Nhấn nhanh rồi nhả nút <b>EN (hoặc RST)</b>.</li>
-              <li data-i18n="guide2_step3">Thả ngón tay khỏi nút <b>BOOT</b>.</li>
-              <li data-i18n="guide2_step4">Bấm lại nút <b>"Chọn Cổng COM & Kết Nối"</b> trên trang web.</li>
-            </ol>
-          </div>
-
-          <div class="guide-card">
-            <h3>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-              <span data-i18n="guide3_title">3. Lưu ý về Cáp USB</span>
-            </h3>
-            <p data-i18n="guide3_p1">Rất nhiều loại cáp điện thoại giá rẻ chỉ có 2 dây truyền điện (chỉ dùng sạc pin), <b>hoàn toàn không có 2 dây truyền dữ liệu (D+ và D-)</b>.</p>
-            <p data-i18n="guide3_p2">Vui lòng đảm bảo bạn sử dụng cáp dữ liệu (Data Cable) chất lượng tốt, cắm trực tiếp vào cổng USB sau máy tính (tránh cắm qua Hub nối dài giá rẻ).</p>
-          </div>
-
-          <div class="guide-card">
-            <h3>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-              <span data-i18n="guide4_title">4. Quy Trình Nạp & Các Bước Tích Xác Nhận</span>
-            </h3>
-            <p data-i18n="guide4_desc">Quy trình các bước nạp an toàn của NDZ HUB:</p>
-            <ol>
-              <li data-i18n="guide4_step1"><b>Cắm & Kết nối:</b> Cắm bo mạch ESP32 vào máy tính qua cáp dữ liệu và bấm <b>"Chọn Cổng COM & Kết Nối"</b>.</li>
-              <li data-i18n="guide4_step2"><b>Tích xác nhận 1:</b> Tích vào ô xác nhận đã cắm bo mạch chắc chắn vào máy tính.</li>
-              <li data-i18n="guide4_step3"><b>Tích xác nhận 2:</b> Chọn đúng sản phẩm (Robot N1, T1 hoặc Hub Cảm Ứng) và tích xác nhận đúng loại mạch bạn đang cầm trên tay.</li>
-              <li data-i18n="guide4_step4"><b>Bắt đầu nạp:</b> Khi hoàn tất đủ 2 tích xác nhận an toàn, nút <b>"Bắt Đầu Nạp Firmware"</b> sẽ sáng lên để bạn nạp miễn phí (1 lần cho mỗi máy tính, muốn nạp thêm liên hệ nhóm Zalo kích hoạt).</li>
-            </ol>
-          </div>
-
         </div>
 
+        <div class="support-cards-grid">
+          <div class="support-card">
+            <div>
+              <h3>Driver CH340 / CH341</h3>
+              <p data-i18n="support_ch340_desc">Cho đa số kit ESP32 giá rẻ, NodeMCU.</p>
+            </div>
+            <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-full" data-i18n="btn_download_driver_clean">Tải driver</a>
+          </div>
+
+          <div class="support-card">
+            <div>
+              <h3>Driver CP210x</h3>
+              <p data-i18n="support_cp210_desc">Cho ESP32 DevKit, DOIT.</p>
+            </div>
+            <a href="https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-full" data-i18n="btn_download_driver_clean">Tải driver</a>
+          </div>
+
+          <div class="support-card">
+            <div>
+              <h3 data-i18n="support_zalo_title">Nhóm Zalo</h3>
+              <p data-i18n="support_zalo_desc">Hỏi kỹ thuật, đặt hàng, xin thêm lượt nạp.</p>
+            </div>
+            <a href="https://zalo.me/g/6vrtqpuympv29wyque4x" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full" data-i18n="btn_join_zalo_clean">Vào nhóm Zalo</a>
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <h3 class="faq-title" data-i18n="faq_title">Câu hỏi thường gặp</h3>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary><span class="acc-arrow">▸</span> <span data-i18n="faq_q1">Không thấy cổng COM?</span></summary>
+              <p data-i18n="faq_a1">Hãy cài đặt Driver CH340/CH341 hoặc CP210x ở phía trên, sau đó rút cáp USB cắm lại và thử cổng USB khác trên máy tính.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary><span class="acc-arrow">▸</span> <span data-i18n="faq_q2">Lỗi Timeout khi kết nối?</span></summary>
+              <p data-i18n="faq_a2">Nhấn giữ nút <b>BOOT</b> trên bo mạch, nhấn nhả nút <b>EN (RST)</b>, sau đó thả nút <b>BOOT</b> rồi bấm lại <b>Chọn cổng COM &amp; kết nối</b>.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary><span class="acc-arrow">▸</span> <span data-i18n="faq_q3">Cáp sạc khác cáp dữ liệu thế nào?</span></summary>
+              <p data-i18n="faq_a3">Cáp sạc giá rẻ chỉ có 2 dây nguồn nên máy tính không thể nhận diện chip ESP32. Bạn cần dùng cáp truyền dữ liệu (có đủ 2 dây D+ và D-).</p>
+            </details>
+
+            <details class="faq-item">
+              <summary><span class="acc-arrow">▸</span> <span data-i18n="faq_q4">Nhập mã kích hoạt PRO ở đâu?</span></summary>
+              <div class="faq-a4-wrap">
+                <p data-i18n="faq_a4">Ở bước <b>3. Xác nhận &amp; nạp</b>, bấm nút <b>🔑 Nhập mã PRO</b> để kích hoạt nạp không giới hạn hoặc nạp thêm lượt.</p>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-faq-open-pro" style="margin-top: 8px;" data-i18n="btn_open_activate_short">Mở khung nhập mã PRO</button>
+              </div>
+            </details>
+          </div>
+        </div>
       </section>
 
     </div>
   </main>
 
+  <!-- Hidden legacy product meta nodes kept for safe JS references -->
+  <div id="product-meta" hidden>
+    <div id="product-meta-thumb"><img id="product-meta-img" src="assets/hub-screen-1.jpg" alt=""></div>
+    <div id="product-desc"></div>
+    <span id="product-chip-badge"></span>
+    <span id="product-price-badge"></span>
+  </div>
+
+  <!-- ========================================================================
+       MODALS (GIỮ NGUYÊN ĐẦY ĐỦ TÍNH NĂNG)
+       ======================================================================== -->
+
+  <!-- MODAL: THÔNG SỐ MẠCH ĐANG CHỌN (QUICK HARDWARE INFO) -->
+  <div class="modal-overlay" id="modal-board-info">
+    <div class="modal-box" style="max-width: 680px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="board-spec-title" style="margin: 0;">Bo Mạch Màn Hình 2.8" Cảm Ứng ESP32-S3</h3>
+          <div class="board-chip-pills-wrap" id="board-chip-pills-wrap" style="margin-top: 6px;"></div>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-board-info">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="board-modal-top">
+          <div class="board-img-col">
+            <a href="https://s.shopee.vn/1BNzJeZ9XY" target="_blank" rel="noopener noreferrer" class="board-image-wrapper" id="board-image-link">
+              <img src="assets/board-esp32s3-2.8.jpg" alt="Board preview" class="board-spec-img" id="board-spec-img">
+              <span class="board-img-overlay-badge" id="board-img-overlay-badge">🔍 Phóng to</span>
+            </a>
+            <div class="board-img-tabs" id="board-img-tabs" style="display: none;">
+              <button type="button" class="btn-img-tab active" id="btn-tab-diagram">📊 Sơ đồ đi dây</button>
+              <button type="button" class="btn-img-tab" id="btn-tab-realphoto">📷 Ảnh ESP32-C3</button>
+            </div>
+          </div>
+          <div class="board-modal-info">
+            <p class="board-spec-desc" id="board-spec-desc"></p>
+            <div class="board-features-grid" id="board-features-grid"></div>
+            <div class="board-guide-callout" id="board-guide-callout"></div>
+            <div style="margin-top: 10px;">
+              <a href="https://s.shopee.vn/1BNzJeZ9XY" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="board-shopee-pill-btn">🛒 Đặt mua bo mạch ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="board-hardware-links-wrap" id="board-hardware-links-wrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHI TIẾT ROBOT N1 / T1 (TỪ TAB SẢN PHẨM) -->
+  <div class="modal-overlay" id="modal-product-detail">
+    <div class="modal-box" style="max-width: 600px;">
+      <div class="modal-header">
+        <div>
+          <span class="pkg-tag" id="pdetail-tag">ESP32</span>
+          <h3 id="pdetail-title" style="margin: 4px 0 0;">Chi tiết sản phẩm</h3>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-product-detail">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="pdetail-desc" style="color: var(--text-secondary); margin-bottom: 14px;"></p>
+        <div class="pdetail-variants-grid" id="pdetail-variants-grid"></div>
+        <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" id="btn-pdetail-flash" style="display: none;">⚡ Nạp Firmware cho mạch này</button>
+          <a href="https://zalo.me/g/6vrtqpuympv29wyque4x" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="btn-pdetail-zalo">💬 Mua / Hỏi qua Zalo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: HƯỚNG DẪN DRIVER & XỬ LÝ LỖI -->
   <div class="modal-overlay" id="modal-driver">
     <div class="modal-box" style="max-width: 540px;">
       <div class="modal-header">
-        <h3 data-i18n="modal_driver_title">Hướng Dẫn Cài Driver & Kết Nối</h3>
+        <h3 data-i18n="modal_driver_title">Hướng Dẫn Cài Driver &amp; Kết Nối</h3>
         <button type="button" class="modal-close" id="btn-close-driver">&times;</button>
       </div>
       <div class="modal-body" style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">
@@ -1087,9 +764,9 @@
         <p data-i18n="modal_driver_p3">Nếu gặp lỗi <i>"Failed to connect to ESP32: Timed out waiting for packet header"</i>:</p>
         <ol style="padding-left: 20px;">
           <li data-i18n="guide2_step1">Nhấn và giữ nút <b>BOOT</b> trên bo mạch.</li>
-          <li data-i18n="guide2_step2">Nhấn rồi thả nút <b>EN (hoặc RST)</b>.</li>
+          <li data-i18n="guide2_step2">Nhấn nhanh rồi nhả nút <b>EN (hoặc RST)</b>.</li>
           <li data-i18n="guide2_step3">Thả nút <b>BOOT</b> ra.</li>
-          <li data-i18n="guide2_step4">Bấm lại nút <b>Chọn Cổng COM & Kết Nối</b> trên trang web.</li>
+          <li data-i18n="guide2_step4">Bấm lại nút <b>Chọn cổng COM &amp; kết nối</b> trên trang web.</li>
         </ol>
       </div>
     </div>
@@ -1100,30 +777,27 @@
     <div class="modal-box" style="max-width: 520px;">
       <div class="modal-header">
         <div>
-          <h3 id="order-product-title" data-i18n="modal_order_title">Tư Vấn & Đặt Hàng NDZ HUB</h3>
+          <h3 id="order-product-title" data-i18n="modal_order_title">Tư Vấn &amp; Đặt Hàng NDZ HUB</h3>
           <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;" data-i18n="modal_order_sub">Sản Phẩm Hoàn Thiện · Vỏ Nhựa In 3D · Hỗ Trợ Kỹ Thuật</p>
         </div>
         <button type="button" class="modal-close" id="btn-close-order">&times;</button>
       </div>
       <div class="modal-body" style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6;">
-        <div style="background: var(--bg-subtle); border: 2px solid var(--border); border-radius: var(--radius-md); padding: 16px; margin-bottom: 18px; box-shadow: 2px 2px 0 var(--border);">
-          <div style="font-weight: 800; color: var(--text-main); margin-bottom: 6px;" data-i18n="modal_order_contact_title">📞 Liên Hệ Đặt Hàng Trực Tiếp:</div>
+        <div class="modal-sub-panel">
+          <div style="font-weight: 700; color: var(--text-main); margin-bottom: 6px;" data-i18n="modal_order_contact_title">📞 Liên Hệ Đặt Hàng Trực Tiếp:</div>
           <p style="margin-bottom: 8px;" data-i18n="modal_order_contact_desc">Để đặt mua sản phẩm hoàn thiện, nhận file STL hoặc đặt in 3D theo màu yêu cầu, vui lòng liên hệ ngay đội ngũ NDZ:</p>
-          <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-weight: 600;">
-            <li data-i18n="modal_order_li1">💬 <b>Nhóm Zalo hỗ trợ:</b> Giải đáp kỹ thuật & báo giá nhanh nhất.</li>
+          <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 6px;">
+            <li data-i18n="modal_order_li1">💬 <b>Nhóm Zalo hỗ trợ:</b> Giải đáp kỹ thuật &amp; báo giá nhanh nhất.</li>
             <li data-i18n="modal_order_li2">🚀 <b>Giao hàng toàn quốc:</b> Nhận hàng kiểm tra chạy thử mới thanh toán.</li>
             <li data-i18n="modal_order_li3">🛡️ <b>Bảo hành phần cứng:</b> Hỗ trợ kỹ thuật 1 - 1 qua Zalo/Ultraview.</li>
           </ul>
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 10px;">
-          <a href="https://zalo.me/g/6vrtqpuympv29wyque4x" target="_blank" class="btn btn-primary" id="btn-order-zalo-link" style="text-align: center; justify-content: center; background: #0068ff; text-decoration: none;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2C6.48 2 2 6.03 2 11c0 2.87 1.5 5.43 3.84 7.04L5 22l4.24-1.41C10.13 20.84 11.05 21 12 21c5.52 0 10-4.03 10-9s-4.48-9-10-9z"/>
-            </svg>
+          <a href="https://zalo.me/g/6vrtqpuympv29wyque4x" target="_blank" class="btn btn-primary btn-full" id="btn-order-zalo-link">
             <span data-i18n="btn_order_zalo">Nhắn Tin Tư Vấn Qua Nhóm Zalo</span>
           </a>
-          <button type="button" class="btn btn-outline" id="btn-order-close-confirm" style="justify-content: center;" data-i18n="btn_order_close">
+          <button type="button" class="btn btn-secondary btn-full" id="btn-order-close-confirm" data-i18n="btn_order_close">
             Đóng cửa sổ
           </button>
         </div>
@@ -1147,14 +821,13 @@
     <div class="modal-box modal-hub-box">
       <div class="modal-header">
         <div class="hub-modal-title-group">
-          <span class="hub-modal-chip-badge" data-i18n="hub_modal_chip">ESP32-S3 · MÀN HÌNH MÀU CẢM ỨNG 2.8" · GIAO DIỆN ĐỒ HỌA LVGL V8</span>
+          <span class="hub-modal-chip-badge" data-i18n="hub_modal_chip">ESP32-S3 · MÀN HÌNH MÀU CẢM ỨNG 2.8" · LVGL V8</span>
           <h3 class="modal-title" style="margin:0;" data-i18n="hub_modal_title">HUB MÀN HÌNH CẢM ỨNG 2.8 INCH (XIAOZHI AI)</h3>
         </div>
         <button type="button" class="modal-close" id="btn-close-hub-modal">&times;</button>
       </div>
 
       <div class="hub-modal-body">
-        <!-- Gallery Section -->
         <div class="hub-modal-gallery">
           <div class="hub-modal-main-img-wrap">
             <img id="hub-main-preview-img" src="assets/hub-screen-1.jpg" alt="Hub Screen Preview" class="hub-main-preview-img">
@@ -1169,25 +842,20 @@
               <img src="assets/hub-screen-standalone.jpg" alt="Thumb Standalone">
               <span data-i18n="hub_thumb_standalone">Màn Hình Lẻ</span>
             </button>
-            <button type="button" class="hub-thumb-btn" data-img="assets/hub-screen-2.jpg" data-caption-key="hub_caption_2" data-caption="Cận Cảnh Màn Hình & Phím Cơ Bàn Phím">
+            <button type="button" class="hub-thumb-btn" data-img="assets/hub-screen-2.jpg" data-caption-key="hub_caption_2" data-caption="Cận Cảnh Màn Hình &amp; Phím Cơ Bàn Phím">
               <img src="assets/hub-screen-2.jpg" alt="Thumb 2">
               <span data-i18n="hub_thumb_2">Cận Cảnh Thiết Bị</span>
             </button>
-            <button type="button" class="hub-thumb-btn" data-img="assets/board-esp32s3-2.8.jpg" data-caption-key="hub_caption_3" data-caption="Mạch ESP32-S3 2.8 Inch Cảm Ứng, Loa, Mic & Cáp">
+            <button type="button" class="hub-thumb-btn" data-img="assets/board-esp32s3-2.8.jpg" data-caption-key="hub_caption_3" data-caption="Mạch ESP32-S3 2.8 Inch Cảm Ứng, Loa, Mic &amp; Cáp">
               <img src="assets/board-esp32s3-2.8.jpg" alt="Thumb 3">
-              <span data-i18n="hub_thumb_3">Bo Mạch & Phụ Kiện</span>
+              <span data-i18n="hub_thumb_3">Bo Mạch &amp; Phụ Kiện</span>
             </button>
           </div>
         </div>
 
-        <!-- Pricing Packages Section -->
         <div class="hub-detail-section">
-          <h4 class="hub-detail-sec-title">
-            <span class="sec-icon">🏷️</span>
-            <span data-i18n="hub_modal_pricing_title">Bảng Báo Giá & Tùy Chọn Mua Hàng</span>
-          </h4>
+          <h4 class="hub-detail-sec-title" data-i18n="hub_modal_pricing_title">Bảng Báo Giá &amp; Tùy Chọn Mua Hàng</h4>
           <div class="hub-modal-pricing-grid">
-            <!-- Option 1: Màn hình lẻ -->
             <div class="hub-pricing-card">
               <div class="hub-pricing-card-top">
                 <span class="pkg-tag">Bản Lẻ</span>
@@ -1195,14 +863,13 @@
                 <div class="pkg-price-row">
                   <span class="pkg-price" data-i18n="hub_pkg_screen_price">1.000.000 đ</span>
                 </div>
-                <p class="pkg-desc" data-i18n="hub_pkg_screen_desc">Màn hình 2.8" cảm ứng + Vỏ hoàn thiện + Loa & Mic (cắm nguồn Type-C là chạy ngay, không kèm đế).</p>
+                <p class="pkg-desc" data-i18n="hub_pkg_screen_desc">Màn hình 2.8" cảm ứng + Vỏ hoàn thiện + Loa &amp; Mic (cắm nguồn Type-C là chạy ngay, không kèm đế).</p>
               </div>
-              <button type="button" class="btn btn-order-action btn-order-device" data-product-name="Hub Màn Hình 2.8 Cảm Ứng (Bản Màn Hình Lẻ - 1.000.000 đ)" data-i18n="hub_pkg_screen_btn">
-                💬 Đặt Mua Màn Hình Lẻ (1.000.000 đ)
+              <button type="button" class="btn btn-secondary btn-order-action" data-product-name="Hub Màn Hình 2.8 Cảm Ứng (Bản Màn Hình Lẻ - 1.000.000 đ)" data-i18n="hub_pkg_screen_btn">
+                Mua Màn Hình Lẻ (1.000.000 đ)
               </button>
             </div>
 
-            <!-- Option 2: Đế lẻ -->
             <div class="hub-pricing-card">
               <div class="hub-pricing-card-top">
                 <span class="pkg-tag">Phụ Kiện</span>
@@ -1212,38 +879,32 @@
                 </div>
                 <p class="pkg-desc" data-i18n="hub_pkg_dock_desc">Đế dock 3 phím switch cơ + Núm xoay kim loại đa năng + Dải đèn LED RGB gầm hiện đại.</p>
               </div>
-              <button type="button" class="btn btn-order-action btn-order-device" data-product-name="Đế Dock Phím Cơ Macro (Bản Đế Lẻ - 500.000 đ)" data-i18n="hub_pkg_dock_btn">
-                💬 Đặt Mua Đế Phím Cơ Lẻ (500.000 đ)
+              <button type="button" class="btn btn-secondary btn-order-action" data-product-name="Đế Dock Phím Cơ Macro (Bản Đế Lẻ - 500.000 đ)" data-i18n="hub_pkg_dock_btn">
+                Mua Đế Phím Cơ Lẻ (500.000 đ)
               </button>
             </div>
 
-            <!-- Option 3: Combo cả bộ -->
             <div class="hub-pricing-card featured">
-              <div class="hub-pricing-card-badge" data-i18n="hub_pkg_combo_badge">BÁN CHẠY NHẤT · TIẾT KIỆM 100K</div>
+              <div class="hub-pricing-card-badge" data-i18n="hub_pkg_combo_badge">TIẾT KIỆM 100K</div>
               <div class="hub-pricing-card-top">
                 <span class="pkg-tag tag-hot">Full Combo</span>
-                <h5 data-i18n="hub_pkg_combo_title">⭐ Combo Cả Bộ (Màn Hình + Đế)</h5>
+                <h5 data-i18n="hub_pkg_combo_title">Combo Cả Bộ (Màn Hình + Đế)</h5>
                 <div class="pkg-price-row">
                   <span class="pkg-price highlight-price" data-i18n="hub_pkg_combo_price">1.400.000 đ</span>
                   <span class="pkg-old-price">1.500.000 đ</span>
                 </div>
                 <p class="pkg-desc" data-i18n="hub_pkg_combo_desc">Trọn bộ Cả Màn Hình 2.8" Cảm Ứng + Đế Dock Phím Cơ Macro (Tiết kiệm 100.000 đ so với mua lẻ).</p>
               </div>
-              <button type="button" class="btn btn-primary btn-order-action btn-order-device" data-product-name="Combo Trọn Bộ Hub Màn Hình + Đế Phím Cơ (1.400.000 đ)" data-i18n="hub_pkg_combo_btn">
-                💬 Đặt Mua Combo Cả Bộ (1.400.000 đ)
+              <button type="button" class="btn btn-primary btn-order-action" data-product-name="Combo Trọn Bộ Hub Màn Hình + Đế Phím Cơ (1.400.000 đ)" data-i18n="hub_pkg_combo_btn">
+                Mua Combo Cả Bộ (1.400.000 đ)
               </button>
             </div>
           </div>
         </div>
 
-        <!-- 3D Printed Case Packages Section -->
         <div class="hub-detail-section">
-          <h4 class="hub-detail-sec-title">
-            <span class="sec-icon">🧱</span>
-            <span data-i18n="hub_modal_case_pricing_title">Bảng Báo Giá Vỏ Nhựa In 3D (Tự Ráp Linh Kiện DIY)</span>
-          </h4>
+          <h4 class="hub-detail-sec-title" data-i18n="hub_modal_case_pricing_title">Bảng Báo Giá Vỏ Nhựa In 3D (Tự Ráp Linh Kiện DIY)</h4>
           <div class="hub-modal-pricing-grid">
-            <!-- Option 1: Vỏ Màn hình lẻ -->
             <div class="hub-pricing-card">
               <div class="hub-pricing-card-top">
                 <span class="pkg-tag">Vỏ Lẻ</span>
@@ -1251,14 +912,13 @@
                 <div class="pkg-price-row">
                   <span class="pkg-price" data-i18n="hub_case_pkg_screen_price">100.000 đ</span>
                 </div>
-                <p class="pkg-desc" data-i18n="hub_case_pkg_screen_desc">Vỏ in 3D bảo vệ màn hình 2.8", khoét chuẩn cổng sạc Type-C, khe loa và nút bấm (không kèm vỏ đế).</p>
+                <p class="pkg-desc" data-i18n="hub_case_pkg_screen_desc">Vỏ in 3D bảo vệ màn hình 2.8", khoét chuẩn cổng sạc Type-C, khe loa và nút bấm.</p>
               </div>
-              <button type="button" class="btn btn-order-action btn-order-case" data-product-name="Vỏ Màn Hình Cảm Ứng Lẻ (100.000 đ)" data-i18n="hub_case_pkg_screen_btn">
-                💬 Đặt In Vỏ Màn Hình Lẻ (100.000 đ)
+              <button type="button" class="btn btn-secondary btn-order-action" data-product-name="Vỏ Màn Hình Cảm Ứng Lẻ (100.000 đ)" data-i18n="hub_case_pkg_screen_btn">
+                Đặt In Vỏ Màn Hình (100.000 đ)
               </button>
             </div>
 
-            <!-- Option 2: Vỏ Đế lẻ -->
             <div class="hub-pricing-card">
               <div class="hub-pricing-card-top">
                 <span class="pkg-tag">Vỏ Lẻ</span>
@@ -1266,178 +926,66 @@
                 <div class="pkg-price-row">
                   <span class="pkg-price" data-i18n="hub_case_pkg_dock_price">50.000 đ</span>
                 </div>
-                <p class="pkg-desc" data-i18n="hub_case_pkg_dock_desc">Vỏ đế dock chứa 3 switch phím cơ macro và núm xoay kim loại, khuếch tán LED RGB gầm hiện đại.</p>
+                <p class="pkg-desc" data-i18n="hub_case_pkg_dock_desc">Vỏ đế dock chứa 3 switch phím cơ macro và núm xoay kim loại, khuếch tán LED RGB.</p>
               </div>
-              <button type="button" class="btn btn-order-action btn-order-case" data-product-name="Vỏ Đế Dock Phím Cơ Lẻ (50.000 đ)" data-i18n="hub_case_pkg_dock_btn">
-                💬 Đặt In Vỏ Đế Lẻ (50.000 đ)
+              <button type="button" class="btn btn-secondary btn-order-action" data-product-name="Vỏ Đế Dock Phím Cơ Lẻ (50.000 đ)" data-i18n="hub_case_pkg_dock_btn">
+                Đặt In Vỏ Đế (50.000 đ)
               </button>
             </div>
 
-            <!-- Option 3: Combo Cả bộ vỏ -->
-            <div class="hub-pricing-card featured" style="border-color: #9333ea;">
-              <div class="hub-pricing-card-badge" style="background: #9333ea;" data-i18n="hub_case_pkg_combo_badge">TRỌN BỘ TIẾT KIỆM · 150K</div>
+            <div class="hub-pricing-card featured">
+              <div class="hub-pricing-card-badge" data-i18n="hub_case_pkg_combo_badge">TRỌN BỘ VỎ · 150K</div>
               <div class="hub-pricing-card-top">
-                <span class="pkg-tag" style="background: rgba(147, 51, 234, 0.2); color: #c084fc;">Trọn Bộ Vỏ</span>
-                <h5 data-i18n="hub_case_pkg_combo_title">⭐ Combo Cả Bộ Vỏ (Màn Hình + Đế)</h5>
+                <span class="pkg-tag tag-hot">Trọn Bộ Vỏ</span>
+                <h5 data-i18n="hub_case_pkg_combo_title">Combo Cả Bộ Vỏ (Màn Hình + Đế)</h5>
                 <div class="pkg-price-row">
-                  <span class="pkg-price" style="color: #c084fc;" data-i18n="hub_case_pkg_combo_price">150.000 đ</span>
+                  <span class="pkg-price highlight-price" data-i18n="hub_case_pkg_combo_price">150.000 đ</span>
                 </div>
-                <p class="pkg-desc" data-i18n="hub_case_pkg_combo_desc">Trọn bộ gồm cả Vỏ Màn Hình 2.8" và Vỏ Đế Dock Phím Cơ Macro, lắp ghép chuẩn khớp hoàn hảo.</p>
+                <p class="pkg-desc" data-i18n="hub_case_pkg_combo_desc">Trọn bộ gồm cả Vỏ Màn Hình 2.8" và Vỏ Đế Dock Phím Cơ Macro.</p>
               </div>
-              <button type="button" class="btn btn-order-action btn-order-case" style="background: #9333ea; color: #fff;" data-product-name="Combo Trọn Bộ Vỏ Hub + Đế Phím Cơ (150.000 đ)" data-i18n="hub_case_pkg_combo_btn">
-                💬 Đặt In Cả Bộ Vỏ (150.000 đ)
+              <button type="button" class="btn btn-primary btn-order-action" data-product-name="Combo Trọn Bộ Vỏ Hub + Đế Phím Cơ (150.000 đ)" data-i18n="hub_case_pkg_combo_btn">
+                Đặt In Cả Bộ Vỏ (150.000 đ)
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Hardware Specs Table Section -->
         <div class="hub-detail-section">
-          <h4 class="hub-detail-sec-title">
-            <span class="sec-icon">⚙️</span>
-            <span data-i18n="hub_modal_hw_title">Bảng Thông Số Phần Cứng Chi Tiết</span>
-          </h4>
+          <h4 class="hub-detail-sec-title" data-i18n="hub_modal_hw_title">Bảng Thông Số Phần Cứng Chi Tiết</h4>
           <div class="hub-specs-table-wrap">
             <table class="hub-specs-table">
               <tbody>
-                <tr>
-                  <td class="spec-name" data-i18n="hub_spec_mcu_name">Vi điều khiển (MCU)</td>
-                  <td class="spec-value" data-i18n="hub_spec_mcu_val"><strong>ESP32-S3 Dual-Core Xtensa LX7</strong> xung nhịp cao đến 240MHz</td>
-                </tr>
-                <tr>
-                  <td class="spec-name" data-i18n="hub_spec_mem_name">Bộ nhớ (Memory)</td>
-                  <td class="spec-value" data-i18n="hub_spec_mem_val"><strong>16MB Flash ROM</strong> + <strong>8MB Octal PSRAM</strong> (xử lý đa nhiệm mượt mà, lưu trữ nhiều hình nền)</td>
-                </tr>
-                <tr>
-                  <td class="spec-name" data-i18n="hub_spec_screen_name">Màn hình hiển thị</td>
-                  <td class="spec-value" data-i18n="hub_spec_screen_val">Màn hình màu TFT LCD <strong>2.8 inch</strong>, độ phân giải <strong>240x320 pixels</strong>, màu sắc rực rỡ</td>
-                </tr>
-                <tr>
-                  <td class="spec-name" data-i18n="hub_spec_touch_name">Cảm ứng (Touch)</td>
-                  <td class="spec-value" data-i18n="hub_spec_touch_val">Cảm ứng độ nhạy cao, thao tác chạm vuốt mượt mà, hỗ trợ cử chỉ</td>
-                </tr>
-                <tr>
-                  <td class="spec-name" data-i18n="hub_spec_audio_name">Âm thanh & Voice AI</td>
-                  <td class="spec-value" data-i18n="hub_spec_audio_val">Tích hợp sẵn <strong>Microphone</strong> thu âm nhạy + Cổng kết nối kèm <strong>Loa ngoài công suất lớn</strong></td>
-                </tr>
-                <tr>
-                  <td class="spec-name" data-i18n="hub_spec_conn_name">Kết nối không dây</td>
-                  <td class="spec-value" data-i18n="hub_spec_conn_val">Wi-Fi 802.11 b/g/n (2.4GHz) + Bluetooth 5.0 (BLE)</td>
-                </tr>
-                <tr>
-                  <td class="spec-name" data-i18n="hub_spec_port_name">Cổng kết nối & Nguồn</td>
-                  <td class="spec-value" data-i18n="hub_spec_port_val">Cổng Type-C cấp nguồn 5V DC, hỗ trợ nạp Firmware trực tuyến qua trình duyệt Web Serial</td>
-                </tr>
-                <tr>
-                  <td class="spec-name" data-i18n="hub_spec_ui_name">Giao diện đồ họa</td>
-                  <td class="spec-value" data-i18n="hub_spec_ui_val">Nền tảng <strong>LVGL v8</strong> tối ưu hóa phần cứng, hiệu ứng mượt mà và chuyển cảnh nhanh</td>
-                </tr>
+                <tr><td class="spec-name" data-i18n="hub_spec_mcu_name">Vi điều khiển (MCU)</td><td class="spec-value" data-i18n="hub_spec_mcu_val"><strong>ESP32-S3 Dual-Core Xtensa LX7</strong> 240MHz</td></tr>
+                <tr><td class="spec-name" data-i18n="hub_spec_mem_name">Bộ nhớ (Memory)</td><td class="spec-value" data-i18n="hub_spec_mem_val"><strong>16MB Flash ROM</strong> + <strong>8MB Octal PSRAM</strong></td></tr>
+                <tr><td class="spec-name" data-i18n="hub_spec_screen_name">Màn hình hiển thị</td><td class="spec-value" data-i18n="hub_spec_screen_val">TFT LCD cảm ứng <strong>2.8 inch</strong> (240x320)</td></tr>
+                <tr><td class="spec-name" data-i18n="hub_spec_audio_name">Âm thanh &amp; Voice AI</td><td class="spec-value" data-i18n="hub_spec_audio_val">Tích hợp sẵn <strong>Microphone</strong> + <strong>Loa ngoài</strong></td></tr>
+                <tr><td class="spec-name" data-i18n="hub_spec_conn_name">Kết nối không dây</td><td class="spec-value" data-i18n="hub_spec_conn_val">Wi-Fi 2.4GHz + Bluetooth 5.0 (BLE)</td></tr>
+                <tr><td class="spec-name" data-i18n="hub_spec_ui_name">Giao diện đồ họa</td><td class="spec-value" data-i18n="hub_spec_ui_val"><strong>LVGL v8</strong> tối ưu hiệu ứng mượt mà</td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- Features & Apps Grid Section -->
         <div class="hub-detail-section">
-          <h4 class="hub-detail-sec-title">
-            <span class="sec-icon">📱</span>
-            <span data-i18n="hub_modal_features_title">Tất Cả Ứng Dụng & Tính Năng Tích Hợp Sẵn</span>
-          </h4>
+          <h4 class="hub-detail-sec-title" data-i18n="hub_modal_features_title">Tất Cả Ứng Dụng &amp; Tính Năng Tích Hợp Sẵn</h4>
           <div class="hub-features-grid-modal">
-            <div class="hub-modal-feat-card">
-              <span class="feat-card-icon">🕒</span>
-              <div class="feat-card-content">
-                <b data-i18n="hub_feat_standby_title">4 Giao Diện Đồng Hồ Standby</b>
-                <p data-i18n="hub_feat_standby_desc">Nhiều kiểu mặt đồng hồ kỹ thuật số và hiện đại, tự đồng bộ giờ qua NTP Internet chính xác từng giây.</p>
-              </div>
-            </div>
-            <div class="hub-modal-feat-card">
-              <span class="feat-card-icon">⚡</span>
-              <div class="feat-card-content">
-                <b data-i18n="hub_feat_quick_title">Quick Settings Menu</b>
-                <p data-i18n="hub_feat_quick_desc">Bảng cài đặt nhanh: chỉnh độ sáng màn hình, âm lượng loa, quét và kết nối WiFi tức thì.</p>
-              </div>
-            </div>
-            <div class="hub-modal-feat-card">
-              <span class="feat-card-icon">🎵</span>
-              <div class="feat-card-content">
-                <b data-i18n="hub_feat_mp3_title">Zing MP3 Online Player</b>
-                <p data-i18n="hub_feat_mp3_desc">Phát nhạc trực tuyến qua Zing MP3, duyệt BXH Top ca khúc, tìm kiếm và phát trực tiếp qua loa tích hợp.</p>
-              </div>
-            </div>
-            <div class="hub-modal-feat-card">
-              <span class="feat-card-icon">🤖</span>
-              <div class="feat-card-content">
-                <b data-i18n="hub_feat_ai_title">Trợ Lý Giọng Nói Xiaozhi AI</b>
-                <p data-i18n="hub_feat_ai_desc">Biểu cảm khuôn mặt chuyển động linh hoạt sống động, trò chuyện hỏi đáp trực tiếp bằng giọng nói Tiếng Việt thông minh.</p>
-              </div>
-            </div>
-            <div class="hub-modal-feat-card">
-              <span class="feat-card-icon">📅</span>
-              <div class="feat-card-content">
-                <b data-i18n="hub_feat_lunar_title">Lịch Vạn Niên & Âm Lịch</b>
-                <p data-i18n="hub_feat_lunar_desc">Xem ngày dương, ngày âm lịch Việt Nam, giờ hoàng đạo và lịch can chi tiện dụng ngay trên bàn làm việc.</p>
-              </div>
-            </div>
-            <div class="hub-modal-feat-card">
-              <span class="feat-card-icon">⛅</span>
-              <div class="feat-card-content">
-                <b data-i18n="hub_feat_weather_title">Dự Báo Thời Tiết Thời Gian Thực</b>
-                <p data-i18n="hub_feat_weather_desc">Cập nhật nhiệt độ, độ ẩm, biểu tượng thời tiết theo vị trí TP.HCM, Hà Nội hoặc tùy chỉnh theo tỉnh thành.</p>
-              </div>
-            </div>
-            <div class="hub-modal-feat-card">
-              <span class="feat-card-icon">🪙</span>
-              <div class="feat-card-content">
-                <b data-i18n="hub_feat_rates_title">Tỷ Giá Vàng SJC & Ngoại Tệ</b>
-                <p data-i18n="hub_feat_rates_desc">Theo dõi biến động giá vàng SJC trong nước và các tỷ giá ngoại tệ (USD, EUR,...) trực tiếp từ máy chủ tài chính.</p>
-              </div>
-            </div>
-            <div class="hub-modal-feat-card">
-              <span class="feat-card-icon">⏱️</span>
-              <div class="feat-card-content">
-                <b data-i18n="hub_feat_clock_title">Báo Thức, Bấm Giờ & Đếm Ngược</b>
-                <p data-i18n="hub_feat_clock_desc">Bộ công cụ quản lý thời gian trọn vẹn: chuông báo thức, bấm giờ nhiều vòng (lap), hẹn giờ Pomodoro làm việc hiệu quả.</p>
-              </div>
-            </div>
-            <div class="hub-modal-feat-card">
-              <span class="feat-card-icon">📻</span>
-              <div class="feat-card-content">
-                <b data-i18n="hub_feat_radio_title">Đài FM Radio Trực Tuyến</b>
-                <p data-i18n="hub_feat_radio_desc">Nghe các kênh phát thanh trực tuyến chất lượng cao như VOV1, VOV2, VOV Giao Thông, VOH mượt mà qua WiFi.</p>
-              </div>
-            </div>
-            <div class="hub-modal-feat-card">
-              <span class="feat-card-icon">🧮</span>
-              <div class="feat-card-content">
-                <b data-i18n="hub_feat_calc_title">Máy Tính Bỏ Túi Cảm Ứng</b>
-                <p data-i18n="hub_feat_calc_desc">Giao diện máy tính điện tử tiện dụng với đầy đủ các phép tính cơ bản phục vụ tính toán nhanh trên bàn làm việc.</p>
-              </div>
-            </div>
-            <div class="hub-modal-feat-card">
-              <span class="feat-card-icon">🖼️</span>
-              <div class="feat-card-content">
-                <b data-i18n="hub_feat_wallpapers_title">Bộ Sưu Tập Hình Nền Đa Dạng</b>
-                <p data-i18n="hub_feat_wallpapers_desc">Tùy chọn chuyển đổi nhiều ảnh nền phong cách thể thao, siêu xe, cyberpunk hoặc tải ảnh nền yêu thích lên.</p>
-              </div>
-            </div>
-            <div class="hub-modal-feat-card">
-              <span class="feat-card-icon">🌐</span>
-              <div class="feat-card-content">
-                <b data-i18n="hub_feat_web_title">Web Server Nội Bộ & Cập Nhật OTA</b>
-                <p data-i18n="hub_feat_web_desc">Truy cập giao diện Web trên máy tính hoặc điện thoại cùng mạng WiFi để cài đặt, tải hình nền và cập nhật phần mềm.</p>
-              </div>
-            </div>
+            <div class="hub-modal-feat-card"><span class="feat-card-icon">🕒</span><div class="feat-card-content"><b data-i18n="hub_feat_standby_title">4 Giao Diện Đồng Hồ Standby</b><p data-i18n="hub_feat_standby_desc">Đồng bộ giờ NTP chính xác từng giây.</p></div></div>
+            <div class="hub-modal-feat-card"><span class="feat-card-icon">⚡</span><div class="feat-card-content"><b data-i18n="hub_feat_quick_title">Quick Settings Menu</b><p data-i18n="hub_feat_quick_desc">Chỉnh độ sáng, âm lượng, kết nối WiFi tức thì.</p></div></div>
+            <div class="hub-modal-feat-card"><span class="feat-card-icon">🎵</span><div class="feat-card-content"><b data-i18n="hub_feat_mp3_title">Zing MP3 Online Player</b><p data-i18n="hub_feat_mp3_desc">Phát nhạc trực tuyến, BXH, tìm kiếm bài hát.</p></div></div>
+            <div class="hub-modal-feat-card"><span class="feat-card-icon">🤖</span><div class="feat-card-content"><b data-i18n="hub_feat_ai_title">Trợ Lý Giọng Nói Xiaozhi AI</b><p data-i18n="hub_feat_ai_desc">Biểu cảm khuôn mặt động, hỏi đáp Tiếng Việt.</p></div></div>
+            <div class="hub-modal-feat-card"><span class="feat-card-icon">📅</span><div class="feat-card-content"><b data-i18n="hub_feat_lunar_title">Lịch Vạn Niên &amp; Âm Lịch</b><p data-i18n="hub_feat_lunar_desc">Xem dương lịch, âm lịch, giờ hoàng đạo.</p></div></div>
+            <div class="hub-modal-feat-card"><span class="feat-card-icon">⛅</span><div class="feat-card-content"><b data-i18n="hub_feat_weather_title">Dự Báo Thời Tiết</b><p data-i18n="hub_feat_weather_desc">Nhiệt độ, độ ẩm realtime theo tỉnh thành.</p></div></div>
+            <div class="hub-modal-feat-card"><span class="feat-card-icon">🪙</span><div class="feat-card-content"><b data-i18n="hub_feat_rates_title">Tỷ Giá Vàng SJC &amp; Ngoại Tệ</b><p data-i18n="hub_feat_rates_desc">Cập nhật giá vàng SJC &amp; USD/EUR realtime.</p></div></div>
+            <div class="hub-modal-feat-card"><span class="feat-card-icon">📻</span><div class="feat-card-content"><b data-i18n="hub_feat_radio_title">Đài FM Radio Trực Tuyến</b><p data-i18n="hub_feat_radio_desc">VOV1, VOV2, VOV Giao Thông qua WiFi.</p></div></div>
           </div>
         </div>
 
-        <!-- Modal Actions Footer -->
         <div class="hub-modal-actions">
-          <button type="button" class="btn btn-hub-action-flash" id="btn-hub-modal-to-flash">
+          <button type="button" class="btn btn-primary" id="btn-hub-modal-to-flash">
             <span data-i18n="hub_modal_btn_flash">⚡ Chuyển Sang Nạp Firmware Trực Tiếp</span>
           </button>
-          <a href="https://zalo.me/g/6vrtqpuympv29wyque4x" target="_blank" rel="noopener noreferrer" class="btn btn-hub-action-order">
-            <span data-i18n="hub_modal_btn_zalo">💬 Nhắn Tin Tư Vấn & Mua Hàng (Zalo)</span>
+          <a href="https://zalo.me/g/6vrtqpuympv29wyque4x" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <span data-i18n="hub_modal_btn_zalo">💬 Mua hàng qua Zalo</span>
           </a>
         </div>
       </div>
@@ -1456,15 +1004,13 @@
       </div>
 
       <div class="modal-body">
-        <!-- Machine ID card for customer -->
         <div class="activate-machine-card">
           <div class="activate-machine-header">
-            <span class="icon">💻</span>
             <span data-i18n="modal_activate_machine_note">Mã máy tính của bạn (Gửi mã này cho Admin nếu cần kích hoạt):</span>
           </div>
           <div class="activate-machine-code-row">
             <code class="machine-id-full-code" id="modal-display-machine-id">NDZ-MC-....</code>
-            <button type="button" class="btn btn-outline btn-copy-chip" id="btn-copy-modal-machine-id">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-modal-machine-id">
               📋 <span data-i18n="btn_copy_machine_id">Sao chép</span>
             </button>
           </div>
@@ -1472,21 +1018,21 @@
 
         <form id="form-activate-license" class="activate-form">
           <div class="form-group" style="margin-bottom: 14px;">
-            <label for="input-license-code" style="font-weight: 700; color: var(--text-main);" data-i18n="label_license_input">Nhập Mã Kích Hoạt (License Code):</label>
-            <input type="text" id="input-license-code" class="form-control" placeholder="Ví dụ: NDZ-PRO-... hoặc NDZ-PLUS5-..." style="text-transform: uppercase; font-family: var(--font-mono); letter-spacing: 0.05em; font-size: 1rem; font-weight: 700;" required autocomplete="off">
+            <label for="input-license-code" data-i18n="label_license_input">Nhập Mã Kích Hoạt (License Code):</label>
+            <input type="text" id="input-license-code" class="form-control" placeholder="Ví dụ: NDZ-PRO-... hoặc NDZ-PLUS5-..." style="text-transform: uppercase; font-family: var(--font-mono); letter-spacing: 0.05em; font-weight: 700;" required autocomplete="off">
           </div>
 
           <div id="activate-feedback-msg" class="activate-feedback" style="display: none;"></div>
 
-          <button type="submit" class="btn btn-primary" id="btn-submit-activate" style="width: 100%; justify-content: center; padding: 12px; font-size: 0.96rem;">
+          <button type="submit" class="btn btn-primary btn-full" id="btn-submit-activate">
             <span data-i18n="btn_confirm_activate">Xác Nhận Kích Hoạt Ngay</span>
           </button>
         </form>
 
         <div class="activate-zalo-help">
           <p data-i18n="modal_activate_zalo_note">Chưa có mã? Tham gia ngay nhóm Zalo hỗ trợ để được Admin kích hoạt:</p>
-          <a href="https://zalo.me/g/6vrtqpuympv29wyque4x" target="_blank" rel="noopener noreferrer" class="btn-zalo-inline">
-            💬 Nhóm Zalo Kích Hoạt Nạp Thêm (https://zalo.me/g/6vrtqpuympv29wyque4x)
+          <a href="https://zalo.me/g/6vrtqpuympv29wyque4x" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            💬 Nhóm Zalo Kích Hoạt Nạp Thêm
           </a>
         </div>
       </div>
@@ -1497,12 +1043,9 @@
   <div class="modal-overlay" id="modal-admin-portal">
     <div class="modal-box modal-admin-box">
       <div class="modal-header">
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <span style="font-size: 1.3rem;">👑</span>
-          <div>
-            <h3 class="modal-title" style="margin:0;" data-i18n="modal_admin_title">BẢNG ĐIỀU KHIỂN QUẢN TRỊ VIÊN (ADMIN PORTAL)</h3>
-            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;" data-i18n="modal_admin_subtitle">Khu vực Quản trị & Kích hoạt bản quyền PRO cho khách hàng</p>
-          </div>
+        <div>
+          <h3 class="modal-title" style="margin:0;" data-i18n="modal_admin_title">BẢNG ĐIỀU KHIỂN QUẢN TRỊ VIÊN (ADMIN PORTAL)</h3>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;" data-i18n="modal_admin_subtitle">Khu vực Quản trị &amp; Kích hoạt bản quyền PRO cho khách hàng</p>
         </div>
         <button type="button" class="modal-close" id="btn-close-admin-portal">&times;</button>
       </div>
@@ -1510,14 +1053,13 @@
       <!-- VIEW 1: ĐĂNG NHẬP ADMIN -->
       <div id="admin-login-view" class="admin-view-tab">
         <div class="admin-login-card">
-          <div class="admin-login-icon">🔐</div>
           <h4 data-i18n="admin_login_title">Xác Thực Quản Trị Viên</h4>
           <p data-i18n="admin_login_desc">Vui lòng nhập mật khẩu Quản Trị Viên để tiếp tục:</p>
-          
+
           <form id="form-admin-login" style="margin-top: 14px;">
-            <input type="password" id="input-admin-password" class="form-control" placeholder="Nhập mật khẩu Admin..." style="text-align: center; font-size: 1.05rem;" required autocomplete="current-password">
+            <input type="password" id="input-admin-password" class="form-control" placeholder="Nhập mật khẩu Admin..." style="text-align: center;" required autocomplete="current-password">
             <div id="admin-login-error" class="admin-error-text" style="display: none;" data-i18n="admin_wrong_pass">Mật khẩu không chính xác! Vui lòng thử lại.</div>
-            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 12px;">
+            <button type="submit" class="btn btn-primary btn-full" style="margin-top: 12px;">
               <span data-i18n="btn_admin_login">Đăng Nhập Quản Trị</span>
             </button>
           </form>
@@ -1527,178 +1069,82 @@
       <!-- VIEW 2: BẢNG ĐIỀU KHIỂN SAU KHI ĐĂNG NHẬP -->
       <div id="admin-dashboard-view" class="admin-view-tab" style="display: none;">
         <div class="admin-dashboard-scroll">
-          
-          <!-- Banner Admin status -->
           <div class="admin-status-banner">
             <div class="admin-status-left">
-              <span class="admin-status-badge-pill" data-i18n="admin_status_logged_in">🟢 ĐÃ ĐĂNG NHẬP ADMIN (TOÀN QUYỀN HỆ THỐNG)</span>
-              <span style="font-size: 0.82rem; color: var(--text-muted);">Mật khẩu quản trị hợp lệ</span>
+              <span class="admin-status-badge-pill" data-i18n="admin_status_logged_in">🟢 ĐÃ ĐĂNG NHẬP ADMIN</span>
             </div>
-            <button type="button" class="btn-admin-logout" id="btn-admin-logout" data-i18n="btn_admin_logout">Đăng Xuất Admin</button>
+            <button type="button" class="btn btn-secondary btn-xs" id="btn-admin-logout" data-i18n="btn_admin_logout">Đăng Xuất</button>
           </div>
 
-          <!-- Section 1: Quyền nạp trực tiếp của Admin -->
           <div class="admin-dash-section">
-            <h4 class="admin-sec-title">
-              <span class="icon">⚡</span>
-              <span data-i18n="admin_sec_flash_title">1. Quyền Nạp Trực Tiếp Của Admin Trên Máy Này</span>
-            </h4>
+            <h4 class="admin-sec-title" data-i18n="admin_sec_flash_title">1. Quyền Nạp Trực Tiếp Của Admin</h4>
             <div class="admin-flash-controls-grid">
               <div class="admin-control-card">
                 <div>
-                  <b style="font-size: 0.92rem; color: #fff;" data-i18n="admin_mode_unlimited_label">Chế độ Admin: Nạp Vô Hạn Lượt (Bypass mọi giới hạn)</b>
-                  <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Cho phép máy tính của bạn nạp thoải mái mọi Firmware mà không bị khóa số lần nạp.</p>
+                  <b data-i18n="admin_mode_unlimited_label">Chế độ Admin: Nạp Vô Hạn</b>
+                  <p>Bypass giới hạn lượt nạp trên trình duyệt này.</p>
                 </div>
-                <button type="button" class="btn btn-sm btn-outline" id="btn-toggle-admin-unlimited">
-                  🟢 Đang Bật (Vô Hạn)
-                </button>
+                <button type="button" class="btn btn-sm btn-secondary" id="btn-toggle-admin-unlimited">🟢 Đang Bật</button>
               </div>
-
               <div class="admin-control-card">
                 <div>
-                  <b style="font-size: 0.92rem; color: #fff;">Thử nghiệm & Reset</b>
-                  <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">Xóa lịch sử đã nạp của trình duyệt này để kiểm tra lại giao diện như người dùng mới.</p>
+                  <b>Thử nghiệm &amp; Reset</b>
+                  <p>Xóa lịch sử nạp trên trình duyệt này về 0 lượt.</p>
                 </div>
-                <button type="button" class="btn btn-sm btn-danger" id="btn-admin-reset-machine" data-i18n="btn_reset_machine_label">
-                  🔄 Đặt Lại Số Lần Nạp Về 0
-                </button>
+                <button type="button" class="btn btn-sm btn-danger" id="btn-admin-reset-machine" data-i18n="btn_reset_machine_label">Đặt Lại Về 0</button>
               </div>
             </div>
           </div>
 
-          <!-- Section 2: Bộ sinh mã kích hoạt bản quyền -->
           <div class="admin-dash-section">
-            <h4 class="admin-sec-title">
-              <span class="icon">🎁</span>
-              <span data-i18n="admin_sec_license_title">2. Cấp Quyền & Kích Hoạt Cho Các Bạn Khác</span>
-            </h4>
-            <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 12px;" data-i18n="admin_gen_desc">Tạo mã kích hoạt bản quyền để gửi cho khách hàng qua nhóm Zalo:</p>
-
+            <h4 class="admin-sec-title" data-i18n="admin_sec_license_title">2. Tạo Mã Kích Hoạt Cho Khách</h4>
             <div class="admin-gen-buttons-row">
-              <button type="button" class="btn btn-gen-code btn-gen-pro" id="btn-gen-pro" data-i18n="btn_gen_pro">
-                ✨ Tạo Mã PRO Vĩnh Viễn
-              </button>
-              <button type="button" class="btn btn-gen-code btn-gen-plus" id="btn-gen-plus5" data-i18n="btn_gen_plus5">
-                ➕ Tạo Mã Thêm 5 Lượt
-              </button>
-              <button type="button" class="btn btn-gen-code btn-gen-plus" id="btn-gen-plus10" data-i18n="btn_gen_plus10">
-                ➕ Tạo Mã Thêm 10 Lượt
-              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-gen-pro" data-i18n="btn_gen_pro">✨ Tạo Mã PRO</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-gen-plus5" data-i18n="btn_gen_plus5">➕ +5 Lượt</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-gen-plus10" data-i18n="btn_gen_plus10">➕ +10 Lượt</button>
             </div>
 
-            <!-- Custom code generator -->
             <form id="form-custom-license" class="admin-custom-gen-form">
-              <label style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);" data-i18n="admin_custom_code_label">Hoặc tự đặt mã kích hoạt tùy ý:</label>
               <div class="custom-gen-input-group">
-                <input type="text" id="input-custom-code" class="form-control" placeholder="Nhập mã tùy chỉnh (VD: KHACHVIP88)..." style="text-transform: uppercase;">
+                <input type="text" id="input-custom-code" class="form-control" placeholder="Mã tùy chỉnh (VD: KHACHVIP88)..." style="text-transform: uppercase;">
                 <select id="select-custom-type" class="form-select" style="max-width: 170px;">
                   <option value="pro">Bản Quyền PRO</option>
                   <option value="5">+5 Lượt Nạp</option>
                   <option value="10">+10 Lượt Nạp</option>
                 </select>
-                <button type="submit" class="btn btn-primary" data-i18n="btn_add_custom_code">Tạo Mã Này</button>
+                <button type="submit" class="btn btn-primary btn-sm" data-i18n="btn_add_custom_code">Tạo Mã</button>
               </div>
             </form>
 
-            <!-- Table of generated codes -->
-            <div style="margin-top: 14px;">
-              <b style="font-size: 0.88rem; color: var(--text-main); display: block; margin-bottom: 8px;" data-i18n="admin_codes_list_title">Danh Sách Mã Kích Hoạt Đã Tạo:</b>
-              <div class="admin-codes-table-wrap">
-                <table class="admin-codes-table">
-                  <thead>
-                    <tr>
-                      <th data-i18n="th_code">Mã Kích Hoạt</th>
-                      <th data-i18n="th_type">Loại Quyền</th>
-                      <th data-i18n="th_created">Thời Gian</th>
-                      <th data-i18n="th_action">Thao Tác</th>
-                    </tr>
-                  </thead>
-                  <tbody id="admin-codes-tbody">
-                    <!-- Populated dynamically -->
-                  </tbody>
-                </table>
-              </div>
+            <div class="admin-codes-table-wrap" style="margin-top: 12px;">
+              <table class="admin-codes-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="th_code">Mã Kích Hoạt</th>
+                    <th data-i18n="th_type">Loại</th>
+                    <th data-i18n="th_created">Ngày tạo</th>
+                    <th data-i18n="th_action">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-codes-tbody"></tbody>
+              </table>
             </div>
           </div>
 
-          <!-- Section 3: Kích hoạt theo Machine ID -->
           <div class="admin-dash-section">
-            <h4 class="admin-sec-title">
-              <span class="icon">🔓</span>
-              <span data-i18n="admin_sec_unlock_direct">3. Mở Khóa Trực Tiếp Theo Mã Máy Của Khách (Machine ID)</span>
-            </h4>
-            <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 8px;">Dán mã máy tính do khách gửi qua Zalo để cấp quyền PRO ngay lập tức:</p>
+            <h4 class="admin-sec-title" data-i18n="admin_sec_unlock_direct">3. Mở Khóa Theo Mã Máy (Machine ID)</h4>
             <div class="unlock-machine-row">
-              <input type="text" id="input-unlock-machine-id" class="form-control" placeholder="Dán Mã Máy của khách (VD: NDZ-MC-XXXX-XXXX)..." style="text-transform: uppercase; font-family: var(--font-mono);">
-              <button type="button" class="btn btn-success" id="btn-unlock-machine-direct" style="white-space: nowrap;">
-                <span data-i18n="btn_unlock_machine_pro">🔓 Kích Hoạt PRO Cho Mã Máy Này</span>
-              </button>
+              <input type="text" id="input-unlock-machine-id" class="form-control" placeholder="NDZ-MC-XXXX-XXXX" style="text-transform: uppercase; font-family: var(--font-mono);">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-unlock-machine-direct" data-i18n="btn_unlock_machine_pro">Kích Hoạt PRO</button>
             </div>
             <div id="unlock-machine-feedback" style="display: none; font-size: 0.85rem; margin-top: 8px;"></div>
           </div>
-
         </div>
       </div>
     </div>
   </div>
 
-  <!-- FLOATING CUTE BOTTOM DOCK (ĐEN TRẮNG CAM - THEO ẢNH MẪU) -->
-  <div class="floating-dock-container">
-    <nav class="floating-cute-dock">
-      <button type="button" class="dock-btn active" data-nav="view-flasher">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-          <polyline points="9 22 9 12 15 12 15 22"></polyline>
-        </svg>
-        <span data-i18n="dock_home">Trang chủ</span>
-      </button>
-
-      <button type="button" class="dock-btn" data-nav="view-products">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-          <line x1="8" y1="21" x2="16" y2="21"></line>
-          <line x1="12" y1="17" x2="12" y2="21"></line>
-        </svg>
-        <span data-i18n="dock_products">Sản phẩm</span>
-      </button>
-
-      <!-- Center NDZ Logo Dock Mascot -->
-      <div class="dock-mascot" title="NDZ HUB">
-        <img src="assets/ndz-logo.jpg" alt="NDZ Logo" class="dock-mascot-logo">
-      </div>
-
-      <button type="button" class="dock-btn" data-nav="view-monitor">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <polyline points="4 17 10 11 4 5"></polyline>
-          <line x1="12" y1="19" x2="20" y2="19"></line>
-        </svg>
-        <span data-i18n="dock_monitor">Monitor</span>
-      </button>
-
-      <button type="button" class="dock-btn" data-nav="view-guide">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <circle cx="12" cy="12" r="10"></circle>
-          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-          <line x1="12" y1="17" x2="12.01" y2="17"></line>
-        </svg>
-        <span data-i18n="dock_guide">Hướng dẫn</span>
-      </button>
-    </nav>
-  </div>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="assets/ndz-logo.jpg" alt="NDZ Logo" class="footer-logo-img">
-        <span class="footer-brand-text">NDZ HUB</span>
-      </div>
-      <p data-i18n="footer_text">© 2026 NDZ HUB · Nền Tảng Nạp Firmware ESP32 Trực Tuyến & Hệ Sinh Thái Phần Cứng Thông Minh.</p>
-    </div>
-  </footer>
-
-  <!-- Scripts -->
   <script src="vendor/spark-md5.min.js"></script>
-  <script type="module" src="app.js?v=2.5.5"></script>
+  <script type="module" src="app.js?v=3.0.0"></script>
 </body>
 </html>
