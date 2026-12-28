@@ -435,7 +435,8 @@ export const translations = {
     hub_caption_3: "Mạch ESP32-S3 2.8 Inch Cảm Ứng, Loa, Mic & Cáp",
 
     // Packages & Pricing
-    hub_modal_pricing_title: "Bảng Báo Giá & Tùy Chọn Mua Hàng",
+    hub_modal_pricing_title: "Bảng Giá",
+    hub_finished_subtitle: "Sản Phẩm Lắp Ráp Hoàn Thiện",
     hub_pkg_screen_title: "Màn Hình Lẻ (Không Kèm Đế)",
     hub_pkg_screen_price: "850.000 đ",
     hub_pkg_screen_desc: "Màn hình 2.8\" cảm ứng + Vỏ hoàn thiện + Loa & Mic (cắm nguồn Type-C là chạy ngay, không kèm đế).",
@@ -452,10 +453,10 @@ export const translations = {
 
     // Case Packages in Modal
     hub_modal_case_pricing_title: "Bảng Báo Giá Vỏ Nhựa In 3D (Tự Ráp Linh Kiện DIY)",
-    hub_case_pkg_screen_title: "Vỏ Màn Hình In 3D (Vỏ Lẻ)",
-    hub_case_pkg_screen_price: "100.000 đ",
-    hub_case_pkg_screen_desc: "Vỏ in 3D bảo vệ màn hình 2.8\", khoét chuẩn cổng sạc Type-C, khe loa và nút bấm (không kèm vỏ đế).",
-    hub_case_pkg_screen_btn: "🛒 Mua Vỏ Màn Hình Lẻ (100.000 đ)",
+    hub_case_pkg_screen_title: "Vỏ In 3D Cho Màn Hình",
+    hub_case_pkg_screen_price: "120.000 đ",
+    hub_case_pkg_screen_desc: "Vỏ in 3D bảo vệ màn hình 2.8\", khoét chuẩn cổng sạc Type-C, khe loa và nút bấm.",
+    hub_case_pkg_screen_btn: "🛒 Mua Vỏ In 3D (120.000 đ)",
     hub_case_pkg_dock_title: "Vỏ Đế Phím Cơ In 3D (Vỏ Lẻ)",
     hub_case_pkg_dock_price: "50.000 đ",
     hub_case_pkg_dock_desc: "Vỏ đế dock chứa 3 switch phím cơ macro và núm xoay kim loại, khuếch tán LED RGB gầm hiện đại.",
@@ -999,7 +1000,8 @@ export const translations = {
     hub_caption_3: "ESP32-S3 2.8\" Touch Screen Board, Speaker, Mic & Cable",
 
     // Packages & Pricing
-    hub_modal_pricing_title: "Pricing Packages & Purchase Options",
+    hub_modal_pricing_title: "Pricing",
+    hub_finished_subtitle: "Fully Assembled Products",
     hub_pkg_screen_title: "Screen Only (No Dock)",
     hub_pkg_screen_price: "850,000 VND",
     hub_pkg_screen_desc: "2.8\" touch screen + finished enclosure + built-in speaker & mic (plug & play via Type-C, base dock not included).",
@@ -1016,10 +1018,10 @@ export const translations = {
 
     // Case Packages in Modal
     hub_modal_case_pricing_title: "3D Printed Case Options (DIY Hardware)",
-    hub_case_pkg_screen_title: "3D Screen Case (Standalone)",
-    hub_case_pkg_screen_price: "100,000 VND",
-    hub_case_pkg_screen_desc: "Precision 3D printed housing for 2.8\" screen with Type-C and button cutouts (dock excluded).",
-    hub_case_pkg_screen_btn: "🛒 Buy Screen Case Only (100,000 VND)",
+    hub_case_pkg_screen_title: "3D Printed Case for Screen",
+    hub_case_pkg_screen_price: "120,000 VND",
+    hub_case_pkg_screen_desc: "Precision 3D printed housing for 2.8\" screen with Type-C, speaker and button cutouts.",
+    hub_case_pkg_screen_btn: "🛒 Buy 3D Printed Case (120,000 VND)",
     hub_case_pkg_dock_title: "3D Dock Case (Standalone)",
     hub_case_pkg_dock_price: "50,000 VND",
     hub_case_pkg_dock_desc: "Base dock housing for 3 mechanical switches and 1 metal knob with RGB underglow diffusion.",
