@@ -1473,6 +1473,12 @@ const PRODUCT_DETAILS_DATA = {
     image: "assets/robot-n1.jpg",
     imgBadge: "Robot Bánh Xích N1 (Lắp Sẵn Hoàn Thiện)",
     imgBadge_en: "Tracked Robot N1 (Pre-Assembled)",
+    gallery: [
+      { src: "assets/robot-n1.jpg", thumb: "Tổng Quan N1", thumb_en: "N1 Overview", caption: "Robot Bánh Xích N1 (Lắp Sẵn Hoàn Thiện)", caption_en: "Tracked Robot N1 (Pre-Assembled)" },
+      { src: "assets/robot-n1-2.jpg", thumb: "Biểu Cảm OLED", thumb_en: "OLED Eyes", caption: "Biểu Cảm Mắt OLED 0.96\" Sinh Động Trên Bàn Làm Việc", caption_en: "Expressive 0.96\" OLED Eyes on Desk" },
+      { src: "assets/robot-n1-3.jpg", thumb: "Góc Cạnh Bánh Xích", thumb_en: "Side Track View", caption: "Góc Cạnh Thân Vỏ & Bộ Xích Tải Kim Loại Robot N1", caption_en: "Robot N1 Body & Metal Tracked Drive" },
+      { src: "assets/robot-n1-4.jpg", thumb: "Bộ Vỏ In 3D", thumb_en: "3D Case Kit", caption: "Chi Tiết Trọn Bộ Vỏ Nhựa In 3D Robot N1", caption_en: "Complete Robot N1 3D Printed Case Parts" }
+    ],
     desc: "Robot bánh xích N1 lắp sẵn hoàn thiện, dùng chip ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), màn hình OLED 0.96\", tích hợp trợ lý AI Xiaozhi Tiếng Việt, tìm kiếm thông tin qua Wikipedia và phát nhạc trực tuyến qua Wi-Fi.",
     desc_en: "Pre-assembled tracked robot N1 powered by ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM), 0.96\" OLED display, Xiaozhi AI voice assistant, Wikipedia search, and online music over Wi-Fi.",
     flashId: "robot-n1",
