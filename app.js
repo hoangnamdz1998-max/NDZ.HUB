@@ -341,7 +341,7 @@ async function markMachineAsFlashed(mac, productName, productId = getCurrentTarg
     return;
   }
   if (isRobotBasicVersion(productId, versionId)) {
-    logSystem(`[NDZ HUB] Đã nạp bản ${versionId} (Tính năng cơ bản - không giới hạn lượt).`, "info");
+    logSystem(`[NDZ TECH] Đã nạp bản ${versionId} (Tính năng cơ bản - không giới hạn lượt).`, "info");
     return;
   }
 
@@ -1366,7 +1366,7 @@ function updateHardwareCard(prodId) {
         newOrderBtn.addEventListener("click", () => {
           const prodName = newOrderBtn.dataset.productName;
           if (orderProductTitle) {
-            orderProductTitle.textContent = prodName ? `Đặt Hàng: ${prodName}` : "Tư Vấn & Đặt Hàng NDZ HUB";
+            orderProductTitle.textContent = prodName ? `Đặt Hàng: ${prodName}` : "Tư Vấn & Đặt Hàng NDZ TECH";
           }
           if (modalOrder) {
             modalOrder.classList.add("active");
@@ -1938,7 +1938,7 @@ document.querySelectorAll(".btn-order-action").forEach(btn => {
   btn.addEventListener("click", () => {
     const prodName = btn.dataset.productName;
     if (orderProductTitle) {
-      orderProductTitle.textContent = prodName ? `Đặt Hàng: ${prodName}` : "Tư Vấn & Đặt Hàng NDZ HUB";
+      orderProductTitle.textContent = prodName ? `Đặt Hàng: ${prodName}` : "Tư Vấn & Đặt Hàng NDZ TECH";
     }
     if (modalOrder) {
       modalOrder.classList.add("active");

@@ -1,10 +1,10 @@
-// i18n.js - Hệ thống đa ngôn ngữ Tiếng Việt & English cho NDZ HUB
+// i18n.js - Hệ thống đa ngôn ngữ Tiếng Việt & English cho NDZ TECH
 
 export const translations = {
   vi: {
     // Document
-    doc_title: "NDZ HUB · Nạp Firmware ESP32 Trực Tuyến",
-    meta_desc: "Nạp firmware cho ESP32, ESP32-S3, ESP32-C3 trực tiếp trên trình duyệt Web qua cổng Serial. Quản lý bản quyền phần cứng NDZ HUB.",
+    doc_title: "NDZ TECH · NẠP FIRMWARE ROBOT AI XIAOZHI VÀ CÁC ỨNG DỤNG TỪ ESP32 TRỰC TUYẾN",
+    meta_desc: "Nạp Firmware trực tiếp qua trình duyệt Web cho Robot AI Xiaozhi và các ứng dụng từ ESP32, ESP32-S3, ESP32-C3 của NDZ TECH.",
 
     // Header
     brand_subtitle: "Nền tảng Nạp Firmware & Bản Quyền Phần Cứng IoT",
@@ -219,7 +219,7 @@ export const translations = {
 
     // View 2: Products & Catalog
     catalog_badge: "HỆ SINH THÁI IOT CHÍNH HÃNG NDZ",
-    catalog_title: "Hệ Sinh Thái Sản Phẩm NDZ HUB",
+    catalog_title: "Hệ Sinh Thái Sản Phẩm NDZ TECH",
     catalog_subtitle: "Khám phá trọn bộ <b>Thiết bị hoàn thiện</b> sẵn sàng chạy và <b>Vỏ nhựa in 3D</b> chất lượng cao.",
     filter_complete: "🤖 Sản Phẩm Hoàn Thiện (5)",
     filter_case: "🧱 Vỏ Nhựa In 3D (5)",
@@ -356,7 +356,7 @@ export const translations = {
     trust1_title: "Bản Quyền Theo MAC",
     trust1_desc: "Mỗi key gắn chặt với chip phần cứng của bạn, an toàn tuyệt đối và vĩnh viễn.",
     trust2_title: "Cập Nhật Trực Tuyến",
-    trust2_desc: "Dễ dàng nạp các bản cập nhật mới nhất từ NDZ HUB chỉ với 1 cú click chuột.",
+    trust2_desc: "Dễ dàng nạp các bản cập nhật mới nhất từ NDZ TECH chỉ với 1 cú click chuột.",
     trust3_title: "Hỗ Trợ Kỹ Thuật Zalo",
     trust3_desc: "Hỗ trợ cấu hình từ xa qua Ultraview/AnyDesk khi gặp khó khăn phần cứng.",
 
@@ -390,7 +390,7 @@ export const translations = {
     guide3_p2: "Vui lòng đảm bảo bạn sử dụng cáp dữ liệu (Data Cable) chất lượng tốt, cắm trực tiếp vào cổng USB sau máy tính (tránh cắm qua Hub nối dài giá rẻ).",
 
     guide4_title: "4. Quy Trình Nạp & Các Bước Tích Xác Nhận",
-    guide4_desc: "Quy trình các bước nạp an toàn của NDZ HUB:",
+    guide4_desc: "Quy trình các bước nạp an toàn của NDZ TECH:",
     guide4_step1: "<b>Cắm & Kết nối:</b> Cắm bo mạch ESP32 vào máy tính qua cáp dữ liệu và bấm <b>\"Chọn Cổng COM & Kết Nối\"</b>.",
     guide4_step2: "<b>Tích xác nhận 1:</b> Tích vào ô xác nhận đã cắm bo mạch chắc chắn vào máy tính.",
     guide4_step3: "<b>Tích xác nhận 2:</b> Chọn đúng sản phẩm (Robot N1, T1 hoặc Hub Cảm Ứng) và tích xác nhận đúng loại mạch bạn đang cầm trên tay.",
@@ -407,7 +407,7 @@ export const translations = {
     modal_driver_h3: "3. Lỗi Timeout / Không vào được Bootloader",
     modal_driver_p3: "Nếu gặp lỗi <i>\"Failed to connect to ESP32: Timed out waiting for packet header\"</i>:",
 
-    modal_order_title: "Tư Vấn & Đặt Hàng NDZ HUB",
+    modal_order_title: "Tư Vấn & Đặt Hàng NDZ TECH",
     modal_order_sub: "Sản Phẩm Hoàn Thiện · Vỏ Nhựa In 3D · Hỗ Trợ Kỹ Thuật",
     modal_order_contact_title: "📞 Liên Hệ Đặt Hàng Trực Tiếp:",
     modal_order_contact_desc: "Để đặt mua sản phẩm hoàn thiện, nhận file STL hoặc đặt in 3D theo màu yêu cầu, vui lòng liên hệ ngay đội ngũ NDZ:",
@@ -528,7 +528,7 @@ export const translations = {
     machine_pro_unlimited: "⭐ BẢN QUYỀN PRO: NẠP VÔ HẠN",
     machine_bonus_remaining: "Còn {N} lượt nạp khả dụng",
 
-    modal_activate_title: "KÍCH HOẠT BẢN QUYỀN PRO NDZ HUB",
+    modal_activate_title: "KÍCH HOẠT BẢN QUYỀN PRO NDZ TECH",
     modal_activate_subtitle: "Mở khóa nạp Firmware không giới hạn hoặc nạp thêm thiết bị",
     modal_activate_machine_note: "Mã máy tính của bạn (Gửi mã này cho Admin nếu cần kích hoạt):",
     label_license_input: "Nhập Mã Kích Hoạt (License Code):",
@@ -568,13 +568,13 @@ export const translations = {
     btn_admin_logout: "Đăng Xuất Admin",
 
     // Footer
-    footer_text: "© 2026 NDZ HUB · Nền Tảng Nạp Firmware ESP32 Trực Tuyến & Hệ Sinh Thái Phần Cứng Thông Minh."
+    footer_text: "© 2026 NDZ TECH · Nền Tảng Nạp Firmware ESP32 Trực Tuyến & Hệ Sinh Thái Phần Cứng Thông Minh."
   },
 
   en: {
     // Document
-    doc_title: "NDZ HUB · Online ESP32 Firmware Flasher",
-    meta_desc: "Flash firmware for ESP32, ESP32-S3, ESP32-C3 directly in your web browser via Web Serial. Official NDZ HUB hardware ecosystem.",
+    doc_title: "NDZ TECH · ONLINE XIAOZHI AI ROBOT & ESP32 FIRMWARE FLASHER",
+    meta_desc: "Flash firmware for Xiaozhi AI Robot and ESP32, ESP32-S3, ESP32-C3 applications directly in your web browser via Web Serial. Official NDZ TECH platform.",
 
     // Header
     brand_subtitle: "Online ESP32 Firmware Flashing & Smart IoT Platform",
@@ -789,7 +789,7 @@ export const translations = {
 
     // View 2: Products & Catalog
     catalog_badge: "OFFICIAL NDZ IOT ECOSYSTEM",
-    catalog_title: "NDZ HUB Product Ecosystem",
+    catalog_title: "NDZ TECH Product Ecosystem",
     catalog_subtitle: "Discover full-featured <b>Completed Devices</b> ready to run and premium <b>3D Printed Enclosures</b>.",
     filter_complete: "🤖 Completed Devices (5)",
     filter_case: "🧱 3D Printed Enclosures (5)",
@@ -926,7 +926,7 @@ export const translations = {
     trust1_title: "MAC-Locked License",
     trust1_desc: "Each key is permanently tied to your hardware chip, secure and lasting.",
     trust2_title: "Web Firmware Updates",
-    trust2_desc: "Easily flash the newest releases from NDZ HUB with a single click.",
+    trust2_desc: "Easily flash the newest releases from NDZ TECH with a single click.",
     trust3_title: "Direct Technical Support",
     trust3_desc: "Remote setup assistance via Ultraview/AnyDesk for hardware issues.",
 
@@ -960,7 +960,7 @@ export const translations = {
     guide3_p2: "Please ensure you use a quality Data Cable plugged directly into your computer USB port (avoid cheap unpowered USB hubs).",
 
     guide4_title: "4. Flashing Steps & Safety Checklist",
-    guide4_desc: "NDZ HUB safe flashing workflow:",
+    guide4_desc: "NDZ TECH safe flashing workflow:",
     guide4_step1: "<b>Plug & Connect:</b> Plug ESP32 into computer via data cable and click <b>\"Select COM Port & Connect\"</b>.",
     guide4_step2: "<b>Checklist Step 1:</b> Check the box confirming board is plugged in.",
     guide4_step3: "<b>Checklist Step 2:</b> Select correct product and check the box confirming your physical hardware matches.",
@@ -977,7 +977,7 @@ export const translations = {
     modal_driver_h3: "3. Timeout / Bootloader Error",
     modal_driver_p3: "If you see <i>\"Failed to connect to ESP32: Timed out waiting for packet header\"</i>:",
 
-    modal_order_title: "Inquiries & Orders NDZ HUB",
+    modal_order_title: "Inquiries & Orders NDZ TECH",
     modal_order_sub: "Completed Devices · 3D Printed Parts · Technical Support",
     modal_order_contact_title: "📞 Direct Contact & Orders:",
     modal_order_contact_desc: "To order complete devices, obtain STL files, or request custom 3D printing, please contact our NDZ team:",
@@ -1098,7 +1098,7 @@ export const translations = {
     machine_pro_unlimited: "⭐ PRO LICENSE: UNLIMITED",
     machine_bonus_remaining: "{N} flashes remaining",
 
-    modal_activate_title: "ACTIVATE NDZ HUB PRO LICENSE",
+    modal_activate_title: "ACTIVATE NDZ TECH PRO LICENSE",
     modal_activate_subtitle: "Unlock unlimited firmware flashing or add extra device flashes",
     modal_activate_machine_note: "Your Computer Machine ID (Send this to Admin if requesting direct activation):",
     label_license_input: "Enter License / Activation Code:",
@@ -1138,7 +1138,7 @@ export const translations = {
     btn_admin_logout: "Log Out Admin",
 
     // Footer
-    footer_text: "© 2026 NDZ HUB · Online ESP32 Firmware Flasher & Smart IoT Hardware Platform."
+    footer_text: "© 2026 NDZ TECH · Online ESP32 Firmware Flasher & Smart IoT Hardware Platform."
   }
 };
 
